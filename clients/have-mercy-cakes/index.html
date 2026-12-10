@@ -2,335 +2,96 @@
 <html lang="en-ZA">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="An unofficial website concept for Have Mercy Cakes, a custom cake bakery and caterer in Stellenbosch.">
-  <title>Have Mercy Cakes | Cakes &amp; Catering in Stellenbosch</title>
+  <meta name="description" content="An independent website concept for Have Mercy Cakes, the custom cake bakery and event caterer in Stellenbosch.">
+  <title>Have Mercy Cakes | For the Days We Remember</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT@9..144,600..800,60&amp;display=swap">
-  <style>
-    :root {
-      --ink: #40203a;
-      --jam: #5e2355;
-      --cream: #fff8ee;
-      --lavender: #e9dbfc;
-      --lemon: #fff29d;
-      --display: "Fraunces",Georgia,serif;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font: 400 1rem/1.5 "DM Sans",system-ui,sans-serif;
-    }
-    a {
-      color: inherit;
-    }
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    figure,h1,h2,h3,p {
-      margin: 0;
-    }
-    .wrap {
-      width: min(100% - 3rem,78rem);
-      margin-inline: auto;
-    }
-    a:focus-visible {
-      outline: 3px solid #bb438e;
-      outline-offset: 4px;
-    }
-    .preview {
-      text-align: center;
-      background: var(--lemon);
-      padding: .42rem 1rem;
-      font-size: .83rem;
-    }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      min-height: 5.35rem;
-    }
-    .brand {
-      text-decoration: none;
-      font: 750 1.68rem/.95 var(--display);
-      letter-spacing: -.055em;
-    }
-    .navigation {
-      display: flex;
-      align-items: center;
-      gap: 1.65rem;
-      font-size: .96rem;
-      font-weight: 700;
-      text-underline-offset: 4px;
-    }
-    .navigation .outline {
-      border: 1px solid var(--jam);
-      padding: .66rem .95rem;
-      text-decoration: none;
-      border-radius: .35rem;
-    }
-    .navigation .outline:hover {
-      background: var(--lavender);
-    }
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(0,.92fr);
-      min-height: clamp(32rem,43vw,42.8rem);
-      isolation: isolate;
-    }
-    .hero-text {
-      padding: clamp(2.3rem,5vw,4.8rem);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      background: var(--lavender);
-      border-radius: 1rem 0 0 1rem;
-    }
-    .hero-text>p:first-child {
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .hero h1 {
-      font: 750 clamp(3.9rem,7.7vw,7.6rem)/.81 var(--display);
-      letter-spacing: -.06em;
-      word-spacing: .095em;
-      color: var(--jam);
-      max-width: 9ch;
-    }
-    .hero .description {
-      margin: 1.5rem 0 1.6rem;
-      max-width: 36ch;
-      font-size: clamp(1.04rem,1.5vw,1.2rem);
-    }
-    .button {
-      display: inline-flex;
-      padding: .74rem 1.18rem;
-      min-height: 3.18rem;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--jam);
-      border-radius: .35rem;
-      background: var(--jam);
-      color: white;
-      font-weight: 700;
-      text-decoration: none;
-      text-align: center;
-    }
-    .button:hover {
-      background: #752663;
-    }
-    .picture {
-      position: relative;
-      min-width: 0;
-    }
-    .picture img {
-      position: absolute;
-      inset: 0;
-      object-position: 54% 44%;
-      border-radius: 0 1rem 1rem 0;
-    }
-    .picture figcaption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
-      background: #fff8eef5;
-      color: var(--ink);
-      font-size: .78rem;
-      padding: .32rem .55rem;
-      border-radius: .23rem;
-    }
-    .ripple {
-      position: absolute;
-      width: 1.65rem;
-      top: 0;
-      bottom: 0;
-      left: 52.08%;
-      z-index: 2;
-      transform: translateX(-13%);
-      background: radial-gradient(circle at 0 50%,var(--lavender) 0 12px,transparent 13px) left top/100% 27px repeat-y;
-      pointer-events: none;
-    }
-    .menu {
-      padding: clamp(3.5rem,7.6vw,7.25rem) 0;
-      display: grid;
-      grid-template-columns: minmax(0,.85fr) minmax(0,1fr);
-      gap: clamp(1.4rem,4vw,4.5rem);
-    }
-    .menu h2,.contact h2 {
-      font: 700 clamp(3.1rem,6.2vw,5.7rem)/.92 var(--display);
-      letter-spacing: -.055em;
-      word-spacing: .095em;
-      max-width: 10ch;
-    }
-    .menu-lead {
-      max-width: 31ch;
-      margin-top: 1rem;
-    }
-    .menu-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid #ba99a9;
-    }
-    .menu-list li {
-      display: grid;
-      grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
-      gap: 1rem;
-      padding: 1.125rem 0;
-      border-bottom: 1px solid #ba99a9;
-    }
-    .menu-list h3 {
-      font: 700 1.45rem/1.05 var(--display);
-      letter-spacing: -.045em;
-    }
-    .menu-list p {
-      font-size: .97rem;
-    }
-    .contact {
-      background: var(--lemon);
-      padding: clamp(2.75rem,6vw,5.75rem) 0;
-      border-top: 1px solid #b7a846;
-    }
-    .contact .wrap {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(0,.85fr);
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .contact h2 {
-      color: var(--jam);
-      max-width: 12ch;
-    }
-    .contact p {
-      max-width: 39ch;
-    }
-    .contact .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .7rem;
-      margin-top: 1.1rem;
-    }
-    .secondary {
-      background: transparent;
-      color: var(--jam);
-    }
-    .secondary:hover {
-      background: var(--cream);
-    }
-    .foot .wrap {
-      display: flex;
-      justify-content: space-between;
-      gap: .6rem 1.5rem;
-      flex-wrap: wrap;
-      padding-block: 1.15rem;
-      font-size: .85rem;
-    }
-    .foot a {
-      text-underline-offset: 3px;
-    }
-    @media(max-width:770px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .hero-text {
-        padding: clamp(1.5rem,7vw,3.8rem);
-        border-radius: 1rem 1rem 0 0;
-        min-height: 22rem;
-      }
-      .hero h1 {
-        font-size: clamp(3.8rem,11vw,6.8rem);
-      }
-      .picture {
-        min-height: clamp(18rem,72vw,29rem);
-      }
-      .picture img {
-        border-radius: 0 0 1rem 1rem;
-      }
-      .ripple {
-        left: 0;
-        right: 0;
-        top: auto;
-        bottom: auto;
-        transform: translateY(-13%);
-        width: 100%;
-        height: 1.65rem;
-        background: radial-gradient(circle at 50% 0,var(--lavender) 0 12px,transparent 13px) top left/27px 100% repeat-x;
-        align-self: start;
-        grid-row: 2;
-      }
-      .menu,.contact .wrap {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media(max-width:460px) {
-      .wrap {
-        width: calc(100% - 1.75rem);
-      }
-      .nav {
-        min-height: 4.35rem;
-      }
-      .brand {
-        font-size: 1.35rem;
-      }
-      .navigation>a:not(.outline) {
-        display: none;
-      }
-      .navigation .outline {
-        font-size: .88rem;
-        padding: .55rem .7rem;
-      }
-      .menu-list li {
-        grid-template-columns: 1fr;
-        gap: .45rem;
-      }
-      .contact .actions {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
-  <div class="preview">Unofficial website concept</div>
-  <header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#top">Have Mercy Cakes</a><div class="navigation"><a href="#menu">Cakes &amp; catering</a><a class="outline" href="#enquire">Ask about a date</a></div></nav></header>
-  <main>
-    <section class="hero wrap" aria-labelledby="home-title">
-      <div class="hero-text"><p>Stellenbosch, Cape Winelands</p><h1 id="home-title">Make it a cake day.</h1><p class="description">Custom celebration cakes, sweet bakes and catering for small gatherings, made from scratch in Stellenbosch.</p><a class="button" href="#enquire">Ask about a date</a></div>
-      <figure class="picture"><img src="cake.jpg" width="1100" height="1955" alt="A pink celebration cake with white piped icing"><figcaption>Illustrative photo</figcaption></figure>
-      <div class="ripple" aria-hidden="true"></div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <p>Unofficial website concept</p>
+    <a class="brand" href="#main">Have Mercy Cakes</a>
+    <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#table">Menu</a><a href="#journal">Journal</a></nav>
+  </header>
+  <main id="main">
+    <section class="cover" aria-labelledby="title">
+      <div class="cover-photo"><img src="berries.jpg" width="1800" height="2697" alt="A layered cake topped with strawberries and cherries, an illustrative photograph" fetchpriority="high"></div>
+      <div class="cover-text">
+        <p class="kicker">Stellenbosch, Cape Winelands</p>
+        <h1 id="title">For the days<br>we <em>remember.</em></h1>
+        <p class="lede">Custom cakes, sweet bakes and intimate catering from Mercia Jacobs’s bakery in the Cape Winelands.</p>
+        <div class="actions"><a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Have%20Mercy%20Cakes%20website%20concept.">Discuss this concept</a><small>WhatsApp opens a chat with the concept designer.</small></div>
+      </div>
     </section>
-    <section class="menu wrap" id="menu" aria-labelledby="menu-title">
-      <div><h2 id="menu-title">What’s the occasion?</h2><p class="menu-lead">From the cake at the centre of the table to the little bites everyone takes home.</p></div>
-      <ul class="menu-list">
-        <li><h3>Custom cakes</h3><p>Ask about a cake for a birthday, wedding, baby shower or family celebration.</p></li>
-        <li><h3>Sweet bakes</h3><p>Enquire about cupcakes, biscuits and other treats for your dessert table.</p></li>
-        <li><h3>Small-event catering</h3><p>Discuss savoury platters and catering for an intimate gathering.</p></li>
-      </ul>
+    <section id="story" class="story sheet" aria-labelledby="story-title">
+      <div class="story-lead"><p class="kicker">Meet Mercia Jacobs</p><h2 id="story-title">The baker<br>behind the cake.</h2></div>
+      <div class="story-detail">
+        <p>Mercia Jacobs, known as Mercy, founded Have Mercy Cakes in 2013. In an early profile, she described herself as a self-taught novelty cake designer based in Kylemore near Stellenbosch. Her cakes became the centrepiece for occasions as varied as birthdays, weddings and family celebrations.</p>
+        <p>The business now lists scratch-made cakes, sweet bakes, savoury platters and catering for small events. The thread through those offerings is a celebration planned around the people at the table, with the cake, dessert and savoury food all considered together.</p>
+        <div class="sources"><a href="https://a-better-place.com/SA/have-mercy-cakes-i396392/">Early bakery profile</a><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Current bakery profile</a></div>
+      </div>
     </section>
-    <section class="contact" id="enquire" aria-labelledby="enquire-title">
-      <div class="wrap"><h2 id="enquire-title">Tell Mercy what you’re planning.</h2><div><p>Send your date, guest count and any ideas for the cake or menu. Ask about availability and a quote.</p><div class="actions"><a class="button" href="https://wa.me/27785912401?text=Hi%20Have%20Mercy%20Cakes%21%20I%27d%20like%20to%20ask%20about%20an%20order.">Enquire on WhatsApp</a><a class="button secondary" href="mailto:havemercycakes@gmail.com?subject=Have%20Mercy%20Cakes%20enquiry">Email an enquiry</a></div></div></div>
+    <section id="table" class="menu" aria-labelledby="table-title">
+      <div class="sheet">
+        <div class="menu-title"><p class="kicker">What Have Mercy makes</p><h2 id="table-title">At the celebration table.</h2></div>
+        <ul class="plates">
+          <li><img src="wedding-cake.jpg" width="1600" height="2400" loading="lazy" alt="A tiered wedding cake decorated with white flowers"><h3>Custom cakes</h3><p>From sculpted novelty cakes to wedding centrepieces. Ask about a look, flavour and size that fit the occasion.</p></li>
+          <li><img src="cake.jpg" width="1100" height="1955" loading="lazy" alt="Pale pink birthday cake decorated with piped icing"><h3>Sweet bakes</h3><p>Profiles list cupcakes, cake pops and biscuits for dessert tables, gift boxes and party treats.</p></li>
+          <li><img src="served.jpg" width="1300" height="1948" loading="lazy" alt="A slice of cake served on a plate beside a floral cake"><h3>Intimate catering</h3><p>The bakery offers savoury platters and catering for small gatherings, including family celebrations.</p></li>
+        </ul>
+        <p class="caption">Illustrative photographs. <a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">See the bakery’s public offering</a>.</p>
+      </div>
     </section>
+    <section class="sheet journey" aria-labelledby="journey-title">
+      <div><p class="kicker">The bakery’s journey</p><h2 id="journey-title">From Kylemore<br>to the occasion.</h2></div>
+      <ol>
+        <li><span>2013</span><div><h3>The bakery begins</h3><p>Mercia Jacobs starts Have Mercy Cakes. The bakery’s public profile traces its founding to 2013 and describes its from-scratch approach.</p><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Business history</a></div></li>
+        <li><span>2020</span><div><h3>A place for enterprise</h3><p>Ranyaka features Mercia in its Stellenbosch Entrepreneurship Hub proposal, where she speaks about mentorship and networking for local entrepreneurs.</p><a href="https://ranyaka.co.za/wp-content/uploads/2020/02/Ranyaka-Entrepreneurship-Hub.pdf#page=12">Read the Ranyaka feature</a></div></li>
+        <li><span>2026</span><div><h3>Beyond the cake</h3><p>The bakery shares several confirmation celebrations, including an April post about catering a family function and an event in September styled in white, pink and rose gold.</p><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Read the public event updates</a></div></li>
+      </ol>
+    </section>
+    <section class="words" aria-labelledby="words-title"><div class="sheet">
+      <p class="kicker" id="words-title">Customer reviews</p>
+      <figure><blockquote>“Fantastic cake, beautiful decorations. They go the extra mile.”</blockquote><figcaption>Review displayed as Santa Klause on <a href="https://restaurantguru.com/Have-Mercy-Cakes-Kylemore-Western-Cape">Restaurant Guru</a>, attributed there to Google.</figcaption></figure>
+      <a href="https://restaurantguru.com/Have-Mercy-Cakes-Kylemore-Western-Cape">Browse more customer reviews</a>
+    </div></section>
+    <section class="sheet journal" id="journal" aria-labelledby="journal-title">
+      <p class="kicker">Public updates</p><h2 id="journal-title">From the bakery journal.</h2>
+      <div class="journal-entries">
+        <article><time datetime="2026-09-30">30 Sep 2026</time><h3>A confirmation in soft pink</h3><p>The bakery shared a family celebration styled in white, pale pink and rose gold.</p><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Read the public update</a></article>
+        <article><time datetime="2026-04-08">8 Apr 2026</time><h3>A larger family table</h3><p>A post describes catering for a 100-guest confirmation and keeping the tables replenished through the event.</p><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">See the catering post</a></article>
+        <article><p class="time">Public feature</p><h3>A cake on <i>Pasgetroud</i></h3><p>In its tourism profile, the bakery announced that one of its wedding cakes would appear on the television programme.</p><a href="https://nomadicways.co/show/have-mercy-cakes-and-cupcakes-stellenbosch-western-cape">Read the announcement</a></article>
+      </div>
+      <p class="social">Business profiles · <a href="https://www.instagram.com/havemercycakes/">Instagram @havemercycakes</a> <a href="https://restaurantguru.com/Have-Mercy-Cakes-Kylemore-Western-Cape">(listed profile source)</a> · <a href="https://www.facebook.com/516769741713447/">Facebook</a></p>
+    </section>
+    <section class="instagram" id="instagram" aria-labelledby="instagram-title"><div class="sheet">
+      <div class="insta-head"><div><p class="kicker">Instagram feed</p><h2 id="instagram-title">In motion.</h2></div><a href="https://www.instagram.com/havemercycakes/">Visit @havemercycakes</a></div>
+      <div class="insta-layout">
+        <div class="insta-preview">
+          <img src="served.jpg" width="1300" height="1948" loading="lazy" alt="A slice of cake on a plate, illustrative photograph">
+          <div class="insta-player" id="insta-player">
+            <button type="button" id="insta-enable" hidden>Load Instagram reel</button>
+            <a href="https://www.instagram.com/havemercycakes/reel/Dd_HD7vID-5/">Open the reel on Instagram</a>
+          </div>
+        </div>
+        <ul class="insta-list">
+          <li><a href="https://www.instagram.com/havemercycakes/reel/Dd_HD7vID-5/"><strong>In black, white and silver</strong><span>A reel of a monochrome event setup</span></a></li>
+          <li><a href="https://www.instagram.com/havemercycakes/reel/Dd5ojUhIVRU/"><strong>A soft pink table</strong><span>An event styled in soft pink and rose gold</span></a></li>
+          <li><a href="https://www.instagram.com/havemercycakes/reel/DXMP8KAiGUh/"><strong>Easter celebrations</strong><span>A look at catering over the Easter weekend</span></a></li>
+        </ul>
+      </div>
+    </div></section>
+    <section id="concept" class="concept" aria-labelledby="concept-title"><div class="sheet">
+      <p class="kicker">Unofficial website concept</p><h2 id="concept-title">Talk to the designer.</h2><p>For questions about the Have Mercy Cakes website concept, open a WhatsApp chat with the concept designer.</p>
+      <a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Have%20Mercy%20Cakes%20website%20concept.">WhatsApp the designer</a>
+    </div></section>
   </main>
-  <footer class="foot"><div class="wrap"><span>Unofficial website concept · Stellenbosch, South Africa</span><span><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Business listing</a> · <a href="https://www.pexels.com/photo/elegant-pink-birthday-cake-with-white-icing-29192489/">Photo by Zeynep Ladin Üstündağ</a></span></div></footer>
+  <footer class="sheet"><p>Have Mercy Cakes website concept · Stellenbosch, South Africa</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/delicious-layered-fruit-cake-with-berries-37531028/">Michal Ufniak</a>, <a href="https://www.pexels.com/photo/wedding-cake-against-flowers-18853333/">Jonathan Borba</a>, <a href="https://www.pexels.com/photo/elegant-pink-birthday-cake-with-white-icing-29192489/">Zeynep Ladin Üstündağ</a> and <a href="https://www.pexels.com/photo/slice-of-wedding-cake-on-a-plate-11198097/">Katelyn Whitson</a>.</p></footer>
+  <script src="instagram.js" defer></script>
 </body>
 </html>

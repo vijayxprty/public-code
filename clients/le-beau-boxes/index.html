@@ -1,103 +1,105 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="An unofficial landing page concept for Le Beau Boxes, a maker at Portland Saturday Market.">
-  <meta name="theme-color" content="#102e29">
-  <title>Le Beau Boxes | Portland Saturday Market</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
-  <style>
-    :root{--pine:#102e29;--forest:#173c34;--apricot:#ffc99d;--cream:#fff6e1;--light:#e7ddd0;--display:"Young Serif",Georgia,serif;--body:Manrope,Arial,sans-serif}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--pine);color:var(--cream);font:1rem/1.6 var(--body)}
-    a{color:inherit}
-    a:focus-visible,summary:focus-visible{outline:3px solid var(--apricot);outline-offset:5px}
-    .wrap{width:min(1320px,calc(100% - 9vw));margin-inline:auto}
-    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #56746b}
-    .brand{font:1.45rem var(--display);letter-spacing:-.03em;text-decoration:none}
-    .menu{display:flex;align-items:center;gap:clamp(.75rem,4vw,2.7rem);font-weight:700}
-    .menu a{text-decoration:none}
-    .menu a:hover{text-decoration:underline}
-    .concept{margin:0;font-size:.8rem;color:var(--light)}
-    .hero{padding:clamp(2.7rem,6vw,6.3rem) 0 0}
-    .hero-copy{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(1.25rem,7vw,6.5rem);align-items:end;margin-bottom:2rem}
-    h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.045em}
-    h1{font-size:clamp(3.65rem,7.6vw,8rem);line-height:1.02}
-    .hero-copy p{margin:0 0 1rem;max-width:40ch;font-size:clamp(1rem,1.45vw,1.18rem)}
-    .button{min-height:48px;display:inline-flex;align-items:center;padding:.65rem 1.15rem;background:var(--apricot);color:var(--pine);border:1px solid var(--apricot);border-radius:.22rem;font-weight:800;text-decoration:none}
-    .button:hover{background:var(--cream);border-color:var(--cream)}
-    figure{position:relative;margin:0;background:var(--forest);border:1px solid #85968d;border-radius:1rem 1rem 0 0;isolation:isolate}
-    figure img{display:block;width:100%;height:clamp(17rem,39vw,36rem);object-fit:cover;object-position:50% 53%;border-radius:inherit}
-    figcaption{position:absolute;right:0;bottom:0;padding:.38rem .8rem;background:var(--pine);font-size:.77rem}
-    .project{background:var(--apricot);color:var(--pine);padding:clamp(2.7rem,6vw,5.5rem) 0}
-    .project-inner{display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(1.2rem,8vw,8rem);align-items:start}
-    h2{font-size:clamp(2.7rem,5.1vw,5.15rem);line-height:1.05}
-    .project p{max-width:47ch;margin:0 0 .9rem}
-    .project a{font-weight:800;text-underline-offset:4px}
-    .project a:focus-visible{outline-color:var(--pine)}
-    .contact{padding:clamp(2.8rem,6vw,6rem) 0}
-    .contact-inner{display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(1.2rem,8vw,8rem)}
-    .contact p{max-width:46ch;margin:.2rem 0 1.2rem}
-    footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1rem;padding-block:1.1rem;border-top:1px solid #56746b;font-size:.84rem;color:var(--light)}
-    @media(max-width:720px){
-      nav{padding-block:.7rem;align-items:flex-start;flex-wrap:wrap}
-      .menu{font-size:.9rem}
-      .concept{order:3;width:100%}
-      .hero-copy,.project-inner,.contact-inner{grid-template-columns:1fr}
-      .hero-copy{margin-bottom:1.5rem}
-      figure img{object-position:center}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="An unofficial website concept for Le Beau Boxes, the Portland Saturday Market maker behind its 2026 time capsule.">
+<meta name="theme-color" content="#27172e">
+<title>Le Beau Boxes | Objects made to keep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#27172e;--rose:#623f5b;--apricot:#ffd1ae;--china:#fff4e8;--line:#a8849e;--dark-line:#79566f;--display:"Playfair Display",Georgia,serif;--body:"Instrument Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--plum);color:var(--china);font:1rem/1.65 var(--body)}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}.wrap{width:min(1330px,calc(100% - 9vw));margin-inline:auto}.small{font-size:.82rem;line-height:1.4}.label{font-size:.87rem;font-weight:700}.main-link{font-weight:700;text-underline-offset:.22em}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;background:var(--apricot);border:1px solid var(--apricot);color:var(--plum);padding:.65rem 1.2rem;font-weight:700;text-decoration:none}.button:hover{background:var(--china)}.pad{padding-block:clamp(3rem,7.8vw,8rem)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;min-height:4.9rem;align-items:center;gap:.5rem 1rem;border-bottom:1px solid var(--dark-line);padding-block:.75rem}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}.brand{font:600 clamp(1.3rem,3vw,1.9rem)/1 var(--display)}.links{display:flex;flex-wrap:wrap;gap:.35rem clamp(.7rem,3vw,2rem);font-weight:600}.concept{justify-self:end;color:var(--apricot)}
+.hero{display:grid;grid-template-columns:.88fr 1.12fr;position:relative;gap:clamp(1rem,5.8vw,6rem);align-items:center;padding-block:clamp(2rem,5.8vw,6rem)}.hero h1{font:600 clamp(3.25rem,7.2vw,7.5rem)/.98 var(--display);letter-spacing:-.075em;margin:.17em 0 .22em}.hero h1 em{display:block;color:var(--apricot);font-weight:500}.hero p:not(.small){max-width:36ch}.hero .button{margin:1.15rem 0 .4rem}.hero .label{color:var(--apricot)}.hero .visual{position:relative;isolation:isolate;padding:.6rem .6rem .6rem 0}.hero .visual::before{content:"";position:absolute;z-index:-1;inset:5% 0 0 4%;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#41283f 0 1px,transparent 1px 9px)}.hero img{aspect-ratio:1.02;object-position:55% 47%;border:1px solid var(--line);animation:lit 1s ease-out both}.hero figcaption{margin-top:.45rem;color:var(--apricot);font-size:.81rem}@keyframes lit{from{filter:brightness(.63);opacity:.75}to{filter:brightness(1);opacity:1}}
+.about{background:var(--china);color:var(--plum)}.about-inner{display:grid;grid-template-columns:.68fr 1fr;gap:clamp(1.4rem,8vw,8rem);align-items:start}.chapter-label{color:var(--rose);margin-bottom:.57rem}.about h2,h2{font:600 clamp(2.45rem,6vw,5.7rem)/1.05 var(--display);letter-spacing:-.055em}.prose{max-width:57ch}.prose p+p{margin-top:1rem}.prose .main-link{display:inline-block;margin-top:.8rem}.desk{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1rem,3vw,3rem);margin-top:clamp(2rem,5vw,4.5rem);align-items:end}.desk img{aspect-ratio:1.65;object-position:center 48%;background:var(--apricot)}.desk figure:nth-child(2) img{aspect-ratio:1.32}.desk figcaption{margin-top:.4rem;font-size:.8rem;color:var(--rose)}
+.story{background:var(--apricot);color:var(--plum);overflow:hidden}.story-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,8vw,9rem);align-items:center}.story h2{margin:.12em 0 .25em}.story p{margin-top:.9rem;max-width:55ch}.story .main-link{display:inline-block;margin-top:.85rem}.capsule{background:var(--plum);color:var(--china);border:1px solid var(--plum);padding:1.3rem;position:relative}.capsule h3{font:600 clamp(1.25rem,3vw,2.1rem)/1.12 var(--display)}.capsule-art{min-height:13rem;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#704461,#27172e 71%);margin:-.9rem -.9rem .8rem}.case{position:relative;width:min(55%,16rem);aspect-ratio:2.4;margin-top:2.6rem;border:1px solid var(--apricot);border-radius:.15rem;background:repeating-linear-gradient(8deg,#432a3e 0 5px,#4d3047 5px 6px,#42293c 6px 12px);box-shadow:.3rem .6rem 0 #1e1123}.case::before{content:"";position:absolute;top:-35%;left:-1px;right:-1px;bottom:97%;border:1px solid var(--apricot);border-radius:.15rem;background:#b47b6d;transform-origin:bottom center;transition:transform .45s ease}.case::after{content:"";position:absolute;top:18%;left:46%;width:8%;aspect-ratio:1;background:var(--apricot);border-radius:50%}.capsule:has(details[open]) .case::before{transform:translateY(-58%) rotate(-5deg)}.capsule details{margin-top:.65rem}.capsule summary{font-weight:700;color:var(--apricot);cursor:pointer}.capsule details p{font-size:.92rem;margin-top:.35rem}
+.specialties .lead{margin:.9rem 0 1.6rem;max-width:53ch}.specialty-list{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--dark-line)}.specialty-list article{padding:1.3rem clamp(.8rem,2vw,1.75rem);border-right:1px solid var(--dark-line)}.specialty-list article:first-child{padding-left:0}.specialty-list article:last-child{border-right:0}.specialty-list h3{font:600 clamp(1.42rem,2.5vw,2.35rem)/1.12 var(--display);margin-bottom:.5rem;color:var(--apricot)}.specialty-list p{max-width:34ch}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);padding-bottom:clamp(3.5rem,7vw,6.5rem)}.notes h2{font-size:clamp(2.1rem,4.3vw,4.3rem);margin-bottom:.75rem}.notes p{max-width:49ch}.notes ul{padding:0;list-style:none;margin:1.1rem 0 0}.notes li+li{margin-top:.45rem}
+.contact{background:var(--china);color:var(--plum)}.contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.3rem,7vw,7rem);align-items:center}.contact .button{border-color:var(--plum);background:var(--plum);color:var(--china);margin:.75rem 0 .4rem}.contact .button:hover{background:var(--apricot);color:var(--plum)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;padding-block:1.1rem;font-size:.81rem}summary{cursor:pointer;font-weight:700}footer p{margin-top:.35rem}
+@media(max-width:850px){.nav{grid-template-columns:1fr auto}.concept{grid-column:1/-1;grid-row:1;justify-self:start}.hero{gap:1.35rem}}
+@media(max-width:650px){.nav{grid-template-columns:1fr;gap:.55rem}.links{font-size:.87rem}.hero,.about-inner,.story-inner,.notes,.contact .wrap{grid-template-columns:1fr}.hero .visual{padding:.4rem .4rem .4rem 0}.hero img{aspect-ratio:1.22}.desk{gap:.7rem}.desk img,.desk figure:nth-child(2) img{aspect-ratio:1.08}.specialty-list{grid-template-columns:1fr}.specialty-list article,.specialty-list article:first-child{padding:1rem 0;border:0}.specialty-list article+article{border-top:1px solid var(--dark-line)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{animation:none}.case::before{transition:none}}
+</style>
 </head>
 <body>
-  <header id="top">
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#top">Le Beau Boxes</a>
-      <p class="concept">Unofficial website concept</p>
-      <div class="menu"><a href="#project">Time capsule</a><a href="#contact">Enquire</a></div>
-    </nav>
-  </header>
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">A place for the<br>things you keep.</h1>
-        <div>
-          <p>Handcrafted boxes by a Portland Saturday Market maker. Ask about available pieces or share an idea for a keepsake.</p>
-          <a class="button" href="mailto:LeBeauBoxes@gmail.com?subject=Le%20Beau%20Boxes%20enquiry">Ask about a box</a>
+<header>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#top">Le Beau Boxes</a>
+    <div class="links"><a href="#about">The maker</a><a href="#capsule">Time capsule</a><a href="#enquire">Discuss concept</a></div>
+    <span class="concept small">Unofficial website concept</span>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <p class="label">A Portland Saturday Market maker</p>
+      <h1 id="hero-title">Objects made <em>to keep.</em></h1>
+      <p>Handcrafted boxes from the maker behind Portland Saturday Market’s anniversary time capsule.</p>
+      <a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Le%20Beau%20Boxes%20website%20concept.">Message the designer on WhatsApp</a>
+      <p class="small">For enquiries about this website concept.</p>
+    </div>
+    <figure class="visual"><img src="woodwork.webp" alt="An open wooden box with compartments and visible wood grain" fetchpriority="high"><figcaption>Illustrative photograph</figcaption></figure>
+  </section>
+  <section class="about pad" id="about">
+    <div class="wrap">
+      <div class="about-inner">
+        <div><p class="chapter-label label">About the maker</p><h2>A purpose in every box.</h2></div>
+        <div class="prose">
+          <p>Le Beau Boxes is listed as a craft vendor at Portland Saturday Market. The most detailed public account of the work is the market’s 2026 anniversary program, which credits the maker with designing and building a time capsule for the occasion.</p>
+          <p>A box can give a purpose to small things that would otherwise get scattered. Letters, old photographs and objects picked up on travels all take on a different meaning when they have a place. That idea is at the heart of the market’s capsule project and the design of this website concept.</p>
+          <a class="main-link" href="https://www.portlandsaturdaymarket.com/craft-vendors">Le Beau Boxes in the market directory</a>
         </div>
       </div>
-      <figure>
-        <img src="woodwork.webp" alt="An open wooden box with compartments and visible wood grain" fetchpriority="high">
-        <figcaption>Illustrative photo</figcaption>
-      </figure>
-    </section>
-    <section class="project" id="project">
-      <div class="project-inner wrap">
+      <div class="desk">
+        <figure><img src="workbench.webp" alt="Wood shavings and a carving tool on a work surface" loading="lazy"><figcaption>Illustrative photograph · Woodworking details</figcaption></figure>
+        <figure><img src="box-detail.webp" alt="Detail of a wooden box" loading="lazy"><figcaption>Illustrative photograph · Grain and surface</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="story pad" id="capsule">
+    <div class="story-inner wrap">
+      <div>
+        <p class="label"><time datetime="2026-06">June 2026</time> · Portland, Oregon</p>
         <h2>A box for a market’s memories.</h2>
-        <div>
-          <p>For its 52nd anniversary in 2026, Portland Saturday Market gathered small keepsakes for a time capsule designed and made by Le Beau Boxes.</p>
-          <a href="https://www.portlandsaturdaymarket.com/events/portland-saturday-markets-52nd-anniversary">Read the market’s time capsule story</a>
-        </div>
+        <p>For its 52nd anniversary, Portland Saturday Market invited visitors to contribute small keepsakes. Notes, drawings and photos were welcome, and each contribution needed to be no larger than a golf ball. Le Beau Boxes designed and made the container.</p>
+        <p>The market’s anniversary listing said it intended to reopen the capsule at its 60th anniversary, giving a future crowd a glimpse of the people and the small things that made up the market in 2026.</p>
+        <a class="main-link" href="https://www.portlandsaturdaymarket.com/events/portland-saturday-markets-52nd-anniversary">Read the anniversary program</a>
       </div>
-    </section>
-    <section class="contact wrap" id="contact">
-      <div class="contact-inner">
-        <h2>What would you keep?</h2>
-        <div>
-          <p>Tell the maker what the box needs to hold, the approximate size and any date you have in mind. Email to ask about available pieces or confirm the next market appearance.</p>
-          <a class="button" href="mailto:LeBeauBoxes@gmail.com?subject=Le%20Beau%20Boxes%20enquiry">Email Le Beau Boxes</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <span>Le Beau Boxes · Unofficial website concept</span>
-    <a href="https://www.portlandsaturdaymarket.com/craft-vendors">Market directory</a>
-    <a href="https://unsplash.com/photos/opened-brown-wooden-box-I6uvtfsqbTU">Photo by Octavian-Dan Craciun</a>
-  </footer>
+      <aside class="capsule" aria-label="Illustration of a keepsake box">
+        <div class="capsule-art" aria-hidden="true"><div class="case"></div></div>
+        <h3>What went inside?</h3>
+        <details><summary>Open the capsule note</summary><p>The organizer asked people to bring a small item, note, drawing or picture from the market. The anniversary program records the invitation.</p></details>
+      </aside>
+    </div>
+  </section>
+  <section class="specialties pad wrap" id="specialties">
+    <h2>Think inside the box.</h2>
+    <p class="lead">Le Beau Boxes makes handcrafted boxes. If you’re considering one, these are useful details to bring when visiting the maker’s stall.</p>
+    <div class="specialty-list">
+      <article><h3>What it will hold</h3><p>Think about the objects, papers or small keepsakes you want to store.</p></article>
+      <article><h3>How it will fit</h3><p>Note the approximate dimensions of the contents or the space where the box will sit.</p></article>
+      <article><h3>When it’s needed</h3><p>Bring the date if you are shopping for an occasion. The stall can confirm available pieces.</p></article>
+    </div>
+  </section>
+  <section class="notes wrap">
+    <div id="reviews"><h2>Customer reviews</h2><p>Public customer reviews specific to Le Beau Boxes could not be verified. The market’s anniversary program credits the maker for its time capsule project.</p></div>
+    <div id="social"><h2>From the market</h2><p>Follow Portland Saturday Market for its calendar and announcements. No maker-run profile could be verified.</p><ul><li><a class="main-link" href="https://www.instagram.com/portlandsaturdaymarket/">Portland Saturday Market on Instagram</a></li><li><a class="main-link" href="https://www.portlandsaturdaymarket.com/craft-vendors">The market’s craft vendor directory</a></li></ul></div>
+  </section>
+  <section class="contact pad" id="enquire">
+    <div class="wrap">
+      <h2>Talk about the website.</h2>
+      <div><p>Interested in adapting this concept for Le Beau Boxes? Discuss the design and content with Vijay.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Le%20Beau%20Boxes%20website%20concept.">Message the designer on WhatsApp</a><p class="small">This opens a chat with the concept designer.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Le Beau Boxes · Unofficial website concept</span>
+  <details><summary>Photography credits</summary><p><a href="https://unsplash.com/photos/opened-brown-wooden-box-I6uvtfsqbTU">Octavian-Dan Craciun</a> · <a href="https://unsplash.com/photos/a-knife-and-some-wood-shavings-on-a-table-Zw_3GoPXzI4">Bailey Alexander</a> · <a href="https://unsplash.com/photos/brown-wooden-box-UChknR2z5EM">Jouwen Wang</a></p></details>
+</footer>
 </body>
 </html>

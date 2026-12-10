@@ -2,55 +2,104 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Concept de site pour BZ Bike, atelier de réparation vélo itinérant autour de Castelnaudary.">
-  <title>BZ Bike · Atelier vélo itinérant à Castelnaudary</title>
+  <meta name="description" content="Concept de site pour BZ Bike, réparateur vélo itinérant à Castelnaudary et dans le Lauragais.">
+  <meta name="theme-color" content="#181b19">
+  <title>BZ Bike — L’atelier vélo du Lauragais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--dark:#112d24;--paper:#f6f4e9;--line:#d1d6c7;--mint:#d6e6d1;--bright:#e4f768;--body:'DM Sans',sans-serif;--display:'Barlow Condensed','Arial Narrow',sans-serif}
-    *,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--dark);font:1.0625rem/1.55 var(--body)} button,a{-webkit-tap-highlight-color:transparent} a{color:inherit} :focus-visible{outline:3px solid #967919;outline-offset:5px} h1,h2,h3,p,figure{margin:0} .wide{width:min(1330px,100% - 6vw);margin-inline:auto}.skip{position:absolute;left:1rem;top:-5rem;z-index:2;background:var(--bright);padding:.65rem}.skip:focus{top:1rem}
-    .notice{padding:.48rem 1rem;text-align:center;background:var(--dark);color:var(--paper);font-size:.8125rem;letter-spacing:.02em}.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.8rem}.brand{display:flex;gap:.65rem;align-items:center;font:800 2rem/.9 var(--display);white-space:nowrap;text-decoration:none}.mark{display:inline-grid;place-items:center;width:2.1rem;aspect-ratio:1;border-radius:50%;background:var(--bright);border:1px solid var(--dark);font:800 1.25rem/1 var(--display)}.nav{display:flex;align-items:center;gap:clamp(.6rem,3vw,2.4rem);font-size:.9rem;font-weight:700}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}.button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.3rem;background:var(--bright);border:1px solid var(--dark);border-radius:7px;color:var(--dark);font-size:.9375rem;font-weight:700;line-height:1.2;text-decoration:none}.button:hover{background:#f5ffc0}
-    .hero{display:grid;grid-template-columns:1fr 1fr;min-height:520px;border-radius:23px;overflow:hidden;background:var(--mint)}.hero-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(2.3rem,6vw,6rem);z-index:1}.where{display:flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:700}.where:before{content:'';width:.65rem;height:.65rem;border:2px solid currentColor;border-radius:50%;display:inline-block}.hero h1{font:800 clamp(4.25rem,8.3vw,9rem)/.82 var(--display);letter-spacing:-.027em;margin:.22em 0 .23em;max-width:8ch}.sub{max-width:32ch;margin-bottom:1.55rem}.hero-visual{position:relative;min-height:100%;background:#244738;overflow:hidden}.hero-visual img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.image-note{position:absolute;right:.85rem;bottom:.75rem;background:var(--dark);color:white;padding:.18rem .5rem;border-radius:4px;font-size:.72rem}.route-stamp{position:absolute;top:1.45rem;right:1.45rem;display:grid;align-content:center;justify-items:center;width:108px;aspect-ratio:1;border-radius:50%;background:var(--bright);color:var(--dark);transform:rotate(10deg);box-shadow:0 0 0 1px var(--dark);text-align:center;font-size:.74rem;font-weight:700;line-height:1.08}.route-stamp strong{font:800 2.55rem/.94 var(--display);letter-spacing:-.02em}
-    .services{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.3rem,6vw,6rem);padding:clamp(3.1rem,8vw,7rem) clamp(.3rem,4vw,3.6rem)}h2{font:800 clamp(2.75rem,5.6vw,5.5rem)/.93 var(--display);letter-spacing:-.025em}.services p{max-width:35ch;margin-top:1rem}.service-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}.service-list li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line);font:700 clamp(1.65rem,3.1vw,2.75rem)/1.15 var(--display)}.service-list li::after{content:'';width:.65rem;height:.65rem;background:var(--bright);border:1px solid var(--dark);border-radius:50%;flex:none}
-    .contact{background:var(--dark);color:var(--paper);border-radius:23px;padding:clamp(2rem,6vw,5.5rem);display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,7vw,6rem);align-items:center}.contact h2{max-width:12ch}.contact p{max-width:41ch;margin:0 0 1rem}.phone{display:inline-block;font-size:.94rem;margin:.8rem 0 0 .85rem;text-underline-offset:.2em}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem;padding:1.35rem 0 2rem;font-size:.8125rem}.foot a{text-underline-offset:.18em}
-    @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-copy{padding:2.45rem 1.5rem}.hero-visual{min-height:58vw;max-height:440px}.hero h1{font-size:clamp(4.2rem,14vw,7.5rem)}.services{grid-template-columns:1fr}.contact{grid-template-columns:1fr}.route-stamp{width:87px;top:1rem;right:1rem}.route-stamp strong{font-size:2.05rem}}
-    @media(max-width:425px){.nav a:first-child{display:none}.bar .button{padding-inline:.82rem}.wide{width:calc(100% - 28px)}.hero,.contact{border-radius:17px}.hero-copy{padding-inline:1.15rem}.hero h1{font-size:clamp(3.65rem,16vw,5rem)}.contact{padding-inline:1.15rem}.phone{display:block;margin-left:0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="atelier.css">
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
-  <p class="notice">Concept de site non officiel</p>
-  <header class="bar wide">
-    <a class="brand" href="#main"><span class="mark" aria-hidden="true">BZ</span> BZ Bike</a>
-    <nav class="nav" aria-label="Navigation principale"><a href="#services">Réparations</a><a class="button" href="#contact">Contact</a></nav>
+  <header class="masthead">
+    <div class="shell nav">
+      <a class="brand" href="#main"><span>BZ</span><span>BIKE</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#atelier">L’atelier</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a><a href="#journal">Journal</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/919041961669?text=Bonjour%2C%20j%E2%80%99aimerais%20%C3%A9changer%20sur%20le%20concept%20de%20site%20BZ%20Bike.">Échanger sur le site</a>
+    </div>
+    <div class="shell label-line"><span>Castelnaudary · Lauragais</span><span>Concept indépendant</span></div>
   </header>
-  <main class="wide" id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="where">Castelnaudary et alentours</p>
-        <h1 id="headline">L’atelier vient à vous.</h1>
-        <p class="sub">BZ Bike se déplace avec son camion-atelier pour dépanner et réparer votre vélo.</p>
-        <a class="button" href="#contact">Demander une réparation</a>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="halage.jpg" alt="" width="1650" height="1100" fetchpriority="high">
+      <div class="shell hero-copy">
+        <p class="label"><span class="signal" aria-hidden="true"></span> Réparation vélo itinérante</p>
+        <h1 id="hero-title">On reprend<br>la route<span>.</span></h1>
+        <p class="hero-intro">Un camion-atelier pour les vélos du quotidien et les grandes échappées le long du canal du Midi.</p>
+        <a class="button" href="#atelier">Explorer les réparations</a>
       </div>
-      <figure class="hero-visual">
-        <img src="atelier.jpg" width="1000" height="1000" alt="Illustration d’une roue de vélo en cours de réparation">
-        <figcaption class="image-note">Image d’illustration</figcaption>
-        <span class="route-stamp"><strong>20 km</strong> autour de<br>Castelnaudary</span>
-      </figure>
+      <div class="shell hero-caption"><span>Au fil du canal du Midi</span><span>Visuel d’illustration</span></div>
     </section>
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div><h2 id="services-title">Qu’est-ce qui roule&nbsp;?</h2><p>Réparation sur place ou transport vers l’atelier selon le dépannage. BZ Bike intervient sur toutes marques.</p></div>
-      <ul class="service-list"><li>Vélos de route</li><li>VTT</li><li>Vélos électriques</li><li>Trottinettes</li></ul>
+
+    <section class="coverage" aria-label="Zone d’intervention">
+      <div class="shell coverage-inner"><strong>20 <span>km</span></strong><p>Autour de Castelnaudary, dépannage sur place ou transport à l’atelier selon la réparation.</p><a href="https://www.castelnaudary-tourisme.com/commercesservices/bz-bike/">Voir la fiche de l’Office de tourisme</a></div>
     </section>
+
+    <section class="shell workshop" id="atelier" aria-labelledby="atelier-title">
+      <div class="workshop-title">
+        <p class="label">Les spécialités</p>
+        <h2 id="atelier-title">La mécanique<br>en mouvement.</h2>
+        <p>Entretenir le vélo qui vous emmène au travail, régler un VTT ou trouver l’origine d’un bruit avant la prochaine étape. BZ Bike prend en charge toutes marques.</p>
+      </div>
+      <div class="workshop-grid">
+        <figure class="detail-photo"><img src="atelier.jpg" alt="Illustration d’une intervention sur le moyeu arrière d’un vélo de randonnée" width="1000" height="1000" loading="lazy"><figcaption>Visuel d’illustration</figcaption></figure>
+        <div class="service-list">
+          <details open><summary>Vélos de route <span aria-hidden="true"></span></summary><p>Dépannage, réglage et révision pour les trajets quotidiens et les sorties sur route.</p></details>
+          <details><summary>VTT <span aria-hidden="true"></span></summary><p>Entretien et réparation avant de reprendre les chemins, avec intervention sur place lorsque c’est possible.</p></details>
+          <details><summary>Vélos électriques <span aria-hidden="true"></span></summary><p>La fiche professionnelle indique la réparation de vélos à assistance électrique. Les travaux dépendent du modèle et de la panne.</p></details>
+          <details><summary>Trottinettes <span aria-hidden="true"></span></summary><p>Réparation de trottinettes classiques et électriques, selon le problème et les pièces nécessaires.</p></details>
+          <a class="source" href="https://www.pagesjaunes.fr/pros/61672225">Prestations référencées sur PagesJaunes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="parcours" aria-labelledby="story-title">
+      <div class="shell story-grid">
+        <div class="story-copy">
+          <p class="label">À propos de BZ Bike</p>
+          <h2 id="story-title">L’atelier prend le large.</h2>
+          <p class="lead">Bernard Zappella a lancé son atelier itinérant dans le Lauragais. Le principe tient dans son camion : des outils et de quoi intervenir là où le vélo s’arrête.</p>
+          <p>Installé à Villeneuve-la-Comptal, BZ Bike intervient aussi bien auprès des habitants qu’auprès des cyclistes de passage à Castelnaudary.</p>
+          <ol class="milestones" aria-label="Repères dans le parcours de BZ Bike">
+            <li><span>2022</span><div><h3>Le camion-atelier se lance.</h3><p>La presse locale raconte les débuts de Bernard et ses dépannages auprès des particuliers et des voyageurs à vélo.</p><a href="https://www.ladepeche.fr/2022/10/05/creation-dentreprises-une-semaine-pour-en-parler-10713313.php">La Dépêche du Midi</a></div></li>
+            <li><span>2026</span><div><h3>Une adresse sur l’itinéraire.</h3><p>Le guide de la Capitainerie recense BZ Bike parmi les réparateurs itinérants utiles aux cyclistes autour du canal.</p><a href="https://www.castelnaudary-tourisme.com/app/uploads/2026/05/brochure-capitainerie-2026-compressed.pdf#page=12">Guide de la Capitainerie</a></div></li>
+          </ol>
+        </div>
+        <figure class="story-photo"><img src="camion.jpg" alt="Illustration d’un camion-atelier et d’un vélo équipé pour le voyage" width="1040" height="1300" loading="lazy"><figcaption>Le camion-atelier en illustration</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="reviews shell" id="avis" aria-labelledby="reviews-title">
+      <div class="review-heading"><p class="label">Avis clients</p><h2 id="reviews-title">Retour de route.</h2></div>
+      <div class="rating-layout">
+        <div class="rating"><strong>5<span>/5</span></strong><p>2 avis sur PagesJaunes</p><a href="https://www.pagesjaunes.fr/pros/61672225#bloc-tab-avis">Voir les avis à la source</a></div>
+        <div class="review-list">
+          <figure><blockquote>« Intervention rapide […] je suis ravie. »</blockquote><figcaption>Emidelaposte · 28 juin 2023 · PagesJaunes</figcaption></figure>
+          <figure><blockquote>« a pu faire les réparations dans la journée à un tarif très raisonnable ».</blockquote><figcaption>p11400 · 14 septembre 2022 · PagesJaunes</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal" id="journal" aria-labelledby="journal-title">
+      <div class="shell journal-inner">
+        <div class="journal-intro"><p class="label">Sur les réseaux et dans le Lauragais</p><h2 id="journal-title">Carnet de route.</h2><p>Retrouvez BZ Bike sur sa page Facebook et prolongez la visite avec le guide cyclable du canal.</p></div>
+        <div class="dispatches">
+          <a href="https://www.facebook.com/BZBike11/"><strong>BZ Bike sur Facebook</strong><span>Le profil public de l’atelier</span></a>
+          <a href="https://www.castelnaudary-tourisme.com/app/uploads/2025/12/castelnaudary-odorat-gb-esp-compressed-compresse.pdf#page=2"><strong>Une étape le long du canal</strong><span>Les itinéraires et adresses de l’Office de tourisme</span></a>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">On remet ça en route&nbsp;?</h2>
-      <div><p>Indiquez votre commune, le type de vélo et ce qui pose problème. En déplacement, précisez où vous vous trouvez.</p><a class="button" href="mailto:bernard.zappella@gmail.com?subject=Demande%20de%20r%C3%A9paration%20v%C3%A9lo">Écrire à BZ Bike</a><a class="phone" href="tel:+33782218936">07 82 21 89 36</a></div>
+      <div class="shell contact-grid"><div><p class="label">À propos de ce site</p><h2 id="contact-title">Parlons de<br>ce concept.</h2></div><div class="contact-copy"><p>Une question sur cette présentation de BZ Bike ? Écrivez au concepteur du site sur WhatsApp.</p><a class="button dark" href="https://wa.me/919041961669?text=Bonjour%2C%20j%E2%80%99aimerais%20%C3%A9changer%20sur%20le%20concept%20de%20site%20BZ%20Bike.">Écrire au concepteur sur WhatsApp</a></div></div>
     </section>
   </main>
-  <footer class="foot wide"><span>Concept indépendant pour BZ Bike, sans affiliation.</span><span><a href="https://www.castelnaudary-tourisme.com/commercesservices/bz-bike/">Fiche de l’Office de tourisme</a> · <a href="../">Autres concepts</a></span></footer>
+  <footer class="mastfoot"><div class="shell foot-inner"><span>BZ BIKE · Concept de site non officiel · Visuels générés à titre d’illustration</span><a href="../">Voir les autres concepts</a></div></footer>
 </body>
 </html>

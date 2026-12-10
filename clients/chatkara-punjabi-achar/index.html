@@ -4,107 +4,157 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A website concept for Chatkara Punjabi Achar, a Delhi maker of homemade Punjabi pickles, chutneys and murabba.">
-  <meta name="theme-color" content="#ffcf53">
-  <title>Chatkara Punjabi Achar | Homemade Punjabi Pickles in Delhi</title>
+  <meta name="description" content="An independent website concept for Chatkara Punjabi Achar, a maker of Punjabi pickles and preserves in Delhi.">
+  <meta name="theme-color" content="#123b27">
+  <title>Chatkara Punjabi Achar · Burari, Delhi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,70,1,800;9..144,70,1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,65,1,750;9..144,65,1,900&display=swap" rel="stylesheet">
   <style>
-    :root { --leaf:#173c2b; --deep:#0e2b1e; --mango:#ffcf53; --pink:#ffc2b2; --chilli:#a93020; --rice:#fffaeb; --font:"Atkinson Hyperlegible Next",Arial,sans-serif; --display:"Fraunces",Georgia,serif; }
-    *,*::before,*::after { box-sizing:border-box; }
+    :root { --green:#123b27; --dark:#103021; --mango:#ffcc43; --mustard:#f2b725; --chili:#a53b25; --cream:#fff8dc; --rust:#6f2e1f; --body:"Atkinson Hyperlegible Next",Arial,sans-serif; --title:"Fraunces",Georgia,serif; }
+    * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { background:var(--rice); color:var(--deep); margin:0; font:1.065rem/1.55 var(--font); }
-    a { color:inherit; text-underline-offset:.23em; }
-    a:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
-    .site-note { text-align:center; background:var(--deep); color:var(--rice); padding:.36rem 1rem; font-size:.8rem; }
-    .wrap { width:min(1290px,100% - clamp(34px,8.8vw,128px)); margin-inline:auto; }
-    .top { border-bottom:1px solid var(--deep); }
-    .top .wrap { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:1rem; }
-    .wordmark { text-decoration:none; font:900 clamp(1.2rem,2.7vw,2rem)/.84 var(--display); letter-spacing:-.065em; }
-    .wordmark small { display:block; font:700 .67em/1.25 var(--font); letter-spacing:0; margin-top:.3rem; }
-    nav { display:flex; align-items:center; gap:clamp(1.2rem,3vw,3rem); font-weight:700; font-size:.95rem; }
-    nav a:not(.button) { text-decoration:none; }
-    nav a:not(.button):hover { text-decoration:underline; }
-    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; text-align:center; color:var(--rice); background:var(--leaf); border:1px solid var(--deep); border-radius:.42rem; box-shadow:3px 3px var(--deep); text-decoration:none; padding:.6rem 1.08rem; font-weight:700; line-height:1.18; }
-    .button:hover { background:var(--deep); box-shadow:1px 1px var(--deep); }
-    .button.pale { color:var(--deep); background:var(--rice); }
-    .button.pale:hover { color:var(--deep); background:#fff0b8; }
-    .hero { background:var(--mango); border-bottom:1px solid var(--deep); }
-    .hero .wrap { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(1.5rem,5vw,5rem); padding-block:clamp(2.5rem,6vw,6rem); }
-    .place { color:#4b3a12; font-weight:700; margin:0 0 1rem; }
-    h1,h2,h3 { margin:0; font-family:var(--display); letter-spacing:-.072em; line-height:.92; font-weight:900; }
-    h1 { font-size:clamp(3.2rem,7.7vw,8.65rem); }
-    h2 { font-size:clamp(2.75rem,5.5vw,5.9rem); }
-    .hero .lead { margin:1.45rem 0; max-width:35ch; }
-    .art { margin:0; position:relative; isolation:isolate; display:flex; align-items:end; justify-content:center; overflow:hidden; aspect-ratio:1.13; background:var(--leaf); border:1px solid var(--deep); border-radius:47% 47% .6rem .6rem; box-shadow:7px 7px var(--deep); }
-    .art::before { content:""; position:absolute; width:89%; aspect-ratio:1; bottom:-42%; border-radius:50%; background:#ffdd76; }
-    .art::after { content:"✷"; position:absolute; top:11%; right:12%; color:var(--pink); font-size:clamp(1.9rem,5.6vw,5.25rem); line-height:1; transform:rotate(9deg); }
-    .jar { position:relative; isolation:isolate; width:42%; max-width:250px; height:69%; margin:0 0 9%; color:var(--deep); display:grid; place-items:center; border:3px solid var(--deep); border-radius:17% 17% 12% 12% / 10% 10% 8% 8%; background:radial-gradient(ellipse at 30% 27%,#ffb54d 0 4%,transparent 4.5%),radial-gradient(ellipse at 80% 76%,#d3752d 0 8%,transparent 8.8%),radial-gradient(ellipse at 25% 87%,#7b532d 0 6%,transparent 6.9%),radial-gradient(ellipse at 73% 28%,#e89839 0 5%,transparent 5.6%),linear-gradient(100deg,#ed8f37,#a94f27 76%); transform:rotate(-9deg) translateX(6%); z-index:2; box-shadow:inset 6px 0 #ffffff43, 9px 11px #0e2b1e36; }
-    .jar::before { content:""; position:absolute; inset:-3% 0 auto; height:15%; border:3px solid var(--deep); border-radius:.8rem .8rem .15rem .15rem; background:repeating-linear-gradient(90deg,#ffe17a 0 6px,#e7aa36 6px 9px); }
-    .jar .label { width:100%; padding:5% 3%; text-align:center; background:var(--rice); border-block:2px solid var(--deep); font:900 clamp(1rem,4.2vw,4.8rem)/.88 var(--display); letter-spacing:-.065em; }
-    .jar .label small { display:block; color:var(--chilli); font:700 .37em/2 var(--font); letter-spacing:0; }
-    .jar.secondary { width:31%; height:54%; background:radial-gradient(ellipse at 20% 70%,#d66b3c 0 10%,transparent 11%),radial-gradient(ellipse at 45% 22%,#dc8e42 0 8%,transparent 9%),linear-gradient(100deg,#b2462a,#71362c); transform:rotate(13deg) translateX(-8%); z-index:1; }
-    .jar.secondary::before { background:repeating-linear-gradient(90deg,#ffc2b2 0 6px,#c65e47 6px 9px); }
-    .jar.secondary .label { background:var(--pink); font-size:clamp(.76rem,2.6vw,3.15rem); }
-    .pantry { padding-block:clamp(3rem,7vw,6rem); }
-    .pantry-heading { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.65rem; }
-    .pantry-heading p { max-width:33ch; margin:0; }
-    .grid { list-style:none; display:grid; grid-template-columns:1.12fr 1fr 1fr; gap:.9rem; margin:0; padding:0; }
-    .grid li { border:1px solid var(--deep); border-radius:.55rem; padding:clamp(1rem,2vw,1.8rem); background:#fee18d; display:flex; flex-direction:column; align-items:start; min-height:12.25rem; }
-    .grid li:nth-child(2) { background:var(--pink); }
-    .grid li:nth-child(3) { background:#d2e6a1; }
-    .grid h3 { font-size:clamp(2rem,3.4vw,3.55rem); }
-    .grid p { font-size:1rem; margin:.75rem 0 1rem; max-width:25ch; }
-    .grid a { font-weight:700; margin-top:auto; }
-    .enquiries { background:var(--leaf); color:var(--rice); border-top:1px solid var(--deep); }
-    .enquiries .wrap { display:grid; grid-template-columns:1fr .85fr; gap:1.6rem 2.5rem; align-items:center; padding-block:clamp(2.3rem,6vw,5.5rem); }
-    .enquiries h2 { color:var(--mango); }
-    .enquiries p { max-width:38ch; margin:0 0 1rem; }
-    footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.75rem; padding-block:1.4rem; font-size:.82rem; }
-    @media (max-width:740px) { .hero .wrap,.enquiries .wrap { grid-template-columns:1fr; } .art { margin-right:7px; } .pantry-heading { display:block; } .pantry-heading p { margin-top:1rem; } nav a:not(.button) { display:none; } }
-    @media (max-width:650px) { .grid { grid-template-columns:1fr; } .grid li { min-height:auto; } .jar .label { font-size:clamp(1.35rem,7vw,4rem); } .jar.secondary .label { font-size:clamp(1rem,4.7vw,2.7rem); } }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    body { margin:0; color:var(--dark); background:var(--cream); font:1.08rem/1.55 var(--body); }
+    a { color:inherit; text-underline-offset:.2em; }
+    a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+    p,figure { margin:0; }
+    img { display:block; width:100%; height:auto; }
+    h1,h2,h3 { margin:0; font:900 clamp(2.9rem,6.6vw,7rem)/.93 var(--title); letter-spacing:-.053em; }
+    h3 { font-size:clamp(1.95rem,3.45vw,3.75rem); letter-spacing:-.043em; }
+    .wrap { width:min(1350px,100% - clamp(34px,8.6vw,125px)); margin-inline:auto; }
+    .utility { text-align:center; color:var(--cream); background:var(--green); padding:.34rem .8rem; font-size:.77rem; }
+    .header { padding-block:.98rem; border-block-end:2px solid var(--green); }
+    .header .wrap { display:flex; justify-content:space-between; align-items:center; gap:.8rem; }
+    .wordmark { font:900 clamp(1.05rem,2.4vw,1.8rem)/.92 var(--title); letter-spacing:-.05em; text-decoration:none; }
+    .wordmark small { display:block; margin-top:.18em; font:700 .67em/1.22 var(--body); letter-spacing:.01em; }
+    nav { display:flex; justify-content:end; align-items:center; flex-wrap:wrap; gap:clamp(.65rem,2.2vw,2.25rem); font-size:.92rem; font-weight:700; }
+    nav a { text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    .poster { position:relative; isolation:isolate; overflow:hidden; background:var(--mango); border-bottom:2px solid var(--dark); }
+    .poster .wrap { display:grid; grid-template-columns:1fr .44fr; gap:clamp(.8rem,3.5vw,3rem); align-items:center; padding-block:clamp(2.7rem,6vw,6.3rem); }
+    .poster .headline { animation:print-in .55s ease-out both; }
+    .poster .location { margin-bottom:.5rem; font-weight:700; }
+    .poster h1 { color:var(--green); font-size:clamp(3.75rem,11.3vw,12.5rem); line-height:.8; }
+    .poster h1 span { display:block; margin-top:.15em; font-size:.44em; letter-spacing:-.04em; color:var(--chili); }
+    .poster .lede { font-size:clamp(1.04rem,2vw,1.35rem); font-weight:600; max-width:34ch; margin:1.45rem 0 0; }
+    .poster a { display:inline-block; margin-top:1.15rem; font-weight:700; }
+    .packing-card { position:relative; z-index:1; margin:0 .4rem .5rem 0; color:var(--cream); background:var(--green); border:2px solid var(--green); box-shadow:8px 8px var(--green); transform:rotate(3deg); animation:slip-in .75s .1s ease-out both; }
+    .packing-card img { aspect-ratio:1/1.08; object-position:50% 70%; object-fit:cover; background:#412113; }
+    .packing-card figcaption { padding:.65rem .85rem; font-size:.76rem; }
+    .packing-card figcaption a { margin:0; }
+    .packing-card::after { content:"✸"; position:absolute; top:-.55em; right:-.38em; color:#fff2b2; font-size:clamp(2.8rem,6vw,6rem); line-height:1; text-shadow:2px 2px var(--dark),-2px -2px var(--dark); }
+    @keyframes print-in { from { opacity:0; transform:translateY(11px); } to { opacity:1; transform:none; } }
+    @keyframes slip-in { from { opacity:0; transform:translateX(16px) rotate(-2deg); } to { opacity:1; transform:rotate(3deg); } }
+    .intro { display:grid; grid-template-columns:.9fr 1.1fr; align-items:start; gap:clamp(1.5rem,6vw,6.75rem); padding-block:clamp(3.5rem,8vw,8rem); }
+    .intro h2 { max-width:11ch; }
+    .intro .copy p+p { margin-top:1rem; }
+    .intro .copy p:first-child { font-size:1.23rem; font-weight:700; }
+    .pantry { padding-block:clamp(3rem,7vw,6.4rem); border-block:2px solid var(--dark); background:var(--green); color:var(--cream); }
+    .pantry .wrap { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:clamp(1.15rem,4vw,5rem); }
+    .pantry h2 { color:var(--mango); }
+    .pantry .copy { max-width:43ch; margin:.85rem 0 1.65rem; }
+    .pantry dl { margin:0; border-top:1px solid #fff8dc7c; }
+    .pantry dl div { display:grid; grid-template-columns:.37fr 1fr; gap:1rem; align-items:baseline; border-bottom:1px solid #fff8dc7c; padding:.86rem 0; }
+    .pantry dl dt { font:750 clamp(1.3rem,3vw,2.8rem)/.99 var(--title); }
+    .pantry dl dd { margin:0; }
+    .pickles { background:#234532; transform:rotate(-2deg); border:1px solid #fff8dcab; padding:.62rem; }
+    .pickles img { aspect-ratio:4/4.4; object-position:50% 68%; object-fit:cover; }
+    .pickles figcaption { padding:.55rem .3rem .15rem; font-size:.8rem; }
+    .journey { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(1.15rem,5vw,5rem); padding-block:clamp(3.5rem,8vw,7.5rem); }
+    .journey h2 { margin-bottom:1rem; color:var(--chili); }
+    .journey figure { margin-top:1.65rem; }
+    .journey img { aspect-ratio:1.47; object-fit:cover; }
+    .journey figcaption { margin:.55rem 0; font-size:.77rem; }
+    .timeline { padding:0; margin:0; list-style:none; display:grid; gap:1.5rem; }
+    .timeline li { position:relative; padding:0 0 1.15rem 1.55rem; border-left:1px solid var(--chili); }
+    .timeline li::before { content:""; position:absolute; left:-.35rem; top:.42rem; width:.62rem; height:.62rem; border-radius:50%; background:var(--chili); }
+    .timeline .phase { font-size:clamp(1.65rem,3.1vw,3rem); }
+    .timeline p { margin-top:.72rem; max-width:55ch; }
+    .report { background:#f9e19b; padding-block:clamp(2.7rem,6vw,5.25rem); border-block:2px solid var(--dark); }
+    .report .wrap { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.15rem,5vw,4.5rem); }
+    .report article p { margin-top:.8rem; max-width:45ch; }
+    .report article a { font-weight:700; }
+    .closing { background:var(--chili); color:var(--cream); }
+    .closing .wrap { display:grid; grid-template-columns:1fr .75fr; align-items:end; gap:1rem 3rem; padding-block:clamp(3rem,7.5vw,7rem); }
+    .closing p { margin-bottom:1rem; max-width:43ch; }
+    .button { display:inline-flex; min-height:49px; padding:.56rem 1rem; align-items:center; background:var(--cream); color:var(--dark); border:2px solid var(--dark); box-shadow:4px 4px var(--dark); text-decoration:none; font-weight:700; line-height:1.2; }
+    .button:hover { box-shadow:2px 2px var(--dark); text-decoration:underline; }
+    footer { padding-block:1.2rem; font-size:.8rem; }
+    footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem 2rem; }
+    @media(max-width:820px) { .intro,.journey,.closing .wrap { grid-template-columns:1fr; } .pantry .wrap { grid-template-columns:1fr; } .pickles { max-width:470px; } .journey figure { max-width:570px; } }
+    @media(max-width:560px) { nav .nav-optional { display:none; } .poster .wrap,.report .wrap { grid-template-columns:1fr; } .poster .wrap { gap:1.7rem; } .poster h1 { font-size:clamp(3.45rem,15vw,6.4rem); } .packing-card { width:91%; max-width:420px; margin:0 auto .7rem; } .packing-card img { aspect-ratio:1.56; } .pickles img { aspect-ratio:1.12; } .pantry dl div { grid-template-columns:1fr; gap:.45rem; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
-<body>
-  <div class="site-note">Unofficial website concept</div>
-  <header class="top">
-    <div class="wrap">
-      <a class="wordmark" href="./">Chatkara<small>Punjabi Achar</small></a>
-      <nav aria-label="Main navigation"><a href="#pantry">The pantry</a><a href="#enquiries">Bulk enquiries</a><a class="button pale" href="https://wa.me/919212027165?text=Hi%20Chatkara%21%20I%27d%20like%20to%20ask%20what%27s%20available.">Order enquiry</a></nav>
-    </div>
-  </header>
+<body id="top">
+  <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
+  <header class="header"><div class="wrap">
+    <a class="wordmark" href="#top">Chatkara<small>Punjabi Achar</small></a>
+    <nav aria-label="Main navigation"><a class="nav-optional" href="#about">About</a><a href="#pantry">The pantry</a><a href="#journey">The journey</a><a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Chatkara%20Punjabi%20Achar.">Message designer</a></nav>
+  </div></header>
   <main>
-    <section class="hero" aria-labelledby="headline">
-      <div class="wrap">
-        <div>
-          <p class="place">From a home kitchen in Burari, Delhi</p>
-          <h1 id="headline">A spoonful of Punjabi punch.</h1>
-          <p class="lead">Homemade Punjabi achar, chutney and murabba by Sukhvinder Kaur. Ask what’s in the kitchen today.</p>
-          <a class="button" href="#pantry">Explore the pantry</a>
-        </div>
-        <figure class="art" aria-label="Illustration of two pickle jars with colourful labels" role="img">
-          <div class="jar" aria-hidden="true"><span class="label"><small>Punjabi</small>Achar</span></div>
-          <div class="jar secondary" aria-hidden="true"><span class="label">Chutney</span></div>
-        </figure>
+    <section class="poster" aria-labelledby="title"><div class="wrap">
+      <div class="headline">
+        <p class="location">Burari, Delhi</p>
+        <h1 id="title">Chatkara<span>Punjabi Achar</span></h1>
+        <p class="lede">Homemade Punjabi pickles, chutney and murabba from Sukhvinder Kaur’s Delhi kitchen.</p>
+        <a href="#pantry">Explore the pantry</a>
+      </div>
+      <figure class="packing-card">
+        <img src="chilies.jpg" width="950" height="1425" alt="Illustrative photograph of vivid dried red chilies and a bowl of ground chili." fetchpriority="high">
+        <figcaption>Illustrative spice photography by <a href="https://unsplash.com/photos/dried-red-chilies-and-chili-powder-in-a-small-bowl-7eSYtfR6V9E">iKshana Productions</a></figcaption>
+      </figure>
+    </div></section>
+    <section class="intro wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">A pantry built at home.</h2>
+      <div class="copy">
+        <p>Chatkara began with the kind of Punjabi achar Sukhvinder Kaur already cooked for people around her in Delhi.</p>
+        <p>Her range now spans pickles, chutneys and murabba. Mango and ginger are among the achar varieties in the published profile. The same report describes garlic and a carrot-and-cauliflower pickle, with Sukhvinder still packaging orders by hand at the time of reporting.</p>
+        <p>Those details come from the <a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Samhita-CGF feature on Sukhvinder and Chatkara</a>.</p>
       </div>
     </section>
-    <section class="pantry wrap" id="pantry" aria-labelledby="pantry-heading">
-      <div class="pantry-heading"><h2 id="pantry-heading">What’s in the pantry?</h2><p>Message Chatkara to confirm current batches, ingredients, jar sizes and pricing.</p></div>
-      <ul class="grid">
-        <li><h3>Achar</h3><p>Ask about mango, garlic, ginger or carrot-and-cauliflower pickles.</p><a href="https://wa.me/919212027165?text=Hi%20Chatkara%21%20Which%20achar%20flavours%20are%20available%20today%3F">Ask about achar</a></li>
-        <li><h3>Chutney</h3><p>Find out which chutneys are available to add to your order.</p><a href="https://wa.me/919212027165?text=Hi%20Chatkara%21%20Which%20chutneys%20are%20available%20today%3F">Ask about chutney</a></li>
-        <li><h3>Murabba</h3><p>Ask about the sweet preserves in the current batch.</p><a href="https://wa.me/919212027165?text=Hi%20Chatkara%21%20Which%20murabba%20is%20available%20today%3F">Ask about murabba</a></li>
-      </ul>
-    </section>
-    <section class="enquiries" id="enquiries" aria-labelledby="bulk-heading">
-      <div class="wrap">
-        <h2 id="bulk-heading">Need more than a jar?</h2>
-        <div><p>For a bulk order, send the product, quantity and your preferred date on WhatsApp. Ask about the options for your area.</p><a class="button pale" href="https://wa.me/919212027165?text=Hi%20Chatkara%21%20I%27d%20like%20to%20ask%20about%20a%20bulk%20order.">Ask about a bulk order</a></div>
+    <section class="pantry" id="pantry" aria-labelledby="pantry-title"><div class="wrap">
+      <div>
+        <h2 id="pantry-title">The pantry</h2>
+        <p class="copy">Three types of preserves appear in the published Chatkara story. For a real order, check current batches, ingredients and availability with the business.</p>
+        <dl>
+          <div><dt>Achar</dt><dd>Punjabi pickle varieties mentioned in the report include mango, garlic, ginger and carrot with cauliflower.</dd></div>
+          <div><dt>Chutney</dt><dd>Chatkara also makes chutneys. Flavours and current stock aren’t specified in the feature.</dd></div>
+          <div><dt>Murabba</dt><dd>Sweet preserves are part of the range alongside the savoury products.</dd></div>
+        </dl>
       </div>
+      <figure class="pickles">
+        <img src="mango-pickle.jpg" width="945" height="1680" alt="Illustrative photograph of homemade mango and chili pickle in glass jars." loading="lazy">
+        <figcaption>Illustrative pickle photograph by <a href="https://commons.wikimedia.org/wiki/File:Raw_Mango,_Lemon_and_green_chili_pickle.jpg">Archanazende</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and framed.</figcaption>
+      </figure>
+    </div></section>
+    <section class="journey wrap" id="journey" aria-labelledby="journey-title">
+      <header>
+        <h2 id="journey-title">Sukhvinder’s journey</h2>
+        <p>Based on the <a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Samhita-CGF account</a>.</p>
+        <figure><img src="mangoes.jpg" width="1100" height="806" alt="Illustrative photograph of a market display of green mangoes." loading="lazy"><figcaption>Illustrative mango photograph by <a href="https://unsplash.com/photos/a-pile-of-green-mangoes-sitting-on-top-of-each-other-IdssljOpFEM">Noman</a>.</figcaption></figure>
+      </header>
+      <ol class="timeline">
+        <li><h3 class="phase">Small orders from her kitchen</h3><p>Sukhvinder started by selling homemade pickles to people who already knew her cooking. Sales paused during the pandemic.</p></li>
+        <li><h3 class="phase">Building the business</h3><p>She took part in entrepreneurship training in 2022. The feature describes how she learned to manage accounts and used a returnable grant to buy equipment and supplies.</p></li>
+        <li><h3 class="phase">Taking Chatkara to the market</h3><p>She brought her jars to functions and festival stalls. The feature reports that Chatkara developed repeat customers, fulfilled larger orders and reached customers abroad.</p></li>
+      </ol>
     </section>
+    <section class="report" aria-label="Customer reviews and public coverage"><div class="wrap">
+      <article>
+        <h3>Customer reviews</h3>
+        <p>Samhita reports that customers returned and sent Sukhvinder feedback videos. Public links to individual customer reviews could not be verified for this concept. <a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Read the reported customer story</a>.</p>
+      </article>
+      <article>
+        <h3>Where to read more</h3>
+        <p>The feature mentions Instagram and Facebook activity without giving a verified account link. The <a href="https://samhita.org/impact.html#:~:text=All%20Fired%20Up">Samhita-CGF story collection</a> is a public place to find the feature and see the business’s stall and ordering poster.</p>
+      </article>
+    </div></section>
+    <section class="closing" id="concept" aria-labelledby="concept-title"><div class="wrap">
+      <h2 id="concept-title">Discuss the website concept.</h2>
+      <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Chatkara%20Punjabi%20Achar.">Message the concept designer</a></div>
+    </div></section>
   </main>
-  <footer class="wrap"><span>Unofficial website concept for Chatkara Punjabi Achar.</span><a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Business profile at Samhita</a></footer>
+  <footer><div class="wrap"><span>Unofficial website concept · Chatkara Punjabi Achar</span><a href="#top">Back to top</a></div></footer>
 </body>
 </html>

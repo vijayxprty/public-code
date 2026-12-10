@@ -4,97 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A website concept for Shubharambh Family Salon in Pimple Saudagar, Pune, offering hair, beauty and bridal services.">
-  <meta name="theme-color" content="#143e39">
-  <title>Shubharambh Family Salon | Hair, Beauty & Bridal in Pune</title>
+  <meta name="description" content="An independent design concept for Shubharambh Family Salon in Pimple Saudagar, Pune.">
+  <meta name="theme-color" content="#221513">
+  <title>Shubharambh Family Salon · Pimple Saudagar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --teal:#143e39; --pine:#082921; --blush:#ffd3c4; --white:#fff7ef; --sea:#b8e0cf; --rust:#944337; --body:"Rethink Sans",Arial,sans-serif; --serif:"Instrument Serif",Georgia,serif; }
-    *,*::before,*::after { box-sizing:border-box; }
+    :root { --espresso:#221513; --raisin:#592438; --peach:#ffd4bd; --paper:#fff2e9; --white:#fffbf6; --line:#b69889; --display:"Instrument Serif",Georgia,serif; --body:"Rethink Sans",Arial,sans-serif; }
+    * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--white); color:var(--pine); font:1.0625rem/1.55 var(--body); }
-    a { color:inherit; text-underline-offset:.23em; }
-    a:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+    body { margin:0; background:var(--paper); color:var(--espresso); font:1.06rem/1.6 var(--body); }
+    p,figure { margin:0; }
     img { display:block; width:100%; height:auto; }
-    p { margin:0; }
-    .wrap { width:min(1300px,100% - clamp(36px,9vw,130px)); margin-inline:auto; }
-    .concept { padding:.4rem 1rem; text-align:center; border-bottom:1px solid #577f72; font-size:.78rem; }
-    .first { background:var(--teal); color:var(--white); }
-    .masthead { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.1rem; border-bottom:1px solid #719c8d; }
-    .wordmark { font:400 clamp(1.5rem,2.85vw,2.45rem)/.93 var(--serif); text-decoration:none; letter-spacing:-.025em; }
-    .wordmark span { display:block; font:600 .8rem/1.4 var(--body); letter-spacing:.04em; margin-top:.4rem; }
-    nav { display:flex; align-items:center; gap:clamp(1rem,3vw,2.7rem); font-size:.95rem; font-weight:600; }
-    nav a { text-decoration:none; }
-    nav a:not(.booking):hover { text-decoration:underline; }
-    .booking { text-decoration:none; font-weight:700; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:.62rem 1.2rem; border:1px solid var(--blush); background:var(--blush); color:var(--pine); border-radius:.35rem 1.6rem .35rem 1.6rem; line-height:1.2; }
-    .booking:hover { background:var(--white); border-color:var(--teal); color:var(--teal); }
-    .hero { position:relative; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:clamp(1.5rem,5vw,5rem); padding-block:clamp(3rem,7vw,6.6rem); }
-    .hero h1,.services h2,.visit h2 { font:400 clamp(3.7rem,8.1vw,9.2rem)/.84 var(--serif); margin:0; letter-spacing:-.025em; }
-    .hero h1 { color:var(--blush); }
-    .hero .place { font-weight:600; color:var(--sea); margin-bottom:1.5rem; }
-    .hero .lead { margin:1.55rem 0; max-width:34ch; }
-    figure { position:relative; margin:0; border-radius:52% 52% 1.5rem 1.5rem; padding:.55rem; border:1px solid #a4cdbd; }
-    figure img { border-radius:52% 52% .9rem .9rem; aspect-ratio:4/4.7; object-position:50% 40%; object-fit:cover; background:#397161; }
-    figure::before { content:""; position:absolute; width:23%; aspect-ratio:1; top:-1%; right:-1%; border:1px solid var(--blush); border-radius:50%; }
-    figure::after { content:"✦"; position:absolute; right:5%; top:2%; color:var(--blush); font-size:clamp(2rem,4.3vw,4.55rem); line-height:1; }
-    .services { padding-block:clamp(3rem,7vw,6.4rem); display:grid; grid-template-columns:.78fr 1.22fr; gap:clamp(1.3rem,6.2vw,7rem); }
-    .services h2,.visit h2 { font-size:clamp(3rem,5.7vw,6.1rem); }
-    .services header p { color:#38574e; margin-top:1.25rem; max-width:29ch; }
-    .service-list { border-top:1px solid #a7b6a8; }
-    .service-list details { padding:1rem 0; border-bottom:1px solid #a7b6a8; }
-    .service-list summary { padding:.2rem 3rem .2rem 0; position:relative; cursor:pointer; font:400 clamp(1.9rem,3.7vw,3.3rem)/.95 var(--serif); list-style:none; }
-    .service-list summary::-webkit-details-marker { display:none; }
-    .service-list summary::after { position:absolute; content:"+"; display:grid; place-items:center; border-radius:50%; background:var(--sea); width:2rem; height:2rem; font:500 1.35rem/1 var(--body); inset:50% 0 auto auto; transform:translateY(-50%); }
-    .service-list details[open] summary::after { content:"−"; }
-    .service-list details p { color:#38574e; max-width:45ch; padding-top:.55rem; }
-    .visit { background:var(--sea); border-radius:3.7rem .7rem 3.7rem .7rem; padding:clamp(1.9rem,5vw,4.1rem); display:grid; grid-template-columns:1fr .85fr; gap:2rem; align-items:center; }
-    .visit address { font-style:normal; margin-bottom:.95rem; }
-    .visit .booking { border-color:var(--pine); background:var(--pine); color:var(--white); margin-right:.6rem; }
-    .visit .booking:hover { background:var(--teal); }
-    footer { padding-block:2rem 1.75rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.2rem; font-size:.82rem; color:#3a564f; }
-    @media (max-width:750px) { .hero,.services,.visit { grid-template-columns:1fr; } .hero { gap:2.25rem; } figure { max-width:510px; } figure img { aspect-ratio:4/4.3; } .visit { gap:1rem; } }
-    @media (max-width:475px) { nav a:not(.booking) { display:none; } }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    a { color:inherit; text-underline-offset:.22em; }
+    a:focus-visible, summary:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
+    h1,h2,h3 { font:400 clamp(3rem,6.9vw,7rem)/.89 var(--display); letter-spacing:-.023em; margin:0; }
+    h3 { font-size:clamp(2.08rem,4vw,4rem); }
+    .wrap { width:min(1280px,100% - clamp(36px,10vw,144px)); margin-inline:auto; }
+    .utility { color:var(--espresso); background:var(--peach); text-align:center; padding:.34rem .75rem; font-size:.76rem; }
+    .hero-shell { position:relative; isolation:isolate; overflow:hidden; background:var(--espresso); color:var(--white); }
+    .hero-shell .portrait { position:absolute; width:62%; height:100%; right:0; top:0; object-fit:cover; object-position:50% 39%; z-index:-2; animation:portrait-focus 1s ease-out both; }
+    .hero-shell::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--espresso) 0%,#221513f7 26%,#221513e0 40%,#22151320 74%),linear-gradient(#18111182 0%,transparent 22%); }
+    @keyframes portrait-focus { from { opacity:.68; transform:scale(1.04); } to { opacity:1; transform:none; } }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.12rem; border-bottom:1px solid #ffd4bd7a; }
+    .wordmark { text-decoration:none; font:400 clamp(1.45rem,2.7vw,2.3rem)/.85 var(--display); }
+    .wordmark small { display:block; font:600 .77rem/1.2 var(--body); margin-top:.34rem; }
+    nav { display:flex; flex-wrap:wrap; justify-content:end; align-items:center; gap:clamp(.65rem,2vw,2rem); font-size:.91rem; }
+    nav a { text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+    .hero { min-height:clamp(510px,52vw,775px); display:grid; align-content:center; align-items:center; padding-block:clamp(3rem,8vw,6.5rem); animation:headline-in .66s .12s ease-out both; }
+    .hero h1 { color:var(--peach); font-size:clamp(4rem,8.8vw,9.8rem); max-width:7.5ch; }
+    .hero p { max-width:37ch; line-height:1.48; }
+    .hero .lead { margin:1.18rem 0 1.35rem; }
+    @keyframes headline-in { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+    .place { font-size:.9rem; font-weight:700; margin-bottom:1.05rem; }
+    .button { display:inline-flex; width:max-content; max-width:100%; min-height:49px; align-items:center; justify-content:center; padding:.58rem 1.13rem; border:1px solid var(--espresso); background:var(--espresso); color:var(--white); border-radius:.32rem; font-weight:700; font-size:.96rem; line-height:1.2; text-decoration:none; }
+    .button.peach { color:var(--espresso); background:var(--peach); border-color:var(--peach); }
+    .button:hover { text-decoration:underline; }
+    .photo-label { color:#e7c8b7; padding-top:.18rem; padding-bottom:.5rem; font-size:.74rem; }
+    .intro { padding-block:clamp(4rem,10vw,9rem); display:grid; grid-template-columns:1.18fr .82fr; align-items:start; gap:clamp(1.4rem,6vw,7rem); }
+    .intro h2 { max-width:9ch; color:var(--raisin); }
+    .intro .story p+p { margin-top:1.25rem; }
+    .intro .story p:first-child { font-size:1.18rem; font-weight:700; }
+    .opening { margin-bottom:.65rem; font-size:.87rem; font-weight:700; }
+    .lookbook { background:var(--raisin); color:var(--white); display:grid; grid-template-columns:1fr 1fr; }
+    .lookbook figure img { aspect-ratio:6/5; object-fit:cover; object-position:50% 42%; }
+    .lookbook figure:first-child img { object-position:50% 34%; }
+    .lookbook figure figcaption { font-size:.76rem; color:#f5d1bf; padding:.6rem clamp(1rem,3vw,2.5rem) .7rem; }
+    .lookbook figure:first-child { border-right:1px solid #fff2e975; }
+    .services { padding-block:clamp(3.6rem,8vw,7rem); }
+    .services .deck { margin:1rem 0 2rem; max-width:50ch; }
+    .service-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1rem,4vw,4rem); }
+    .service-grid .menu { border-top:1px solid var(--line); }
+    .menu details { border-bottom:1px solid var(--line); }
+    .menu summary { list-style:none; padding:1rem 2.75rem 1rem 0; position:relative; cursor:pointer; color:var(--raisin); font:400 clamp(2.08rem,4.2vw,4rem)/.94 var(--display); }
+    .menu summary::-webkit-details-marker { display:none; }
+    .menu summary::after { content:"+"; position:absolute; inset:50% .2rem auto auto; transform:translateY(-50%); color:var(--espresso); font:400 1.64rem/1 var(--body); }
+    .menu details[open] summary::after { content:"−"; }
+    .menu details p { max-width:46ch; padding:0 0 1.25rem; }
+    .prep { align-self:start; padding:clamp(1.4rem,3.5vw,3.3rem); background:var(--peach); }
+    .prep h3 { margin-bottom:.75rem; }
+    .prep p+p { margin-top:.65rem; }
+    .visit { padding-block:clamp(2.75rem,7vw,6rem); background:#f8dfd1; }
+    .visit .wrap { display:grid; grid-template-columns:.9fr 1.1fr; align-items:start; gap:clamp(1rem,5vw,4rem); }
+    .visit address { font-style:normal; margin:.75rem 0; }
+    .visit .links { display:grid; gap:.85rem; }
+    .visit .links a { font-weight:700; width:max-content; }
+    .proof { display:grid; grid-template-columns:1fr 1fr; padding-block:clamp(3rem,7vw,5rem); gap:clamp(1rem,5vw,4rem); }
+    .proof article { padding-top:1.15rem; border-top:1px solid var(--line); }
+    .proof p { margin-top:.75rem; max-width:38ch; }
+    .social-links { display:flex; flex-wrap:wrap; gap:.6rem 1.25rem; margin-top:1.15rem; font-weight:700; }
+    .post-links { list-style:none; margin:1rem 0 0; padding:0; display:grid; border-top:1px solid var(--line); }
+    .post-links a { display:flex; justify-content:space-between; gap:1rem; align-items:baseline; padding:.63rem 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--raisin); font-weight:700; }
+    .post-links a:hover { text-decoration:underline; }
+    .post-links span { color:#694137; font-size:.75rem; font-weight:500; }
+    .post-preview { margin-top:.95rem; }
+    .post-preview summary { cursor:pointer; width:fit-content; font-weight:700; }
+    .post-preview iframe { display:block; width:min(100%,380px); height:560px; margin-top:.75rem; border:0; background:white; }
+    .closing { background:var(--espresso); color:var(--white); padding-block:clamp(2.8rem,6vw,6rem); }
+    .closing .wrap { display:grid; grid-template-columns:1.05fr .95fr; align-items:end; gap:1.5rem 2.2rem; }
+    .closing h2 { color:var(--peach); }
+    .closing p { max-width:37ch; margin-bottom:1.05rem; }
+    footer { padding-block:1.3rem; color:#673f3a; font-size:.8rem; }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.65rem 2rem; }
+    @media(max-width:775px) { .intro,.service-grid,.visit .wrap,.proof,.closing .wrap { grid-template-columns:1fr; } .hero-shell .portrait { width:76%; } .hero-shell::after { background:linear-gradient(90deg,var(--espresso),#221513b5 46%,transparent 100%),linear-gradient(#18111182 0%,transparent 19%); } }
+    @media(max-width:540px) { .nav .nav-optional { display:none; } .hero-shell .portrait { width:100%; object-position:56% 45%; } .hero-shell::after { background:linear-gradient(0deg,#221513 1%,#221513c9 27%,#22151315 87%,#22151367),linear-gradient(90deg,#2215136b,transparent); } .hero { min-height:630px; align-content:end; padding-top:9rem; padding-bottom:2.3rem; } .hero h1 { font-size:clamp(3.6rem,16vw,6rem); } .lookbook { grid-template-columns:1fr; } .lookbook figure img { aspect-ratio:1.35; } .lookbook figure:first-child { border-right:none; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
-<body>
-  <div class="first">
-    <div class="concept">Unofficial website concept</div>
-    <header class="wrap masthead">
-      <a href="./" class="wordmark">Shubharambh <span>Family Salon</span></a>
-      <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#visit">Visit</a><a class="booking" href="https://wa.me/919552505762?text=Hi%20Shubharambh%20Family%20Salon%2C%20I%27d%20like%20to%20ask%20about%20an%20appointment.">Ask about a slot</a></nav>
+<body id="top">
+  <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
+  <div class="hero-shell">
+    <img class="portrait" src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
+    <header class="wrap nav">
+      <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
+      <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">Message designer</a></nav>
     </header>
+    <div class="wrap hero">
+      <span class="place">Pimple Saudagar, Pune</span>
+      <h1>A look that feels like you.</h1>
+      <p class="lead">Hair colour and styling, facials, and bridal makeup at a unisex salon in Pimple Saudagar.</p>
+      <a class="button peach" href="#services">Explore salon services</a>
+    </div>
+    <p class="wrap photo-label">Illustrative portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></p>
   </div>
   <main>
-    <div class="first">
-      <section class="hero wrap" aria-labelledby="main-heading">
-        <div>
-          <p class="place">Pimple Saudagar, Pune</p>
-          <h1 id="main-heading">A little time in the salon chair.</h1>
-          <p class="lead">Hair, beauty and makeup for everyday plans and big occasions at a unisex salon in Pimple Saudagar.</p>
-          <a class="booking" href="#services">Explore salon services</a>
+    <section class="intro wrap" id="salon" aria-labelledby="salon-title">
+      <header><p class="opening">About the salon</p><h2 id="salon-title">From everyday styling to bridal makeup.</h2></header>
+      <div class="story">
+        <p>Shubharambh is a unisex family salon at The Crest in Pimple Saudagar, Pune.</p>
+        <p>The salon’s public profile describes more than a decade of experience across hair, beauty and makeup. It lists colour, styling, facials and bridal makeup. The salon shares examples of its work through its Instagram, Facebook and video links.</p>
+        <p>Colour and facials are part of its everyday menu. Bridal makeup is a separate service for dates that benefit from planning in advance. Service details and experience come from the <a href="https://linktr.ee/shubharambh_family_salon">salon’s public profile</a>.</p>
+      </div>
+    </section>
+    <div class="lookbook" aria-label="Illustrative salon and bridal photography">
+      <figure><img src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a></figcaption></figure>
+      <figure><img src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
+    </div>
+    <section class="wrap services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">The service menu</h2>
+      <p class="deck">Explore the services Shubharambh advertises and what to bring to the conversation for each.</p>
+      <div class="service-grid">
+        <div class="menu">
+          <details open><summary>Hair colour &amp; styling</summary><p>A reference photo and a note about your current colour can help you explain the look you want. Ask what can be done during the visit and what upkeep the style needs.</p></details>
+          <details><summary>Facials</summary><p>Describe what you are looking for from the appointment. Mention known sensitivities before choosing a facial or using products on your skin.</p></details>
+          <details><summary>Bridal makeup</summary><p>Have your ceremony date, timing and venue to hand. Bring any references for your makeup and outfit so you can discuss the look together.</p></details>
         </div>
-        <figure><img src="portrait.jpg" alt="Illustrative portrait of a woman with long dark hair." width="1050" height="1575" fetchpriority="high"></figure>
-      </section>
-    </div>
-  <section class="wrap services" id="services" aria-labelledby="services-heading">
-    <header><h2 id="services-heading">Find the right service.</h2><p>Choose a service to see what you can ask the salon about.</p></header>
-    <div class="service-list">
-      <details open><summary>Hair colour &amp; styling</summary><p>Share a photo of the colour or style you have in mind and ask the team about your options.</p></details>
-      <details><summary>Facials</summary><p>Ask the salon about available facial services and tell them if you have sensitivities.</p></details>
-      <details><summary>Bridal makeup</summary><p>Start with your wedding date and the look you're planning, then ask about availability.</p></details>
-    </div>
-  </section>
-  <section class="wrap visit" id="visit" aria-labelledby="visit-heading">
-    <h2 id="visit-heading">See you in Pimple Saudagar.</h2>
-    <div>
-      <address>Shop 4, The Crest, Malpani Estates<br>Shiv Sai Lane, Pimple Saudagar<br>Pimpri-Chinchwad, Pune</address>
-      <p><a class="booking" href="https://wa.me/919552505762?text=Hi%20Shubharambh%20Family%20Salon%2C%20I%27d%20like%20to%20ask%20about%20an%20appointment.">Message the salon</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Shubharambh%20Family%20Salon%20The%20Crest%20Pimple%20Saudagar">Directions</a></p>
-    </div>
-  </section>
+        <aside class="prep"><h3>Planning a visit?</h3><p>Confirm your service and its expected duration with the salon ahead of time.</p><p>You’ll find the listed address and the salon’s social profiles below.</p></aside>
+      </div>
+    </section>
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 id="visit-title">The Crest, Pune.</h2>
+        <div>
+          <p>The salon’s public listing places it at Malpani Estates in Pimple Saudagar.</p>
+          <address>Shop 4, The Crest · Shiv Sai Lane<br>Pimple Saudagar, Pimpri-Chinchwad, Pune</address>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shubharambh%20Family%20Salon%20The%20Crest%20Pimple%20Saudagar">Look up the salon on Maps</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="proof wrap" aria-label="Social profiles and reviews">
+      <article>
+        <h3>The salon’s public work</h3>
+        <p>Visit the salon’s own channels to see the work it shares.</p>
+        <ul class="post-links" aria-label="Selected public Instagram posts">
+          <li><a href="https://www.instagram.com/shubharambh_salon/p/DQPSNsmAeIu/">View salon photograph <span>Instagram post</span></a></li>
+          <li><a href="https://www.instagram.com/shubharambh_salon/p/DQPSE-DAW5F/">View another studio photo <span>Instagram post</span></a></li>
+          <li><a href="https://www.instagram.com/shubharambh_salon/reel/DfXZfJLBZWj/">Watch the salon’s makeup reel <span>Instagram reel</span></a></li>
+        </ul>
+        <details class="post-preview"><summary>Load a salon post here</summary><iframe data-src="https://www.instagram.com/p/DQPSNsmAeIu/embed/" title="Public Instagram post by Shubharambh Family Salon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>
+        <div class="social-links"><a href="https://www.instagram.com/shubharambh_salon/">Instagram profile</a><a href="https://www.youtube.com/@makeupsamrajya9220">YouTube</a><a href="https://www.facebook.com/profile.php?id=61558942332305">Facebook</a></div>
+      </article>
+      <article><h3>Customer reviews</h3><p>No public customer comments could be verified at this exact location. The salon’s <a href="https://linktr.ee/shubharambh_family_salon">public profile</a> links to its storefront details and social channels.</p></article>
+    </section>
+    <section class="closing" id="concept" aria-labelledby="concept-title">
+      <div class="wrap">
+        <h2 id="concept-title">Discuss the website concept.</h2>
+        <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button peach" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">Message the concept designer</a></div>
+      </div>
+    </section>
   </main>
-  <footer class="wrap"><span>Unofficial website concept for Shubharambh Family Salon.</span><span><a href="https://linktr.ee/shubharambh_family_salon">Business profile</a> · <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Illustrative photo by Arnab De</a></span></footer>
+  <footer><div class="wrap"><span>Unofficial website concept · Shubharambh Family Salon</span><a href="#top">Back to top</a></div></footer>
+  <script>
+    const preview = document.querySelector('.post-preview');
+    preview.addEventListener('toggle', () => {
+      const frame = preview.querySelector('iframe');
+      if (preview.open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+    });
+  </script>
 </body>
 </html>
