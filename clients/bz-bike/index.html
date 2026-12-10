@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="../interactions.css">
+  <script src="../interactions.js" defer></script>
+  <script src="atelier.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -18,9 +21,9 @@
     <div class="shell nav">
       <a class="brand" href="#main"><span>BZ</span><span>BIKE</span></a>
       <nav aria-label="Navigation principale">
-        <a href="#atelier">L’atelier</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a><a href="#journal">Journal</a>
+        <a href="#atelier">L’atelier</a><a href="#demande">Demande</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a>
       </nav>
-      <a class="nav-cta" href="https://wa.me/919041961669?text=Bonjour%2C%20j%E2%80%99aimerais%20%C3%A9changer%20sur%20le%20concept%20de%20site%20BZ%20Bike.">Échanger sur le site</a>
+      <a class="nav-cta" href="tel:+919041961669" aria-label="Appeler le concepteur au +91 90419 61669">+91 90419 61669</a>
     </div>
     <div class="shell label-line"><span>Castelnaudary · Lauragais</span><span>Concept indépendant</span></div>
   </header>
@@ -32,7 +35,7 @@
         <p class="label"><span class="signal" aria-hidden="true"></span> Réparation vélo itinérante</p>
         <h1 id="hero-title">On reprend<br>la route<span>.</span></h1>
         <p class="hero-intro">Un camion-atelier pour les vélos du quotidien et les grandes échappées le long du canal du Midi.</p>
-        <a class="button" href="#atelier">Explorer les réparations</a>
+        <div class="hero-actions"><a class="button" href="#demande">Décrire une panne</a><a href="#atelier">Explorer les réparations</a></div>
       </div>
       <div class="shell hero-caption"><span>Au fil du canal du Midi</span><span>Visuel d’illustration</span></div>
     </section>
@@ -56,6 +59,35 @@
           <details><summary>Trottinettes <span aria-hidden="true"></span></summary><p>Réparation de trottinettes classiques et électriques, selon le problème et les pièces nécessaires.</p></details>
           <a class="source" href="https://www.pagesjaunes.fr/pros/61672225">Prestations référencées sur PagesJaunes</a>
         </div>
+      </div>
+    </section>
+
+    <section class="service-request" id="demande" aria-labelledby="request-title">
+      <div class="shell request-grid">
+        <div class="request-copy">
+          <p class="label">Le diagnostic en route</p>
+          <h2 id="request-title">Quel vélo&nbsp;?</h2>
+          <p>Choisissez votre vélo pour préparer les détails utiles avant un dépannage.</p>
+          <div class="bike-choices" aria-label="Choisir un type de vélo">
+            <button type="button" data-bike-choice="Vélo de route" aria-pressed="true">Route</button>
+            <button type="button" data-bike-choice="VTT" aria-pressed="false">VTT</button>
+            <button type="button" data-bike-choice="Vélo électrique" aria-pressed="false">Électrique</button>
+            <button type="button" data-bike-choice="Trottinette" aria-pressed="false">Trottinette</button>
+          </div>
+          <p class="request-hint" id="bike-hint" aria-live="polite">Pour un vélo de route, indiquez où vous êtes et ce que vous ressentez en roulant, par exemple un bruit ou un dérailleur qui saute.</p>
+        </div>
+        <form class="request-form" data-service-form="BZ Bike" data-message-title="Demande de réparation (concept)">
+          <h3>Préparer la demande</h3>
+          <div class="request-fields">
+            <label>Nom<input name="name" autocomplete="name" required></label>
+            <label>Téléphone<input type="tel" name="phone" autocomplete="tel" required></label>
+            <label>Type de vélo<select name="service" required><option>Vélo de route</option><option>VTT</option><option>Vélo électrique</option><option>Trottinette</option></select></label>
+            <label>Date souhaitée<input type="date" name="date"></label>
+            <label class="request-details">Commune et problème<textarea name="notes" rows="3" placeholder="Ex. Castelnaudary, bruit à la roue avant" required></textarea></label>
+          </div>
+          <button type="submit" class="button dark">Ouvrir la demande dans WhatsApp</button>
+          <p class="fineprint">La demande s’ouvre en brouillon WhatsApp à l’attention du concepteur du site.</p>
+        </form>
       </div>
     </section>
 
@@ -97,7 +129,7 @@
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-grid"><div><p class="label">À propos de ce site</p><h2 id="contact-title">Parlons de<br>ce concept.</h2></div><div class="contact-copy"><p>Une question sur cette présentation de BZ Bike ? Écrivez au concepteur du site sur WhatsApp.</p><a class="button dark" href="https://wa.me/919041961669?text=Bonjour%2C%20j%E2%80%99aimerais%20%C3%A9changer%20sur%20le%20concept%20de%20site%20BZ%20Bike.">Écrire au concepteur sur WhatsApp</a></div></div>
+      <div class="shell contact-grid"><div><p class="label">À propos de ce site</p><h2 id="contact-title">Parlons de<br>ce concept.</h2></div><div class="contact-copy"><p>Pour toute question sur cette présentation de BZ Bike, contactez le concepteur.</p><div class="contact-options"><a class="button dark" href="https://wa.me/919041961669?text=Bonjour%2C%20j%E2%80%99aimerais%20%C3%A9changer%20sur%20le%20concept%20de%20site%20BZ%20Bike.">WhatsApp</a><a href="tel:+919041961669">Appeler le +91 90419 61669</a><a href="mailto:vijay.xprty@gmail.com">vijay.xprty@gmail.com</a></div></div></div>
     </section>
   </main>
   <footer class="mastfoot"><div class="shell foot-inner"><span>BZ BIKE · Concept de site non officiel · Visuels générés à titre d’illustration</span><a href="../">Voir les autres concepts</a></div></footer>

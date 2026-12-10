@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../interactions.css">
+<script src="../interactions.js" defer></script>
 <style>
 :root{--plum:#27172e;--rose:#623f5b;--apricot:#ffd1ae;--china:#fff4e8;--line:#a8849e;--dark-line:#79566f;--display:"Playfair Display",Georgia,serif;--body:"Instrument Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--plum);color:var(--china);font:1rem/1.65 var(--body)}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}.wrap{width:min(1330px,calc(100% - 9vw));margin-inline:auto}.small{font-size:.82rem;line-height:1.4}.label{font-size:.87rem;font-weight:700}.main-link{font-weight:700;text-underline-offset:.22em}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;background:var(--apricot);border:1px solid var(--apricot);color:var(--plum);padding:.65rem 1.2rem;font-weight:700;text-decoration:none}.button:hover{background:var(--china)}.pad{padding-block:clamp(3rem,7.8vw,8rem)}
@@ -24,13 +26,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
 @media(max-width:850px){.nav{grid-template-columns:1fr auto}.concept{grid-column:1/-1;grid-row:1;justify-self:start}.hero{gap:1.35rem}}
 @media(max-width:650px){.nav{grid-template-columns:1fr;gap:.55rem}.links{font-size:.87rem}.hero,.about-inner,.story-inner,.notes,.contact .wrap{grid-template-columns:1fr}.hero .visual{padding:.4rem .4rem .4rem 0}.hero img{aspect-ratio:1.22}.desk{gap:.7rem}.desk img,.desk figure:nth-child(2) img{aspect-ratio:1.08}.specialty-list{grid-template-columns:1fr}.specialty-list article,.specialty-list article:first-child{padding:1rem 0;border:0}.specialty-list article+article{border-top:1px solid var(--dark-line)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{animation:none}.case::before{transition:none}}
+.config{background:#382441;border-block:1px solid var(--dark-line)}.config-intro{display:grid;grid-template-columns:1fr .65fr;gap:1rem 2rem;align-items:end;margin-bottom:1.5rem}.config-intro p{max-width:40ch}.planner{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);min-height:24rem}.planner-stage{min-height:19rem;position:relative;display:grid;place-items:center;padding:1rem;background:radial-gradient(ellipse at center,#6a455d,var(--plum) 73%);overflow:hidden}.planner-stage p{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);width:calc(100% - 2rem);color:var(--apricot);text-align:center;font-size:.84rem}.box-drawing{--box-width:43%;--box-height:4rem;position:relative;width:var(--box-width);height:var(--box-height);border:1px solid var(--apricot);border-radius:.18rem;background:repeating-linear-gradient(4deg,#704937 0 5px,#7b503c 5px 7px,#714637 7px 11px);box-shadow:.5rem .6rem 0 #231124;transition:width .5s cubic-bezier(.25,.72,.28,1.1),height .5s cubic-bezier(.25,.72,.28,1.1)}.box-drawing::before{content:"";position:absolute;width:calc(100% + .2rem);top:-32%;left:-.1rem;height:30%;border:1px solid var(--apricot);border-radius:.18rem;background:#ac7662;transform:skew(-12deg);transform-origin:bottom left}.box-drawing::after{content:"";position:absolute;left:calc(50% - .38rem);top:20%;width:.76rem;height:.55rem;border:1px solid #ffe6b9;background:#dbab74;border-radius:.12rem}.box-drawing[data-size="letters"]{--box-width:61%;--box-height:5rem}.box-drawing[data-size="archive"]{--box-width:76%;--box-height:6rem}.planner-form{background:var(--plum);padding:clamp(1.2rem,4vw,3rem);border-left:1px solid var(--line)}.planner-form h3{font:600 clamp(1.55rem,3vw,2.8rem)/1.05 var(--display);color:var(--apricot);margin:.55rem 0}.planner-form .sample-price{font-weight:700;margin:.75rem 0}.box-options{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}.box-options button{background:transparent;color:var(--china);border:1px solid var(--line);padding:.54rem .7rem;min-height:42px;font:700 .89rem/1.1 var(--body);cursor:pointer}.box-options button[aria-pressed=true]{background:var(--apricot);border-color:var(--apricot);color:var(--plum)}.box-options button:focus-visible,.cart-text:focus-visible{outline:3px solid var(--apricot);outline-offset:4px}.cart-text{background:none;border:0;padding:.55rem 0;margin-left:.65rem;color:var(--china);text-decoration:underline;text-underline-offset:.22em;font:700 .88rem var(--body);cursor:pointer}.contact-links{display:flex;gap:.55rem 1rem;flex-wrap:wrap;margin-top:.45rem;font-weight:700;text-underline-offset:.22em}
+@media(max-width:660px){.config-intro,.planner{grid-template-columns:1fr}.planner-form{border-left:0;border-top:1px solid var(--line)}.planner-stage{min-height:14rem}}
+@media(prefers-reduced-motion:reduce){.box-drawing{transition:none}}
 </style>
 </head>
-<body>
+<body data-order-page="le-beau-boxes" data-currency="USD" data-business="Le Beau Boxes">
 <header>
   <nav class="wrap nav" aria-label="Main navigation">
     <a class="brand" href="#top">Le Beau Boxes</a>
-    <div class="links"><a href="#about">The maker</a><a href="#capsule">Time capsule</a><a href="#enquire">Discuss concept</a></div>
+    <div class="links"><a href="#box-planner">Plan a box</a><a href="#capsule">Time capsule</a><a href="#enquire">Contact</a></div>
     <span class="concept small">Unofficial website concept</span>
   </nav>
 </header>
@@ -40,10 +45,27 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
       <p class="label">A Portland Saturday Market maker</p>
       <h1 id="hero-title">Objects made <em>to keep.</em></h1>
       <p>Handcrafted boxes from the maker behind Portland Saturday Market’s anniversary time capsule.</p>
-      <a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Le%20Beau%20Boxes%20website%20concept.">Message the designer on WhatsApp</a>
-      <p class="small">For enquiries about this website concept.</p>
+      <a class="button" href="#box-planner">Plan a keepsake box</a>
     </div>
     <figure class="visual"><img src="woodwork.webp" alt="An open wooden box with compartments and visible wood grain" fetchpriority="high"><figcaption>Illustrative photograph</figcaption></figure>
+  </section>
+  <section class="config pad" id="box-planner" aria-labelledby="planner-title">
+    <div class="wrap">
+      <div class="config-intro"><h2 id="planner-title">Find a size that fits.</h2><p>Use this concept planner to compare approximate dimensions and sample USD prices. The designer will confirm any enquiry. No payment is processed here.</p></div>
+      <div class="planner">
+        <div class="planner-stage" aria-hidden="true"><div class="box-drawing" id="box-drawing" data-size="pocket"></div><p id="box-size-label">6 × 4 × 2 in</p></div>
+        <div class="planner-form">
+          <div class="box-options" aria-label="Choose a keepsake box size">
+            <button type="button" data-box="pocket" aria-pressed="true">Pocket</button>
+            <button type="button" data-box="letters" aria-pressed="false">Letters</button>
+            <button type="button" data-box="archive" aria-pressed="false">Archive</button>
+          </div>
+          <div aria-live="polite"><h3 id="box-model">Pocket box</h3><p id="box-detail">6 × 4 × 2 in · A sample size for a few small keepsakes.</p><p class="sample-price" id="box-price">Sample · $48.00</p></div>
+          <button type="button" class="button" id="box-add" data-cart-add data-name="Pocket box · 6 × 4 × 2 in" data-price="48.00">Add this box</button>
+          <button type="button" class="cart-text" data-cart-open>View cart (<span data-cart-count>0</span>)</button>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="about pad" id="about">
     <div class="wrap">
@@ -93,7 +115,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
   <section class="contact pad" id="enquire">
     <div class="wrap">
       <h2>Talk about the website.</h2>
-      <div><p>Interested in adapting this concept for Le Beau Boxes? Discuss the design and content with Vijay.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Le%20Beau%20Boxes%20website%20concept.">Message the designer on WhatsApp</a><p class="small">This opens a chat with the concept designer.</p></div>
+      <div><p>Discuss the box planner or website design with Vijay, the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Le%20Beau%20Boxes%20website%20concept.">WhatsApp the designer</a><div class="contact-links"><a href="tel:+919041961669">Call +91 90419 61669</a><a href="mailto:vijay.xprty@gmail.com">Email Vijay</a></div></div>
     </div>
   </section>
 </main>
@@ -101,5 +123,31 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
   <span>Le Beau Boxes · Unofficial website concept</span>
   <details><summary>Photography credits</summary><p><a href="https://unsplash.com/photos/opened-brown-wooden-box-I6uvtfsqbTU">Octavian-Dan Craciun</a> · <a href="https://unsplash.com/photos/a-knife-and-some-wood-shavings-on-a-table-Zw_3GoPXzI4">Bailey Alexander</a> · <a href="https://unsplash.com/photos/brown-wooden-box-UChknR2z5EM">Jouwen Wang</a></p></details>
 </footer>
+<script>
+  const boxModels = {
+    pocket: {name: 'Pocket box', size: '6 × 4 × 2 in', price: '48.00', description: 'A sample size for a few small keepsakes.'},
+    letters: {name: 'Letter box', size: '9 × 6 × 3 in', price: '76.00', description: 'A sample size for folded letters and smaller prints.'},
+    archive: {name: 'Archive box', size: '12 × 9 × 4 in', price: '112.00', description: 'A sample size for a larger collection of notes or photographs.'},
+  };
+  const boxOptions = document.querySelectorAll('[data-box]');
+  const boxDrawing = document.getElementById('box-drawing');
+  const boxSize = document.getElementById('box-size-label');
+  const boxName = document.getElementById('box-model');
+  const boxDetail = document.getElementById('box-detail');
+  const boxPrice = document.getElementById('box-price');
+  const boxAdd = document.getElementById('box-add');
+  boxOptions.forEach(button => button.addEventListener('click', () => {
+    const option = button.dataset.box;
+    const model = boxModels[option];
+    boxOptions.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    boxDrawing.dataset.size = option;
+    boxSize.textContent = model.size;
+    boxName.textContent = model.name;
+    boxDetail.textContent = model.size + ' · ' + model.description;
+    boxPrice.textContent = 'Sample · $' + model.price;
+    boxAdd.dataset.name = model.name + ' · ' + model.size;
+    boxAdd.dataset.price = model.price;
+  }));
+</script>
 </body>
 </html>

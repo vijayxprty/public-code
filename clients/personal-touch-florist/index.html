@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Rethink+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../interactions.css">
 </head>
-<body>
+<body data-order-page="personal-touch-florist" data-currency="ZAR" data-business="Personal Touch Florist">
   <a class="skip" href="#main">Skip to content</a>
   <header class="head">
     <a class="brand" href="#main">Personal Touch <span>Florist</span></a>
-    <nav aria-label="Main navigation"><a href="#boutique">Boutique</a><a href="#specialities">Flowers &amp; events</a><a href="#journal">Journal</a></nav>
+    <nav aria-label="Main navigation"><a href="#boutique">Boutique</a><a href="#flower-counter">Flower counter</a><a href="#journal">Journal</a></nav>
     <span class="status">Unofficial website concept</span>
   </header>
   <main id="main">
@@ -27,8 +28,9 @@
         <figure class="gallery-right"><img src="arch.jpg" width="1200" height="1600" alt="A walkway beneath an arch covered in white blossoms"><figcaption>Garden weddings</figcaption></figure>
       </div>
       <p class="gallery-note">Illustrative photography</p>
-      <div class="opening-actions"><a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Personal%20Touch%20Florist%20website%20concept.">Discuss this concept</a><small>WhatsApp opens a chat with the concept designer.</small></div>
+      <div class="opening-actions"><a class="cta" href="#flower-counter">Find your arrangement</a><a class="designer-jump" href="#designer-contacts">Contact the concept designer</a></div>
     </section>
+    <aside id="designer-contacts" class="designer-strip" aria-label="Concept designer contact details"><div class="bound"><p>Enquiries go to the concept designer.</p><div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Personal%20Touch%20Florist%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Personal%20Touch%20Florist%20website%20concept">Email</a></div></div></aside>
     <section class="bound about" id="boutique" aria-labelledby="boutique-title">
       <div class="about-text">
         <p class="eyebrow">The neighbourhood boutique</p><h2 id="boutique-title">191 Musgrave Road.</h2>
@@ -37,6 +39,41 @@
         <a class="source" href="https://www.findglocal.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Read the boutique’s public profile</a>
       </div>
       <figure><img src="atelier.jpg" width="1400" height="2100" loading="lazy" alt="A florist arranging foliage and flowers, illustrative stock photograph"><figcaption>Illustrative photograph by Teona Swift</figcaption></figure>
+    </section>
+    <section class="finder" id="flower-counter" aria-labelledby="finder-title">
+      <div class="bound">
+        <div class="finder-head">
+          <div><p class="eyebrow">The sample flower counter</p><h2 id="finder-title">Find flowers for the moment.</h2><p class="finder-disclosure">Sample arrangements and prices in South African rand. No payment is processed. Requests go to the concept designer and are subject to confirmation.</p></div>
+          <button class="flower-basket" type="button" data-cart-open>View cart <span data-cart-count>0</span></button>
+        </div>
+        <fieldset class="occasion-filter" data-occasion-filter hidden>
+          <legend>What’s the occasion?</legend>
+          <label><input type="radio" value="all" name="occasion" checked><span>Browse all</span></label>
+          <label><input type="radio" value="celebrate" name="occasion"><span>Celebrate</span></label>
+          <label><input type="radio" value="thank" name="occasion"><span>Say thank you</span></label>
+          <label><input type="radio" value="gather" name="occasion"><span>Wedding or gathering</span></label>
+        </fieldset>
+        <p class="occasion-status" data-occasion-status aria-live="polite">Four arrangement ideas, from hand-tied flowers to garden ceremonies.</p>
+        <ul class="flower-list">
+          <li data-flower-for="celebrate thank">
+            <img src="soft-rose.jpg" width="1250" height="2222" loading="lazy" alt="Pastel rose and white flower bouquet wrapped in pink paper">
+            <div><h3>Soft rose bouquet</h3><p>A hand-tied arrangement in pale pink and white.</p><div class="flower-price"><p>R380</p><button type="button" data-cart-add data-name="Soft rose bouquet" data-price="380.00">Add to cart</button></div></div>
+          </li>
+          <li data-flower-for="celebrate">
+            <img src="citrus.jpg" width="1250" height="1875" loading="lazy" alt="Orange and white flowers arranged in a wrapped bouquet">
+            <div><h3>Citrus hand-tie</h3><p>Warm orange and creamy white for a bright occasion.</p><div class="flower-price"><p>R440</p><button type="button" data-cart-add data-name="Citrus hand-tie" data-price="440.00">Add to cart</button></div></div>
+          </li>
+          <li data-flower-for="thank">
+            <img src="gift.jpg" width="1250" height="1875" loading="lazy" alt="Pink flowers arranged in a round ribbon-tied box">
+            <div><h3>Petal gift box</h3><p>A low floral arrangement in a presentation box.</p><div class="flower-price"><p>R520</p><button type="button" data-cart-add data-name="Petal gift box" data-price="520.00">Add to cart</button></div></div>
+          </li>
+          <li data-flower-for="gather">
+            <img src="ceremony.jpg" width="1900" height="1264" loading="lazy" alt="A flower-filled outdoor wedding ceremony scene">
+            <div><h3>Ceremony floral pair</h3><p>Two statement arrangements as a starting point for a ceremony.</p><div class="flower-price"><p>R1,750</p><button type="button" data-cart-add data-name="Ceremony floral pair" data-price="1750.00">Add to cart</button></div></div>
+          </li>
+        </ul>
+        <p class="counter-caption">Arrangement photography is illustrative.</p>
+      </div>
     </section>
     <section class="specialities" id="specialities" aria-labelledby="specialities-title">
       <div class="bound">
@@ -75,7 +112,9 @@
   </main>
   <footer class="bound">
     <p>Personal Touch Florist website concept · Musgrave, Durban</p>
-    <p>Illustrative photography by <a href="https://www.pexels.com/photo/cozy-indoor-table-with-sunlit-flowers-36143719/">Huy Nguyen</a>, <a href="https://www.pexels.com/photo/vibrant-bouquet-of-pink-and-orange-flowers-40492127/">Ssümçiğ</a>, <a href="https://www.pexels.com/photo/arches-made-of-white-flowers-and-leaves-for-wedding-20704637/">with cloudd</a>, <a href="https://www.pexels.com/photo/florist-arranging-bouquet-of-flowers-in-light-room-6913743/">Teona Swift</a> and <a href="https://www.pexels.com/photo/wedding-setup-in-the-garden-14703685/">Soulseeker</a>.</p>
+    <p>Illustrative photography by <a href="https://www.pexels.com/photo/cozy-indoor-table-with-sunlit-flowers-36143719/">Huy Nguyen</a>, <a href="https://www.pexels.com/photo/vibrant-bouquet-of-pink-and-orange-flowers-40492127/">Ssümçiğ</a>, <a href="https://www.pexels.com/photo/arches-made-of-white-flowers-and-leaves-for-wedding-20704637/">with cloudd</a>, <a href="https://www.pexels.com/photo/florist-arranging-bouquet-of-flowers-in-light-room-6913743/">Teona Swift</a> <a href="https://www.pexels.com/photo/wedding-setup-in-the-garden-14703685/">Soulseeker</a>, <a href="https://www.pexels.com/photo/bouquet-wrapped-paper-17588254/">Asmaa Mohammed</a>, <a href="https://www.pexels.com/photo/elegant-bouquet-in-hands-16536527/">Kader D. Kahraman</a> and <a href="https://www.pexels.com/photo/bouquet-of-pink-roses-on-round-pink-box-1233440/">Irina Iriser</a>.</p>
   </footer>
+  <script src="../interactions.js" defer></script>
+  <script src="occasion.js" defer></script>
 </body>
 </html>

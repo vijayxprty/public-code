@@ -10,12 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../interactions.css">
+<script src="../interactions.js" defer></script>
 <style>
 :root{--ink:#192d19;--lime:#eaf24b;--cream:#fffbe7;--pink:#ef9775;--line:#9da47b;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.62 var(--body)}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}img{width:100%;display:block;object-fit:cover}figure,p,h1,h2,h3{margin:0}.wrap{width:min(1360px,calc(100% - 8vw));margin-inline:auto}.eyeline{font-size:.86rem;font-weight:800}.details{font-size:.84rem;line-height:1.4}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.2rem;background:var(--ink);color:var(--cream);border:1px solid var(--ink);font-weight:800;text-decoration:none}.button:hover{background:var(--cream);color:var(--ink)}.button:focus-visible{outline-color:var(--pink)}.editorial-link{font-weight:800;text-underline-offset:.25em}
 header{background:var(--lime);border-bottom:1px solid var(--ink)}.nav{display:flex;align-items:center;justify-content:space-between;gap:.7rem 1.5rem;min-height:4.3rem;padding-block:.8rem}.brand{font:800 1.62rem/.95 var(--display);text-decoration:none}.links{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.4rem;font-weight:800}.links a{text-decoration:none}.links a:hover{text-decoration:underline}.concept{font-size:.78rem;font-weight:700}
 .cover{background:var(--lime);padding:1.5rem 0 2.6rem;overflow:hidden}.mastline{display:flex;justify-content:space-between;gap:.5rem 1rem;border-bottom:1px solid var(--ink);padding-bottom:.5rem}.cover h1{font:900 clamp(4rem,14.65vw,13.1rem)/.79 var(--display);letter-spacing:-.035em;text-transform:uppercase;margin:.13em 0 .16em;transform-origin:bottom left;animation:print-on .72s cubic-bezier(.24,.79,.35,1) both}.cover h1 span{display:inline-block}.hero-image{position:relative;margin-top:1rem;animation:print-on .8s .12s cubic-bezier(.24,.79,.35,1) both}.hero-image img{height:clamp(19rem,42vw,40rem);object-position:center 45%;border:1px solid var(--ink)}.hero-image figcaption{position:absolute;bottom:.8rem;right:.8rem;background:var(--cream);padding:.4rem .65rem;font-size:.74rem}.sticker{position:absolute;z-index:1;top:1.3rem;left:1.2rem;background:var(--pink);border:1px solid var(--ink);border-radius:50%;padding:1rem;aspect-ratio:1;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);font:700 1.2rem/.93 var(--display);box-shadow:.25rem .25rem 0 var(--ink)}.undercover{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;padding-top:1.2rem}.undercover p:not(.details){max-width:42ch;font-weight:700;font-size:1.15rem}.actions .details{margin-top:.35rem}
-@keyframes print-on{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes print-on{from{opacity:.93;translate:0 16px}to{opacity:1;translate:0 0}}
 section:not(.cover){padding-block:clamp(3rem,7vw,7rem)}h2{font:800 clamp(3rem,7.4vw,7rem)/.85 var(--display);letter-spacing:-.026em}h3{font:800 clamp(1.7rem,3.25vw,3rem)/1 var(--display)}.about{display:grid;grid-template-columns:1.14fr .86fr;gap:clamp(1.6rem,7vw,7rem)}.about .story{max-width:55ch}.story p+p{margin-top:1.05rem}.story .editorial-link{display:inline-block;margin-top:1rem}
 .offerings{background:#f5edc8;border-block:1px solid var(--ink)}.offering-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2rem}.offering-head p{max-width:26ch;text-align:right}.offering-grid{display:grid;grid-template-columns:1fr 1fr .72fr;gap:1rem}.offering{border:1px solid var(--ink);background:var(--cream);display:flex;flex-direction:column}.offering img{aspect-ratio:1.22;border-bottom:1px solid var(--ink)}.offering .copy{padding:1.15rem}.offering .copy p{margin-top:.6rem}.offering small{display:block;margin-top:.7rem;font-size:.78rem}.offering.dress{background:var(--pink);justify-content:space-between}.print{flex:1;min-height:8rem;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(45deg,transparent 0 10px,#253c2130 10px 13px),repeating-linear-gradient(-45deg,#ef9775 0 10px,#253c2130 10px 13px)}
 .market{background:var(--ink);color:var(--cream)}.market-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,7vw,7.5rem)}.market h2{color:var(--lime)}.market p{margin-top:1rem;max-width:51ch}.route{margin:0;display:grid;list-style:none;padding:0}.route li{border-top:1px solid var(--line);padding:1.1rem 0}.route strong{display:block;color:var(--lime);font-size:1.06rem}
@@ -25,13 +27,21 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
 @media(max-width:800px){.nav{flex-wrap:wrap}.concept{order:3;width:100%}.cover h1{font-size:clamp(4rem,15.5vw,8rem)}.offering-grid{grid-template-columns:1fr 1fr}.offering.dress{grid-column:1/-1;display:grid;grid-template-columns:.4fr 1fr}.print{border-bottom:0;border-right:1px solid var(--ink)}}
 @media(max-width:580px){.undercover,.offering-head,.contact-layout{align-items:start;flex-direction:column}.offering-head p{text-align:left}.about,.market-layout,.review-news,.offering-grid{grid-template-columns:1fr}.offering.dress{grid-column:auto}.links{font-size:.88rem;gap:.35rem .75rem}.mastline{font-size:.78rem}.hero-image img{height:18rem}.sticker{padding:.75rem;font-size:1rem}.offering img{aspect-ratio:1.5}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover h1,.hero-image{animation:none}}
+.nav-cart{border-radius:99rem;min-height:44px}.nav-cart span,.stall-cart span{font-variant-numeric:tabular-nums}
+.cover h1{font-size:clamp(4.25rem,11.4vw,10.1rem);line-height:.76;max-width:7ch;margin:.15em 0 .19em}.cover h1 span{display:block}.cover-grid{display:grid;grid-template-columns:.73fr 1.27fr;align-items:center;gap:clamp(1.5rem,5vw,5.5rem)}.cover-copy{padding-block:1.5rem}.cover-copy .intro{font-weight:700;font-size:clamp(1rem,1.6vw,1.25rem);max-width:30ch;margin-bottom:1.15rem}.cover-copy .details{margin-top:.45rem}.hero-image img{height:clamp(28rem,50vw,44rem);object-position:53% 50%}.sticker{z-index:2;top:auto;bottom:1.2rem;left:-1.35rem;animation:market-stamp .72s .42s cubic-bezier(.3,.9,.26,1.35) both}@keyframes market-stamp{from{opacity:0;transform:rotate(-25deg) scale(1.4)}to{opacity:1;transform:rotate(-10deg) scale(1)}}
+.market-trim{height:1rem;background:repeating-linear-gradient(110deg,var(--ink) 0 11px,var(--lime) 11px 22px);border-bottom:1px solid var(--ink)}.stall-controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1rem;margin:1.25rem 0 .9rem;flex-wrap:wrap}.stall-filters,.jar-options,.contact-links{display:flex;gap:.45rem;flex-wrap:wrap}.stall-filters button,.jar-options button{background:transparent;color:var(--ink);font:800 .88rem/1.1 var(--body);min-height:42px;padding:.5rem .86rem;border:1px solid var(--ink);border-radius:99rem;cursor:pointer}.stall-filters button[aria-pressed=true],.jar-options button[aria-pressed=true]{background:var(--ink);color:var(--cream)}.stall-filters button:focus-visible,.jar-options button:focus-visible,.button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}.catalogue-note{margin:0 0 1.2rem;font-size:.9rem}.offering[hidden]{display:none}.offering .copy{display:flex;flex-direction:column;align-items:flex-start;flex:1}.offering .copy small{margin-top:.5rem}.offering .button{margin-top:.75rem}.price{display:block;font-size:1.16rem;font-weight:800}.jar-options{margin:.6rem 0 .3rem}.offering .copy .jar-choice{font-size:.88rem;font-weight:700;margin:.3rem 0 0}.offering.dress .copy{background:var(--pink)}.offering figure{position:relative}.offering figure>span{position:absolute;inset:auto auto .55rem .55rem;border:1px solid var(--ink);background:var(--cream);font-size:.77rem;padding:.22rem .42rem}.offering.show-item{animation:shelf-in .42s cubic-bezier(.25,.72,.31,1) both}@keyframes shelf-in{from{opacity:0;transform:translateY(12px) rotate(-.6deg)}to{opacity:1;transform:none}}.contact-links{gap:.65rem 1rem;margin-top:.7rem}.contact-links a{font-weight:800;text-underline-offset:.2em}
+@media(min-width:681px){.offering-grid[data-active-filter]:not([data-active-filter="all"]){grid-template-columns:minmax(0,49rem)}.offering-grid[data-active-filter]:not([data-active-filter="all"]) .offering:not([hidden]){display:grid;grid-template-columns:1fr 1fr;grid-column:1}.offering-grid[data-active-filter]:not([data-active-filter="all"]) .offering figure img{height:100%;border-bottom:0;border-right:1px solid var(--ink)}.offering-grid[data-active-filter]:not([data-active-filter="all"]) .print{border-bottom:0;border-right:1px solid var(--ink)}}
+@media(max-width:900px){.cover-grid{grid-template-columns:.85fr 1.15fr}.nav-cart{margin-left:auto}.hero-image img{height:clamp(18rem,49vw,29rem)}}
+@media(max-width:680px){.cover-grid{grid-template-columns:1fr;gap:.25rem}.cover h1{font-size:clamp(4rem,16.8vw,8rem);max-width:none}.cover h1 span{display:inline-block}.cover-copy{padding-bottom:0}.hero-image img{height:clamp(16rem,64vw,26rem)}.sticker{left:.55rem;bottom:.65rem}.nav-cart{margin-left:0}.offering.dress{grid-column:auto;display:flex}.print{border-right:0;border-bottom:1px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){.sticker,.offering.show-item{animation:none}}
 </style>
 </head>
-<body>
+<body data-order-page="pioneer-pickles" data-currency="USD" data-business="Pioneer Pickles">
 <header>
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="#top">Pioneer<br>Pickles</a>
-    <div class="links"><a href="#stall">At the stall</a><a href="#market">Market guide</a><a href="#enquire">Discuss concept</a></div>
+    <div class="links"><a href="#stall">Shop the concept</a><a href="#market">Market guide</a><a href="#enquire">Contact</a></div>
+    <button class="button nav-cart" type="button" data-cart-open>Cart&nbsp; <span data-cart-count>0</span></button>
     <span class="concept">Unofficial website concept</span>
   </nav>
 </header>
@@ -39,34 +49,59 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
   <section class="cover" aria-labelledby="page-title">
     <div class="wrap">
       <div class="mastline eyeline"><span>From the Methow Valley</span><span>Twisp, Washington</span></div>
-      <h1 id="page-title"><span>Pioneer</span> <span>Pickles</span></h1>
-      <figure class="hero-image">
-        <img src="jar-lineup.webp" alt="Glass preserving jars of colorful pickled vegetables" fetchpriority="high">
-        <span class="sticker" aria-hidden="true">Twisp<br>market<br>stall</span>
-        <figcaption>Illustrative photography</figcaption>
-      </figure>
-      <div class="undercover">
-        <p>Homemade pickles, bouquets and little dresses. Find the stall at the Methow Valley Farmers Market.</p>
-        <div class="actions"><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Pioneer%20Pickles%20website%20concept.">Message the designer on WhatsApp</a><p class="details">For enquiries about this website concept.</p></div>
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <h1 id="page-title"><span>Pioneer</span> <span>Pickles</span></h1>
+          <p class="intro">Homemade pickles, bouquets and little dresses, all on one table at the Methow Valley Farmers Market.</p>
+          <a class="button" href="#stall">Explore the market stall</a>
+        </div>
+        <figure class="hero-image">
+          <img src="jar-lineup.webp" alt="Glass preserving jars of colorful pickled vegetables" fetchpriority="high">
+          <span class="sticker" aria-hidden="true">Twisp<br>market<br>stall</span>
+          <figcaption>Illustrative photography</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
+  <div class="market-trim" aria-hidden="true"></div>
+  <section class="offerings" id="stall">
+    <div class="wrap">
+      <div class="offering-head"><h2>Shop the stall.</h2><p>Build a sample market basket and take it to WhatsApp.</p></div>
+      <div class="stall-controls">
+        <div class="stall-filters" aria-label="Filter the sample catalogue">
+          <button type="button" data-stall-filter="all" aria-pressed="true">Everything</button>
+          <button type="button" data-stall-filter="pantry" aria-pressed="false">Pantry</button>
+          <button type="button" data-stall-filter="flowers" aria-pressed="false">Flowers</button>
+          <button type="button" data-stall-filter="dresses" aria-pressed="false">Little dresses</button>
+        </div>
+        <button class="button stall-cart" type="button" data-cart-open>View basket&nbsp; <span data-cart-count>0</span></button>
+      </div>
+      <p class="catalogue-note" id="sample-note">Sample products and USD prices for the website concept. Orders go to the designer for confirmation. No payment is processed here.</p>
+      <div class="offering-grid" id="stall-results" aria-describedby="sample-note">
+        <article class="offering" data-stall-item="pantry">
+          <figure><img src="pickles.webp" alt="Dill and pickles in a glass preserving jar" loading="lazy"><span>Illustrative photo</span></figure>
+          <div class="copy">
+            <h3>Dill pickle jar</h3><p>A sample pantry jar for your picnic basket.</p>
+            <div class="jar-options" aria-label="Choose a sample jar size"><button type="button" data-jar-size="8 oz" data-jar-price="8.00" aria-pressed="true">8 oz</button><button type="button" data-jar-size="16 oz" data-jar-price="13.00" aria-pressed="false">16 oz</button></div>
+            <p class="jar-choice" id="jar-choice" aria-live="polite">Sample price · 8 oz · $8.00</p>
+            <button type="button" class="button" id="jar-add" data-cart-add data-name="Dill pickle jar · 8 oz" data-price="8.00">Add jar</button>
+          </div>
+        </article>
+        <article class="offering" data-stall-item="flowers">
+          <figure><img src="market-flowers.webp" alt="A display of colorful cut flower bouquets" loading="lazy"><span>Illustrative photo</span></figure>
+          <div class="copy"><h3>Market bouquet</h3><p>A sample mixed bunch for the kitchen table.</p><span class="price">$18.00</span><button type="button" class="button" data-cart-add data-name="Market bouquet" data-price="18.00">Add bouquet</button></div>
+        </article>
+        <article class="offering dress" data-stall-item="dresses"><div class="print" aria-hidden="true"></div><div class="copy"><h3>Toddler dress</h3><p>A sample market piece. Size and style would be confirmed before an order.</p><span class="price">$30.00</span><button type="button" class="button" data-cart-add data-name="Toddler dress · size to confirm" data-price="30.00">Add dress</button></div></article>
+      </div>
+      <p id="stall-status" class="details" role="status"></p>
     </div>
   </section>
   <section class="about wrap" id="about">
     <h2>A Saturday<br>worth a detour.</h2>
     <div class="story">
       <p>Pioneer Pickles is listed by the Methow Valley Farmers Market in Twisp, Washington. The stall brings together three things you might not expect on the same table. There are homemade pickles to take back to the pantry, bouquets to carry home, and toddler dresses to browse.</p>
-      <p>The setting is part of the story. The volunteer-led market brings growers, food vendors and crafters from across Okanogan County to the Twisp Community Center. At a market like this, the best way to see what’s on the table is to visit in season.</p>
+      <p>The setting is part of the story. The volunteer-led market brings growers, food vendors and crafters from across Okanogan County to the Methow Valley Community Center. At a market like this, the best way to see what’s on the table is to visit in season.</p>
       <a class="editorial-link" href="https://www.methowvalleyfarmersmarket.com/">See the market’s vendor roster</a>
-    </div>
-  </section>
-  <section class="offerings" id="stall">
-    <div class="wrap">
-      <div class="offering-head"><h2>At the stall</h2><p>Three specialties listed by the market.</p></div>
-      <div class="offering-grid">
-        <article class="offering"><img src="pickles.webp" alt="Dill and pickles in a glass preserving jar" loading="lazy"><div class="copy"><h3>Homemade pickles</h3><p>Pick up a jar for a weekend picnic or a sandwich at home. Check the label or speak with the stall about the day’s selection and ingredients.</p><small>Illustrative photograph</small></div></article>
-        <article class="offering"><img src="market-flowers.webp" alt="A display of colorful cut flower bouquets" loading="lazy"><div class="copy"><h3>Bouquets</h3><p>Make room in the market bag for flowers. Visit the table to see the bunches available that Saturday.</p><small>Illustrative photograph</small></div></article>
-        <article class="offering dress"><div class="print" aria-hidden="true"></div><div class="copy"><h3>Toddler dresses</h3><p>Browse the styles and check the available sizes at the stall.</p></div></article>
-      </div>
     </div>
   </section>
   <section class="market" id="market">
@@ -94,7 +129,7 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
   <section class="contact" id="enquire">
     <div class="wrap contact-layout">
       <h2>Talk about the<br>website concept.</h2>
-      <aside><p>Interested in adapting this draft for Pioneer Pickles? Discuss the design, content or launch with Vijay.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Pioneer%20Pickles%20website%20concept.">Message the designer on WhatsApp</a><p class="details">This opens a chat with the concept designer.</p></aside>
+      <aside><p>Discuss the design, content or sample basket with Vijay, the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Pioneer%20Pickles%20website%20concept.">WhatsApp the designer</a><div class="contact-links"><a href="tel:+919041961669">Call +91 90419 61669</a><a href="mailto:vijay.xprty@gmail.com">Email Vijay</a></div></aside>
     </div>
   </section>
 </main>
@@ -102,5 +137,35 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
   <span>Pioneer Pickles · Unofficial website concept</span>
   <details><summary>Photography credits</summary><p><a href="https://unsplash.com/photos/three-pickled-vegetables-in-glass-mason-jars-selective-focus-photography-S3g2H4Acw4g">Monika Grabkowska</a> · <a href="https://unsplash.com/photos/pickles-with-dill-and-spices-in-a-jar-dPwGdunfxZU">Camila Mofsovich</a> · <a href="https://unsplash.com/photos/vibrant-bouquets-of-flowers-arranged-on-a-table-6VZ9l8WuD3w">Joshua Soliz</a></p></details>
 </footer>
+<script>
+  const stallFilters = document.querySelectorAll('[data-stall-filter]');
+  const stallItems = document.querySelectorAll('[data-stall-item]');
+  const stallResults = document.getElementById('stall-results');
+  const stallStatus = document.getElementById('stall-status');
+  stallFilters.forEach(filter => filter.addEventListener('click', () => {
+    stallFilters.forEach(control => control.setAttribute('aria-pressed', String(control === filter)));
+    stallResults.dataset.activeFilter = filter.dataset.stallFilter;
+    let count = 0;
+    stallItems.forEach(item => {
+      item.hidden = filter.dataset.stallFilter !== 'all' && filter.dataset.stallFilter !== item.dataset.stallItem;
+      item.classList.remove('show-item');
+      if (!item.hidden) {
+        count += 1;
+        requestAnimationFrame(() => item.classList.add('show-item'));
+      }
+    });
+    stallStatus.textContent = count === 1 ? '1 sample item' : count + ' sample items';
+  }));
+
+  const jarSizes = document.querySelectorAll('[data-jar-size]');
+  const jarOrder = document.getElementById('jar-add');
+  const jarChoice = document.getElementById('jar-choice');
+  jarSizes.forEach(size => size.addEventListener('click', () => {
+    jarSizes.forEach(control => control.setAttribute('aria-pressed', String(control === size)));
+    jarOrder.dataset.name = 'Dill pickle jar · ' + size.dataset.jarSize;
+    jarOrder.dataset.price = size.dataset.jarPrice;
+    jarChoice.textContent = 'Sample price · ' + size.dataset.jarSize + ' · $' + size.dataset.jarPrice;
+  }));
+</script>
 </body>
 </html>

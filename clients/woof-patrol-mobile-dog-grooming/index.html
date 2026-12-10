@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../interactions.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <a class="wordmark" href="#main">Woof<br>Patrol<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#about">The van</a><a href="#grooming">Grooming</a><a href="#dispatch">Dispatches</a></nav>
+    <nav aria-label="Main navigation"><a href="#about">The van</a><a href="#grooming">Grooming</a><a href="#visit">Plan a visit</a><a href="#dispatch">Dispatches</a></nav>
     <span class="status">Unofficial website concept</span>
   </header>
   <main id="main">
@@ -25,10 +26,11 @@
         <p class="location">Mobile grooming <span></span> Strand, Cape Town</p>
         <h1 id="title">A fresh coat,<br>right at home.</h1>
         <p class="lede">Baths, trims and nail care for dogs and cats from a mobile grooming van in the Helderberg area.</p>
-        <div class="actions"><a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Woof%20Patrol%20Mobile%20Dog%20Grooming%20website%20concept.">Discuss this concept</a><small>WhatsApp opens a chat with the concept designer.</small></div>
+        <div class="actions"><a class="cta" href="#visit">Try the visit planner</a><small>Unofficial website concept. Requests go to the concept designer.</small></div>
       </div>
       <span class="van-label">Dogs &amp; cats<br>at your doorstep</span>
     </section>
+    <aside id="designer-contacts" class="contact-bar" aria-label="Concept designer contact details"><div class="section"><p>Talk to the concept designer</p><div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Woof%20Patrol%20Mobile%20Dog%20Grooming%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Woof%20Patrol%20Mobile%20Dog%20Grooming%20website%20concept">Email</a></div></div></aside>
     <section class="about section" id="about" aria-labelledby="about-title">
       <div class="about-media"><img src="bath.jpg" width="1100" height="1650" loading="lazy" alt="A dog leaning over the edge of a bathtub"><span>Illustrative photography</span></div>
       <div class="about-copy"><p class="kicker">The grooming van</p><h2 id="about-title">A familiar place.<br>A fresh coat.</h2>
@@ -48,6 +50,41 @@
         </div>
       </div>
     </section>
+    <section class="booking" id="visit" aria-labelledby="visit-title"><div class="section">
+      <div class="booking-heading"><p class="kicker">Grooming visit &amp; callback concept</p><h2 id="visit-title">Plan a visit.</h2><p>Choose a service and open a request in WhatsApp. It goes to the concept designer to demonstrate this form. A request is subject to confirmation and no payment is processed.</p></div>
+      <div class="booking-grid">
+        <form data-service-form data-message-title="Website concept service request" data-business="Woof Patrol Mobile Dog Grooming" aria-describedby="visit-title">
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="service-options" data-service-options>
+              <label><input type="radio" name="service" value="Dog bath and groom" checked><span><strong>Dog bath &amp; groom</strong><small>Wash, brushing and coat care</small></span></label>
+              <label><input type="radio" name="service" value="Cat grooming visit"><span><strong>Cat grooming visit</strong><small>Discuss wash and trim needs</small></span></label>
+              <label><input type="radio" name="service" value="Nail and tidy-up visit"><span><strong>Nails &amp; tidy-up</strong><small>Ask about a shorter visit</small></span></label>
+              <label><input type="radio" name="service" value="Grooming callback"><span><strong>Request a callback</strong><small>Ask to talk through the options</small></span></label>
+            </div>
+          </fieldset>
+          <div class="service-fields">
+            <label>Your name <input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Your phone <input type="tel" name="phone" autocomplete="tel" maxlength="40" required></label>
+          </div>
+          <label class="booking-date" data-visit-date>Preferred date <span>(optional)</span><input type="date" name="date"></label>
+          <label>Suburb and any pet details <span>(optional)</span><textarea name="notes" rows="3" maxlength="500" placeholder="Example: Strand, one medium-sized dog."></textarea></label>
+          <button class="cta" type="submit" data-visit-submit>Continue to WhatsApp</button>
+          <p class="booking-note">Review the message in WhatsApp before sending it to the concept designer.</p>
+        </form>
+        <aside class="booking-slip" aria-label="Live request summary">
+          <div class="route-stamp">
+            <svg aria-hidden="true" width="48" height="28" viewBox="0 0 48 28" fill="none"><path d="M4 8h24v13H4zm24 5h10l6 6v2H28z" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="22" r="3" fill="currentColor"/><circle cx="37" cy="22" r="3" fill="currentColor"/></svg>
+            <span>Woof Patrol<br>Request preview</span>
+          </div>
+          <dl data-live-slip aria-live="polite">
+            <div><dt>Selected service</dt><dd data-visit-service>Dog bath and groom</dd></div>
+            <div><dt data-visit-label>Preferred date</dt><dd data-visit-when>Flexible</dd></div>
+            <div><dt>Reply through</dt><dd>Concept designer on WhatsApp</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div></section>
     <section class="route" aria-labelledby="route-title">
       <picture><img src="grooming.jpg" width="1400" height="2100" loading="lazy" alt="A small dog being gently washed, illustrative example"></picture>
       <div class="route-copy">
@@ -77,5 +114,7 @@
     </section>
   </main>
   <footer><p>Woof Patrol website concept · Strand, Cape Town</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/close-up-of-border-collie-head-16620558/">Alberlan Barros</a>, <a href="https://www.pexels.com/photo/a-pet-dog-in-a-bath-tub-8343325/">Elina Volkova</a> and <a href="https://www.pexels.com/photo/close-up-photo-of-bathing-of-dog-6131165/">Tima Miroshnichenko</a>.</p></footer>
+  <script src="../interactions.js" defer></script>
+  <script src="visit.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 # Small business website concepts
 
-Ten unofficial website concepts based on public business sources. The contact buttons open WhatsApp to the concept designer at +91 90419 61669.
+Ten unofficial website concepts based on public business sources. Contact links reach the concept designer by phone or WhatsApp at +91 90419 61669 and by email at `vijay.xprty@gmail.com`.
+
+The seven product concepts have sample-price carts. The three service concepts offer service enquiry forms. Both flows open a prefilled WhatsApp draft for the visitor to review and send. Cart items are kept in session storage for the current tab. Customer contact and address fields are kept in the page and passed to WhatsApp only on submission. The concepts collect no payment.
 
 [Browse the live collection](https://vijayxprty.github.io/public-code/clients/)
 

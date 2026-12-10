@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../interactions.css">
+  <script src="../interactions.js" defer></script>
   <style>
     :root { --espresso:#221513; --raisin:#592438; --peach:#ffd4bd; --paper:#fff2e9; --white:#fffbf6; --line:#b69889; --display:"Instrument Serif",Georgia,serif; --body:"Rethink Sans",Arial,sans-serif; }
     * { box-sizing:border-box; }
@@ -33,11 +35,11 @@
     nav { display:flex; flex-wrap:wrap; justify-content:end; align-items:center; gap:clamp(.65rem,2vw,2rem); font-size:.91rem; }
     nav a { text-decoration:none; font-weight:600; }
     nav a:hover { text-decoration:underline; }
-    .hero { min-height:clamp(510px,52vw,775px); display:grid; align-content:center; align-items:center; padding-block:clamp(3rem,8vw,6.5rem); animation:headline-in .66s .12s ease-out both; }
+    .hero { min-height:clamp(470px,46vw,680px); display:grid; align-content:center; align-items:center; padding-block:clamp(3rem,8vw,6.5rem); animation:headline-in .66s .12s ease-out both; }
     .hero h1 { color:var(--peach); font-size:clamp(4rem,8.8vw,9.8rem); max-width:7.5ch; }
     .hero p { max-width:37ch; line-height:1.48; }
     .hero .lead { margin:1.18rem 0 1.35rem; }
-    @keyframes headline-in { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+    @keyframes headline-in { from { opacity:.91; transform:translateY(15px); } to { opacity:1; transform:none; } }
     .place { font-size:.9rem; font-weight:700; margin-bottom:1.05rem; }
     .button { display:inline-flex; width:max-content; max-width:100%; min-height:49px; align-items:center; justify-content:center; padding:.58rem 1.13rem; border:1px solid var(--espresso); background:var(--espresso); color:var(--white); border-radius:.32rem; font-weight:700; font-size:.96rem; line-height:1.2; text-decoration:none; }
     .button.peach { color:var(--espresso); background:var(--peach); border-color:var(--peach); }
@@ -90,6 +92,43 @@
     footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.65rem 2rem; }
     @media(max-width:775px) { .intro,.service-grid,.visit .wrap,.proof,.closing .wrap { grid-template-columns:1fr; } .hero-shell .portrait { width:76%; } .hero-shell::after { background:linear-gradient(90deg,var(--espresso),#221513b5 46%,transparent 100%),linear-gradient(#18111182 0%,transparent 19%); } }
     @media(max-width:540px) { .nav .nav-optional { display:none; } .hero-shell .portrait { width:100%; object-position:56% 45%; } .hero-shell::after { background:linear-gradient(0deg,#221513 1%,#221513c9 27%,#22151315 87%,#22151367),linear-gradient(90deg,#2215136b,transparent); } .hero { min-height:630px; align-content:end; padding-top:9rem; padding-bottom:2.3rem; } .hero h1 { font-size:clamp(3.6rem,16vw,6rem); } .lookbook { grid-template-columns:1fr; } .lookbook figure img { aspect-ratio:1.35; } .lookbook figure:first-child { border-right:none; } }
+    .hero h1 { font-size:clamp(4rem,7.8vw,8.9rem); max-width:8.2ch; }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.2rem; }
+    .hero-actions a:not(.button) { font-size:.92rem; font-weight:700; }
+    .bridal-inset { position:absolute; right:max(6%,1rem); bottom:9%; width:clamp(125px,15vw,235px); padding:5px 5px 0; border:1px solid var(--peach); background:var(--peach); color:var(--espresso); z-index:2; box-shadow:0 12px 30px #22151366; animation:inset-in .8s .15s ease both; }
+    .bridal-inset img { aspect-ratio:.86; object-fit:cover; object-position:center 30%; }
+    .bridal-inset figcaption { padding:.4rem .3rem; font-size:.77rem; font-weight:700; }
+    @keyframes inset-in { from { opacity:0; transform:translateY(15px) rotate(-1deg); } to { opacity:1; transform:rotate(4deg); } }
+    .designer-strip { background:var(--peach); color:var(--espresso); }
+    .designer-strip .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.2rem 1.1rem; padding-block:.55rem; }
+    .designer-strip p { font-size:.87rem; }
+    .designer-links { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.16rem; font-size:.9rem; font-weight:700; }
+    .designer-links a { display:inline-flex; align-items:center; min-height:44px; }
+    .service-picks { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.15rem; }
+    button { cursor:pointer; font:inherit; }
+    button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid var(--raisin); outline-offset:3px; }
+    .service-picks button { min-height:44px; border:1px solid var(--raisin); color:var(--raisin); padding:.42rem .8rem; background:transparent; font-weight:700; font-size:.94rem; }
+    .service-picks button:hover { text-decoration:underline; }
+    .service-picks button[aria-pressed="true"] { color:var(--white); background:var(--raisin); }
+    .service-picks button:disabled { opacity:.7; cursor:default; }
+    .service-preview { display:grid; grid-template-columns:1fr .74fr; background:#f6dfd3; }
+    .service-preview .preview-copy { align-content:center; padding:clamp(1.1rem,3.6vw,3.25rem); }
+    .service-preview p { margin:1rem 0; }
+    .service-preview img { height:100%; min-height:17rem; aspect-ratio:1; object-fit:cover; object-position:50% 33%; }
+    .service-preview .button { margin-top:.35rem; }
+    .service-preview.is-changing { animation:service-in .4s ease-out; }
+    @keyframes service-in { from { opacity:.26; transform:translateY(9px); } to { opacity:1; transform:none; } }
+    .request { background:var(--raisin); color:var(--white); padding-block:clamp(3rem,7vw,6.6rem); }
+    .request .wrap { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(1.6rem,5vw,6rem); align-items:start; }
+    .request .copy p { margin:1rem 0 0; max-width:40ch; }
+    .request form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; color:var(--espresso); background:var(--paper); padding:clamp(1rem,3.7vw,2.8rem); }
+    .request label { display:grid; gap:.3rem; align-content:start; font-weight:700; font-size:.94rem; }
+    .request input,.request select,.request textarea { width:100%; min-width:0; min-height:46px; padding:.46rem .6rem; color:var(--espresso); background:#fffaf7; border:1px solid #966e66; border-radius:4px; font:inherit; font-weight:400; }
+    .request textarea { resize:vertical; }
+    .request .form-wide { grid-column:1/-1; }
+    .request .form-note { font-size:.86rem; max-width:46ch; padding-top:.2rem; }
+    @media(max-width:775px) { .request .wrap { grid-template-columns:1fr; } }
+    @media(max-width:540px) { .hero { min-height:605px; } .hero h1 { font-size:clamp(3.65rem,14vw,5.6rem); } .bridal-inset { display:none; } .service-preview { grid-template-columns:1fr; } .service-preview img { aspect-ratio:1.4; min-height:0; height:auto; } .request form { grid-template-columns:1fr; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
@@ -99,17 +138,26 @@
     <img class="portrait" src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
     <header class="wrap nav">
       <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
-      <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">Message designer</a></nav>
+      <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#request">Request a visit</a></nav>
     </header>
     <div class="wrap hero">
       <span class="place">Pimple Saudagar, Pune</span>
       <h1>A look that feels like you.</h1>
       <p class="lead">Hair colour and styling, facials, and bridal makeup at a unisex salon in Pimple Saudagar.</p>
-      <a class="button peach" href="#services">Explore salon services</a>
+      <div class="hero-actions"><a class="button peach" href="#request">Request a visit</a><a href="#services">Explore services</a></div>
     </div>
+    <figure class="bridal-inset"><img src="bridal.jpg" width="1200" height="1800" alt="" loading="lazy"><figcaption>Bridal inspiration</figcaption></figure>
     <p class="wrap photo-label">Illustrative portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></p>
   </div>
   <main>
+    <aside class="designer-strip" aria-label="Concept designer contact"><div class="wrap">
+      <p>Independent concept. These links reach the designer.</p>
+      <div class="designer-links">
+        <a href="tel:+919041961669">Call +91 90419 61669</a>
+        <a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">WhatsApp</a>
+        <a href="mailto:vijay.xprty@gmail.com?subject=Shubharambh%20Family%20Salon%20website%20concept">Email</a>
+      </div>
+    </div></aside>
     <section class="intro wrap" id="salon" aria-labelledby="salon-title">
       <header><p class="opening">About the salon</p><h2 id="salon-title">From everyday styling to bridal makeup.</h2></header>
       <div class="story">
@@ -123,15 +171,29 @@
       <figure><img src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
     </div>
     <section class="wrap services" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">The service menu</h2>
-      <p class="deck">Explore the services Shubharambh advertises and what to bring to the conversation for each.</p>
-      <div class="service-grid">
-        <div class="menu">
-          <details open><summary>Hair colour &amp; styling</summary><p>A reference photo and a note about your current colour can help you explain the look you want. Ask what can be done during the visit and what upkeep the style needs.</p></details>
-          <details><summary>Facials</summary><p>Describe what you are looking for from the appointment. Mention known sensitivities before choosing a facial or using products on your skin.</p></details>
-          <details><summary>Bridal makeup</summary><p>Have your ceremony date, timing and venue to hand. Bring any references for your makeup and outfit so you can discuss the look together.</p></details>
-        </div>
-        <aside class="prep"><h3>Planning a visit?</h3><p>Confirm your service and its expected duration with the salon ahead of time.</p><p>You’ll find the listed address and the salon’s social profiles below.</p></aside>
+      <h2 id="services-title">Find your service.</h2>
+      <p class="deck">Choose a treatment to see what to discuss before your visit.</p>
+      <div class="service-picks" role="group" aria-label="Salon services">
+        <button type="button" aria-pressed="true" aria-controls="service-preview" data-service-pick="hair" disabled>Hair colour &amp; styling</button>
+        <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="facials" disabled>Facials</button>
+        <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="bridal" disabled>Bridal makeup</button>
+      </div>
+      <div class="service-preview" id="service-preview">
+        <div class="preview-copy"><div aria-live="polite"><h3 id="service-name">Hair colour &amp; styling</h3><p id="service-description">Bring a reference photo if you have one. Share your current colour and the look you want, then ask what care the colour or style will need.</p></div><a class="button" id="service-request" href="#request">Request this service</a></div>
+        <img id="service-image" src="hair-styling.jpg" width="1250" height="1875" alt="" loading="lazy">
+      </div>
+    </section>
+    <section class="request" id="request" aria-labelledby="request-title">
+      <div class="wrap">
+        <div class="copy"><h2 id="request-title">Request a visit.</h2><p>Choose a service and a preferred date. The form opens a WhatsApp draft for the concept designer. Any real appointment must be confirmed with the salon.</p></div>
+        <form data-service-form data-business="Shubharambh Family Salon" data-message-title="Website concept appointment request">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Your phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Service<select name="service" id="request-service" required><option value="">Choose a service</option><option>Hair colour &amp; styling</option><option>Facials</option><option>Bridal makeup</option></select></label>
+          <label>Preferred date (optional)<input type="date" name="date"></label>
+          <label class="form-wide">Notes (optional)<textarea name="notes" rows="3"></textarea></label>
+          <div class="form-wide"><button class="button" type="submit">Open WhatsApp request</button><p class="form-note">Your details go into a message to the designer. Review it before sending.</p></div>
+        </form>
       </div>
     </section>
     <section class="visit" id="visit" aria-labelledby="visit-title">
@@ -167,6 +229,49 @@
   </main>
   <footer><div class="wrap"><span>Unofficial website concept · Shubharambh Family Salon</span><a href="#top">Back to top</a></div></footer>
   <script>
+    const services = {
+      hair: {
+        title: 'Hair colour & styling',
+        description: 'Bring a reference photo if you have one. Share your current colour and the look you want, then ask what care the colour or style will need.',
+        image: 'hair-styling.jpg'
+      },
+      facials: {
+        title: 'Facials',
+        description: 'Describe what you are looking for from the appointment. Mention known sensitivities and ask what products the salon uses.',
+        image: 'portrait.jpg'
+      },
+      bridal: {
+        title: 'Bridal makeup',
+        description: 'Have your ceremony date, timing and venue to hand. Bring makeup and outfit references so you can discuss the look together.',
+        image: 'bridal.jpg'
+      }
+    };
+
+    const serviceButtons = Array.from(document.querySelectorAll('[data-service-pick]'));
+    const servicePreview = document.querySelector('#service-preview');
+    const serviceName = document.querySelector('#service-name');
+    const serviceDescription = document.querySelector('#service-description');
+    const serviceImage = document.querySelector('#service-image');
+    const requestService = document.querySelector('#request-service');
+    servicePreview.addEventListener('animationend', () => servicePreview.classList.remove('is-changing'));
+
+    serviceButtons.forEach((button) => {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        const service = services[button.dataset.servicePick];
+        serviceButtons.forEach((pick) => pick.setAttribute('aria-pressed', pick === button));
+        serviceName.textContent = service.title;
+        serviceDescription.textContent = service.description;
+        serviceImage.src = service.image;
+        requestService.value = service.title;
+        servicePreview.classList.add('is-changing');
+      });
+    });
+
+    document.querySelector('#service-request').addEventListener('click', () => {
+      requestService.value = serviceName.textContent;
+    });
+
     const preview = document.querySelector('.post-preview');
     preview.addEventListener('toggle', () => {
       const frame = preview.querySelector('iframe');

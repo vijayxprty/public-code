@@ -10,8 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650;12..96,750;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../interactions.css">
+  <script src="../interactions.js" defer></script>
   <style>
     :root { --violet:#602db7; --ink:#26172b; --butter:#f9e795; --lilac:#efe7fb; --catmint:#dcd2f2; --white:#fffcf8; --edge:#bcabd3; --title:"Bricolage Grotesque","Arial Rounded MT Bold",sans-serif; --sans:"DM Sans",Arial,sans-serif; }
+    :root { --interaction-paper:var(--lilac); --interaction-ink:var(--ink); --interaction-accent:var(--violet); --interaction-border:var(--edge); --interaction-font:var(--sans); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--lilac); color:var(--ink); font:1.0625rem/1.6 var(--sans); }
@@ -31,35 +34,65 @@
     nav a { text-decoration:none; }
     nav a:hover { text-decoration:underline; }
     .tiny { color:#604a6e; font-size:.91rem; }
-    .hero { padding-top:clamp(1.55rem,4.4vw,4.05rem); }
-    .masthead { position:relative; text-align:center; padding:.1rem .1rem 1.15rem; z-index:1; animation:present .65s ease-out both; }
-    .masthead h1 { font-size:clamp(3.1rem,9.1vw,9.6rem); letter-spacing:-.045em; word-spacing:.025em; color:var(--violet); white-space:normal; }
-    .masthead p { margin-top:.55rem; font-size:.93rem; font-weight:600; }
-    .front-photo { position:relative; }
-    .front-photo img { height:clamp(345px,42vw,610px); object-fit:cover; object-position:50% 53%; background:#b19b91; }
-    .hero-note { position:absolute; bottom:clamp(.95rem,3.3vw,3rem); right:clamp(.9rem,3.3vw,3rem); max-width:19rem; background:var(--butter); padding:1.3rem 1.4rem; box-shadow:7px 7px 0 #211326; transform:rotate(-2.5deg); animation:ticket .7s .12s ease-out both; }
-    .hero-note p { margin:.6rem 0 .9rem; line-height:1.45; }
-    .hero-note h2 { font-size:2rem; }
-    .hero-note a { font-size:.93rem; font-weight:700; }
-    @keyframes present { from { opacity:.42; transform:translateY(10px); } to { opacity:1; transform:none; } }
-    @keyframes ticket { from { opacity:0; transform:translateY(13px) rotate(1deg); } to { opacity:1; transform:rotate(-2.5deg); } }
-    .credits { color:#604a6e; display:block; margin-top:.55rem; padding:.15rem 0; font-size:.76rem; }
+    .hero { position:relative; display:grid; grid-template-columns:1fr 1.06fr; gap:clamp(1.2rem,5vw,5.25rem); align-items:center; padding-block:clamp(3rem,6vw,6rem); }
+    .masthead { position:relative; z-index:1; animation:present .7s ease-out both; }
+    .masthead h1 { max-width:9ch; font-size:clamp(3.4rem,7.5vw,8.3rem); color:var(--violet); }
+    .masthead .location { margin-bottom:.95rem; font-size:.95rem; font-weight:700; }
+    .masthead .lede { max-width:34ch; margin:.98rem 0 1.38rem; font-size:clamp(1.06rem,1.5vw,1.24rem); }
+    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem 1.05rem; }
+    .hero-actions a:not(.button) { font-size:.92rem; font-weight:700; }
+    .front-photo { position:relative; padding:0 6.5% 6% 0; isolation:isolate; margin-right:.5rem; }
+    .front-photo::before { content:""; position:absolute; width:73%; height:80%; bottom:0; right:0; background:var(--butter); border:1px solid var(--ink); transform:rotate(4deg); z-index:-1; }
+    .front-photo .brownie-image { aspect-ratio:1.03; object-fit:cover; object-position:57% 53%; background:#ceb3aa; border:1px solid var(--ink); transform:rotate(-2deg); animation:unwrap .86s ease-out both; }
+    .front-photo .cake-photo { width:35%; position:absolute; right:-2%; bottom:4%; background:white; border:1px solid var(--ink); padding:6px 6px 15px; box-shadow:5px 5px var(--ink); animation:ticket .66s .19s ease-out both; }
+    .front-photo .cake-photo img { aspect-ratio:1.1; object-fit:cover; }
+    .tape { display:block; position:absolute; top:-1.04rem; right:8%; padding:.32rem .83rem; color:var(--ink); background:var(--butter); border:1px solid var(--ink); font-size:.89rem; font-weight:700; transform:rotate(5deg); }
+    @keyframes present { from { opacity:.94; transform:translateY(13px); } to { opacity:1; transform:none; } }
+    @keyframes unwrap { from { opacity:.5; clip-path:inset(11% 8% 6% 6%); transform:rotate(-5deg) scale(.97); } to { opacity:1; clip-path:inset(0); transform:rotate(-2deg); } }
+    @keyframes ticket { from { opacity:0; transform:translateY(13px) rotate(-4deg); } to { opacity:1; transform:rotate(6deg); } }
+    .contact-strip { background:var(--butter); border-block:1px solid var(--edge); }
+    .contact-strip .wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.5rem; padding-block:.79rem; }
+    .contact-strip p { font-size:.82rem; max-width:38ch; }
+    .designer-links { display:flex; flex-wrap:wrap; gap:.45rem 1.05rem; font-weight:700; align-items:center; }
+    .designer-links a { min-height:44px; display:inline-flex; align-items:center; }
     .about { display:grid; grid-template-columns:.86fr .76fr; justify-content:space-between; gap:clamp(1rem,5vw,7rem); align-items:start; padding-block:clamp(3.5rem,9vw,9rem); }
     .about h2 { color:var(--violet); max-width:10ch; }
     .about .story { display:grid; gap:1rem; max-width:49ch; }
     .story .lede { font-size:1.22rem; line-height:1.45; font-weight:700; }
     .section-label { display:block; margin-bottom:.8rem; font-size:.87rem; font-weight:700; }
     .counter { background:var(--white); padding-block:clamp(3rem,7.5vw,7rem); border-block:1px solid var(--edge); }
-    .counter h2 { margin-bottom:1.8rem; }
-    .counter .items { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(12px,2vw,28px); align-items:start; }
-    .counter article { grid-column:span 4; }
-    .counter article:nth-child(2) { margin-top:clamp(1rem,5vw,4.8rem); }
-    .counter article:nth-child(3) { margin-top:clamp(0rem,2.5vw,2.3rem); }
-    .counter article img { aspect-ratio:1; object-fit:cover; transition:transform .3s ease; }
+    .counter h2 { margin-bottom:.8rem; }
+    .counter .shop-note { max-width:61ch; color:#4f3a62; }
+    .shop-header { display:flex; justify-content:space-between; gap:1rem; align-items:end; flex-wrap:wrap; }
+    .shop-filters { list-style:none; margin:1.35rem 0 1.15rem; padding:0; display:flex; flex-wrap:wrap; gap:.45rem; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+    .filter { border:1px solid var(--violet); border-radius:100px; background:var(--white); color:var(--violet); min-height:44px; padding:.3rem .85rem; font-weight:700; line-height:1.16; }
+    .filter[aria-pressed="true"] { color:white; background:var(--violet); }
+    .filter:hover { text-decoration:underline; }
+    .filter:disabled { opacity:.65; cursor:default; }
+    .counter .items { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.9vw,26px); }
+    .counter article { display:flex; flex-direction:column; min-width:0; background:var(--lilac); border:1px solid var(--edge); }
+    .counter article[hidden] { display:none; }
+    .counter article img,.hamper-art { aspect-ratio:1.14; object-fit:cover; transition:transform .45s cubic-bezier(.2,.68,.28,1); }
     .counter article figure { overflow:hidden; background:var(--catmint); }
-    .counter article:hover img { transform:scale(1.035); }
-    .counter article h3 { margin-top:1rem; }
-    .counter article p { max-width:34ch; margin-top:.52rem; }
+    .counter article:hover img { transform:scale(1.055); }
+    .counter article.active-product { animation:menu-in .35s ease-out both; }
+    @keyframes menu-in { from { opacity:.15; transform:translateY(9px); } to { opacity:1; transform:none; } }
+    .product-copy { display:flex; flex-direction:column; flex:1; padding:.95rem; align-items:start; }
+    .counter article h3 { font-size:clamp(1.48rem,2.4vw,2.55rem); line-height:1; }
+    .counter article p { margin:.42rem 0 .8rem; line-height:1.38; font-size:.95rem; }
+    .product-buy { display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:auto; width:100%; }
+    .product-buy .button { font-size:.87rem; padding-inline:.87rem; min-height:44px; }
+    .price { font-size:1.05rem; font-weight:700; }
+    .cart-trigger { color:var(--ink); border:1px solid var(--ink); border-radius:100px; background:var(--butter); min-height:45px; padding:.39rem .83rem; font-size:.92rem; font-weight:700; white-space:nowrap; }
+    .cart-trigger span { display:inline-grid; place-items:center; min-width:1.48rem; min-height:1.48rem; background:var(--ink); border-radius:50%; color:white; margin-left:.24rem; font-size:.78rem; }
+    .cart-trigger:hover { text-decoration:underline; }
+    .hamper-art { display:grid; place-items:center; background:repeating-linear-gradient(45deg,#936cc8 0 9px,#d8c4f2 9px 18px); }
+    .hamper-art span { display:block; width:53%; height:49%; position:relative; background:linear-gradient(90deg,transparent 42%,var(--violet) 42% 56%,transparent 56%),linear-gradient(0deg,var(--butter) 72%,#fff0ad 72%); border:1px solid var(--ink); box-shadow:8px 8px var(--ink); transform:rotate(-9deg); }
+    .hamper-art span::before { content:""; position:absolute; width:38%; height:46%; right:48%; top:-42%; border:5px solid var(--violet); border-radius:60% 45% 0 65%; transform:rotate(16deg); }
+    .hamper-art span::after { content:""; position:absolute; width:37%; height:46%; left:48%; top:-42%; border:5px solid var(--violet); border-radius:45% 60% 65% 0; transform:rotate(-16deg); }
     .order { display:grid; grid-template-columns:.85fr 1fr; align-items:stretch; margin-block:clamp(3rem,7.5vw,7rem); background:var(--violet); color:white; }
     .order header { padding:clamp(1.7rem,5vw,5rem); }
     .order header h2 { max-width:9ch; }
@@ -89,33 +122,45 @@
     .closing .button { margin-top:1rem; }
     footer { border-top:1px solid var(--edge); padding-block:1.15rem; font-size:.8rem; color:#604a6e; }
     footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem 2rem; }
-    @media(max-width:800px) { .about,.order,.social-grid { grid-template-columns:1fr; } .counter article { grid-column:span 6; } .counter article:nth-child(2) { margin-top:2rem; } .counter article:nth-child(3) { margin:1rem 0 0; } .closing { display:block; } .closing div+div { margin-top:1.3rem; } }
-    @media(max-width:550px) { nav .nav-optional { display:none; } .masthead h1 { font-size:clamp(2.9rem,10.5vw,4.7rem); } .front-photo img { height:clamp(240px,71vw,370px); } .hero-note { position:relative; bottom:auto; right:auto; transform:none; box-shadow:none; max-width:none; animation:none; margin-top:.45rem; padding:1.05rem; } .counter article { grid-column:1/-1; } .counter article:nth-child(n) { margin:.55rem 0 0; } .counter article img { aspect-ratio:1.35; } }
+    @media(max-width:900px) { .about,.order,.social-grid { grid-template-columns:1fr; } .counter .items { grid-template-columns:repeat(2,minmax(0,1fr)); } .closing { display:block; } .closing div+div { margin-top:1.3rem; } }
+    @media(max-width:655px) { .hero { grid-template-columns:1fr; padding-top:2.4rem; } .front-photo { margin:.8rem .6rem .1rem .4rem; } .front-photo .brownie-image { aspect-ratio:1.38; } nav .nav-optional { display:none; } nav { gap:.5rem .85rem; } .contact-strip .wrap { gap:0 .5rem; } }
+    @media(max-width:420px) { nav .nav-gifting { display:none; } .counter .items { grid-template-columns:1fr; } .counter article img,.hamper-art { aspect-ratio:1.55; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
-<body id="top">
+<body id="top" data-order-page="the-elgin-bakehouse" data-business="The Elgin Bakehouse" data-currency="INR">
   <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
   <header class="nav wrap">
     <a href="#top" class="wordmark">The Elgin<span>Bakehouse</span></a>
-    <nav aria-label="Main navigation"><a href="#our-story" class="nav-optional">The bakehouse</a><a href="#bakes">The bakes</a><a href="#bespoke">Gifting</a><a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20The%20Elgin%20Bakehouse.">Message designer</a></nav>
+    <nav aria-label="Main navigation">
+      <a href="#our-story" class="nav-optional">About</a>
+      <a href="#bakes">Shop</a>
+      <a href="#bespoke" class="nav-gifting">Gifting</a>
+      <button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button>
+    </nav>
   </header>
   <main>
     <section class="hero wrap" aria-labelledby="headline">
-      <header class="masthead">
-        <h1 id="headline">The Elgin Bakehouse</h1>
-        <p>Kolkata, India</p>
-      </header>
-      <div class="front-photo">
-        <img src="brownies.jpg" width="1150" height="801" alt="Illustrative photograph of chocolate brownies stacked on a plate." fetchpriority="high">
-        <aside class="hero-note">
-          <h2>For your next get-together</h2>
-          <p>Brownies, tea cakes, cookies and custom hampers.</p>
-          <a href="#bespoke">Explore gifting and custom orders</a>
-        </aside>
+      <div class="masthead">
+        <p class="location">The Elgin Bakehouse · Kolkata</p>
+        <h1 id="headline">Good things come in a box.</h1>
+        <p class="lede">Chocolate brownies, tea cakes, cookies and custom hampers. Build a sample order from the bake counter.</p>
+        <div class="hero-actions"><a class="button" href="#bakes">Shop the bake counter</a><a href="#bespoke">Explore gifting</a></div>
       </div>
-      <span class="credits">Illustrative brownie photograph by <a href="https://unsplash.com/photos/a-stack-of-brownies-sitting-on-top-of-a-plate-6TiEZpSumk0">victoria.</a></span>
+      <figure class="front-photo">
+        <img class="brownie-image" src="brownies.jpg" width="1150" height="801" alt="Illustrative photograph of chocolate brownies stacked on a plate." fetchpriority="high">
+        <span class="tape" aria-hidden="true">Brownies &amp; tea cakes</span>
+        <div class="cake-photo"><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative tea cake slices." loading="lazy"></div>
+      </figure>
     </section>
+    <aside class="contact-strip" aria-label="Concept designer contact"><div class="wrap">
+      <p>Independent concept. These links reach the designer.</p>
+      <div class="designer-links">
+        <a href="tel:+919041961669">Call +91 90419 61669</a>
+        <a href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20The%20Elgin%20Bakehouse.">WhatsApp</a>
+        <a href="mailto:vijay.xprty@gmail.com?subject=The%20Elgin%20Bakehouse%20website%20concept">Email</a>
+      </div>
+    </div></aside>
     <section class="about wrap" id="our-story" aria-labelledby="story-title">
       <header><span class="section-label">About the bakehouse</span><h2 id="story-title">Tea time and the big days.</h2></header>
       <div class="story">
@@ -126,22 +171,33 @@
     </section>
     <section class="counter" id="bakes" aria-labelledby="counter-title">
       <div class="wrap">
-        <h2 id="counter-title">The bake counter</h2>
+        <div class="shop-header">
+          <div><h2 id="counter-title">The bake counter</h2><p class="shop-note">Sizes and prices are illustrative for this concept. The designer receives the request. Availability and real prices require confirmation from the bakery, and the preview takes no payment.</p></div>
+          <button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button>
+        </div>
+        <div class="shop-filters" role="group" aria-label="Filter bakes">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true" disabled>All bakes</button>
+          <button class="filter" type="button" data-filter="brownies" aria-pressed="false" disabled>Brownies</button>
+          <button class="filter" type="button" data-filter="tea-cakes" aria-pressed="false" disabled>Tea cakes</button>
+          <button class="filter" type="button" data-filter="cookies" aria-pressed="false" disabled>Cookies</button>
+          <button class="filter" type="button" data-filter="gifts" aria-pressed="false" disabled>Gifting</button>
+        </div>
         <div class="items">
-          <article>
+          <article data-category="brownies">
             <figure><img src="brownies.jpg" width="1150" height="801" alt="Illustrative chocolate brownies." loading="lazy"></figure>
-            <h3>Brownies</h3>
-            <p>Think chocolate squares to share after a meal or set out alongside the tea.</p>
+            <div class="product-copy"><h3>Brownie box</h3><p>Six chocolate squares for sharing.</p><div class="product-buy"><span class="price">₹350</span><button class="button" type="button" data-cart-add data-name="Brownie box (6 pieces)" data-price="350.00">Add <span class="sr-only">brownie box</span></button></div></div>
           </article>
-          <article>
+          <article data-category="tea-cakes">
             <figure><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative photograph of slices of tea cake." loading="lazy"></figure>
-            <h3>Tea cakes</h3>
-            <p>A slice-and-share bake for an afternoon table. The bakery lists tea cakes as a category. Flavours are subject to its current menu.</p>
+            <div class="product-copy"><h3>Tea cake loaf</h3><p>One slice-and-share loaf.</p><div class="product-buy"><span class="price">₹485</span><button class="button" type="button" data-cart-add data-name="Tea cake loaf" data-price="485.00">Add <span class="sr-only">tea cake loaf</span></button></div></div>
           </article>
-          <article>
-            <figure><img src="cookies.jpg" width="1050" height="1574" alt="Illustrative photograph of chocolate chip cookies on a rack." loading="lazy"></figure>
-            <h3>Cookies</h3>
-            <p>Cookies make sense as a small box on their own or alongside other bakes in a hamper.</p>
+          <article data-category="cookies">
+            <figure><img src="cookies.jpg" width="1050" height="1574" alt="Illustrative photograph of chocolate chip cookies." loading="lazy"></figure>
+            <div class="product-copy"><h3>Cookie box</h3><p>Six cookies to set out with tea.</p><div class="product-buy"><span class="price">₹290</span><button class="button" type="button" data-cart-add data-name="Cookie box (6 pieces)" data-price="290.00">Add <span class="sr-only">cookie box</span></button></div></div>
+          </article>
+          <article data-category="gifts">
+            <figure class="hamper-art" aria-label="Illustrative gift box" role="img"><span aria-hidden="true"></span></figure>
+            <div class="product-copy"><h3>Mixed hamper</h3><p>A sample gift box with a mix of sweet bakes.</p><div class="product-buy"><span class="price">₹890</span><button class="button" type="button" data-cart-add data-name="Mixed gift hamper" data-price="890.00">Add <span class="sr-only">mixed gift hamper</span></button></div></div>
           </article>
         </div>
       </div>
@@ -182,6 +238,20 @@
   </main>
   <footer><div class="wrap"><p>Unofficial site concept · The Elgin Bakehouse</p><p>Illustrative photos by <a href="https://unsplash.com/photos/a-stack-of-brownies-sitting-on-top-of-a-plate-6TiEZpSumk0">victoria.</a>, <a href="https://unsplash.com/photos/two-slices-of-lemon-cake-on-a-plate-GOJu7qQz7Lc">Anna Zaro</a> and <a href="https://unsplash.com/photos/a-group-of-cookies-7QGrloNqx6w">James Trenda</a>.</p></div></footer>
   <script>
+    const filters = Array.from(document.querySelectorAll('[data-filter]'));
+    const products = document.querySelectorAll('[data-category]');
+    filters.forEach((button) => {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        filters.forEach((filter) => filter.setAttribute('aria-pressed', filter === button));
+        products.forEach((product) => {
+          const show = button.dataset.filter === 'all' || product.dataset.category === button.dataset.filter;
+          product.hidden = !show;
+          product.classList.toggle('active-product', show);
+        });
+      });
+    });
+
     const preview = document.querySelector('.post-preview');
     preview.addEventListener('toggle', () => {
       const frame = preview.querySelector('iframe');

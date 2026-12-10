@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../interactions.css">
+<script src="../interactions.js" defer></script>
 <style>
 :root{--bone:#f7f4ed;--ink:#1c2544;--blue:#243c91;--chalk:#dee8fc;--gold:#ffd990;--rule:#a6acc2;--display:Gloock,Georgia,serif;--body:Manrope,Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bone);color:var(--ink);font:1rem/1.7 var(--body)}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.frame{width:min(1250px,calc(100% - 10vw));margin-inline:auto}.link{font-weight:800;text-underline-offset:.25em}.kicker{font-size:.88rem;font-weight:800;color:var(--blue)}.button{width:fit-content;display:inline-flex;min-height:3.1rem;align-items:center;padding:.65rem 1rem;border:1px solid #fff;background:var(--gold);color:var(--ink);font-weight:800;text-decoration:none}.button:hover{background:white}.note{font-size:.8rem;line-height:1.45}.panel{padding-block:clamp(3rem,8vw,7.5rem)}
 header{background:var(--bone)}.nav{min-height:4.85rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:.65rem}.brand{font:400 clamp(1.24rem,3.1vw,2.05rem)/1.1 var(--display);text-decoration:none}.navigation{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;font-weight:700}.navigation a{text-decoration:none}.navigation a:hover{text-decoration:underline}.concept{justify-self:end;font-size:.76rem;font-weight:700}
@@ -22,13 +24,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
 @media(max-width:850px){.nav{grid-template-columns:1fr auto}.concept{grid-column:1/-1;grid-row:1;justify-self:start}.photo-grid figure:nth-child(2){margin-top:1.5rem}.photo-grid figure:nth-child(3){margin-top:3rem}}
 @media(max-width:640px){.nav{grid-template-columns:1fr;gap:.5rem}.navigation{font-size:.88rem}.hero{min-height:32rem}.hero::after{background:linear-gradient(0deg,#17192bf5,#17192b99 65%,#17192b44)}.hero-body{padding-bottom:3rem}.about,.plate-header,.record,.community-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr 1fr}.photo-grid figure:nth-child(2){margin-top:1rem}.photo-grid figure:nth-child(3){margin-top:0;grid-column:1/-1}.photo-grid figure:nth-child(3) img{aspect-ratio:1.9}.cta .frame{align-items:start;flex-direction:column}.events li{grid-template-columns:1fr;gap:.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media img,.hero-body{animation:none}}
+.sample-show{background:var(--chalk);color:var(--ink);border-block:1px solid #afbbdf}.sample-top{display:grid;grid-template-columns:1fr .65fr;align-items:end;gap:1rem 2.5rem;margin-bottom:1.4rem}.sample-top h2{color:var(--blue)}.sample-top p{max-width:45ch;font-size:.95rem}.vessel-panel{display:grid;grid-template-columns:.96fr 1.04fr;background:var(--bone);border:1px solid var(--blue)}.vessel-panel figure{position:relative;min-height:20rem}.vessel-panel img{height:100%;max-height:34rem;aspect-ratio:1.25;object-position:center}.vessel-panel figcaption{position:absolute;bottom:.6rem;left:.6rem;background:var(--bone);color:var(--ink);padding:.28rem .48rem;font-size:.75rem}.vessel-view{padding:clamp(1.1rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}.vessel-view h3{font:400 clamp(1.8rem,4.5vw,4.1rem)/1.02 var(--display);letter-spacing:-.035em}.vessel-view p{margin-top:.55rem;max-width:38ch}.sample-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-bottom:1.15rem}.sample-choices button{padding:.55rem .38rem;min-height:44px;background:transparent;color:var(--ink);border:1px solid #a4b1d5;font:800 .84rem/1.2 var(--body);cursor:pointer}.sample-choices button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}.sample-choices button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.vessel-view .button,.vessel-view .sample-cart{margin-top:.8rem}.vessel-view .button{border:1px solid var(--blue);background:var(--blue);color:#fff}.vessel-view .button:hover{background:var(--bone);color:var(--blue)}.sample-cart{width:fit-content;padding:.3rem 0;background:none;border:0;text-decoration:underline;text-underline-offset:.2rem;color:var(--blue);font:800 .9rem var(--body);cursor:pointer}.showcase-price{font-weight:800}.vessel-panel .changed{animation:shift-plate .48s cubic-bezier(.2,.65,.24,1)}@keyframes shift-plate{from{opacity:.3;transform:translateX(-7px)}to{opacity:1;transform:none}}.contact-links{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.35rem;font-weight:800;text-underline-offset:.22em}
+@media(max-width:640px){.sample-top,.vessel-panel{grid-template-columns:1fr}.vessel-panel figure{min-height:0}.vessel-panel img{max-height:18rem;aspect-ratio:1.45}}
+@media(prefers-reduced-motion:reduce){.vessel-panel .changed{animation:none}}
 </style>
 </head>
-<body>
+<body data-order-page="smilove-pottery" data-currency="USD" data-business="Smilove Pottery">
 <header>
   <nav class="nav frame" aria-label="Main navigation">
     <a class="brand" href="#top">Smilove Pottery</a>
-    <div class="navigation"><a href="#about">About</a><a href="#market">At the market</a><a href="#instagram">Instagram</a></div>
+    <div class="navigation"><a href="#sample-collection">Browse the collection</a><a href="#instagram">Instagram</a><a href="#enquire">Contact</a></div>
     <span class="concept">Unofficial website concept</span>
   </nav>
 </header>
@@ -39,10 +44,27 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
       <p class="kicker">Pottery in Portland, Oregon</p>
       <h1 id="hero-title">Form in clay.</h1>
       <p class="intro">Meet Smilove Pottery, a ceramics maker listed by Portland Saturday Market.</p>
-      <a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Smilove%20Pottery%20website%20concept.">Message the designer on WhatsApp</a>
-      <p class="note">For enquiries about this website concept.</p>
+      <a class="button" href="#sample-collection">Browse the pottery concept</a>
     </div>
     <span class="photo-note">Illustrative photograph</span>
+  </section>
+  <section class="sample-show panel" id="sample-collection" aria-labelledby="collection-title">
+    <div class="frame">
+      <div class="sample-top"><h2 id="collection-title">Choose a form.</h2><p>Concept pieces and sample USD prices. Final specifications and availability require confirmation from the concept designer. No payment is processed here.</p></div>
+      <div class="vessel-panel">
+        <figure><img src="ceramics.webp" id="vessel-image" alt="An illustrative selection of glazed ceramic cups" loading="lazy"><figcaption>Illustrative photograph</figcaption></figure>
+        <div class="vessel-view">
+          <div class="sample-choices" aria-label="Select a pottery form">
+            <button type="button" data-vessel="cup" aria-pressed="true">Cup</button>
+            <button type="button" data-vessel="vase" aria-pressed="false">Vase</button>
+            <button type="button" data-vessel="bowl" aria-pressed="false">Bowl</button>
+          </div>
+          <div aria-live="polite"><h3 id="vessel-name">Glazed cup</h3><p id="vessel-description">An everyday cup concept with a glazed finish.</p><p class="showcase-price" id="vessel-price">Sample · $26.00</p></div>
+          <button type="button" class="button" id="vessel-add" data-cart-add data-name="Glazed cup" data-price="26.00">Add to selection</button>
+          <button type="button" class="sample-cart" data-cart-open>View ceramics cart (<span data-cart-count>0</span>)</button>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="about frame panel" id="about">
     <div><p class="kicker">About the maker</p><h2>Handcrafted ceramics at the waterfront.</h2></div>
@@ -94,7 +116,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
   <section class="cta panel" id="enquire">
     <div class="frame">
       <h2>Make the concept yours.</h2>
-      <div><p>Talk to Vijay about adapting this draft for Smilove Pottery.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Smilove%20Pottery%20website%20concept.">Message the designer on WhatsApp</a><p class="note">This opens a chat with the concept designer.</p></div>
+      <div><p>Talk to Vijay, the concept designer, about adapting this draft or confirming a sample enquiry.</p><a class="button" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%27d%20like%20to%20discuss%20the%20Smilove%20Pottery%20website%20concept.">WhatsApp the designer</a><div class="contact-links"><a href="tel:+919041961669">Call +91 90419 61669</a><a href="mailto:vijay.xprty@gmail.com">Email Vijay</a></div></div>
     </div>
   </section>
 </main>
@@ -103,6 +125,31 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
   <details><summary>Photography credits</summary><p><a href="https://unsplash.com/photos/close-up-of-hands-shaping-clay-on-a-pottery-wheel-wk4SFGX9i6k">Tuan Nguyen</a> · <a href="https://unsplash.com/photos/white-ceramic-vases-in-pottery-workshop-MJufRv_xdgQ">Cuong Duyen Ceramics</a> · <a href="https://unsplash.com/photos/ceramic-teacups-w2GAHcFrgXM">Jasmin Schreiber</a></p></details>
 </footer>
 <script>
+  const vesselOptions = {
+    cup: {name: 'Glazed cup', price: '26.00', description: 'An everyday cup concept with a glazed finish.', image: 'ceramics.webp', alt: 'An illustrative selection of glazed ceramic cups'},
+    vase: {name: 'Bud vase', price: '39.00', description: 'A small vessel concept for a stem or a sprig.', image: 'white-vessels.webp', alt: 'An illustrative grouping of white ceramic vessels'},
+    bowl: {name: 'Clay bowl', price: '34.00', description: 'A bowl concept with a low profile and an open rim.', image: 'shaping-clay.webp', alt: 'An illustrative photo of a clay vessel on a pottery wheel'},
+  };
+  const vesselButtons = document.querySelectorAll('[data-vessel]');
+  const vesselImage = document.getElementById('vessel-image');
+  const vesselName = document.getElementById('vessel-name');
+  const vesselDescription = document.getElementById('vessel-description');
+  const vesselPrice = document.getElementById('vessel-price');
+  const vesselAdd = document.getElementById('vessel-add');
+  vesselButtons.forEach(button => button.addEventListener('click', () => {
+    const vessel = vesselOptions[button.dataset.vessel];
+    vesselButtons.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    vesselImage.src = vessel.image;
+    vesselImage.alt = vessel.alt;
+    vesselImage.classList.remove('changed');
+    requestAnimationFrame(() => vesselImage.classList.add('changed'));
+    vesselName.textContent = vessel.name;
+    vesselDescription.textContent = vessel.description;
+    vesselPrice.textContent = 'Sample · $' + vessel.price;
+    vesselAdd.dataset.name = vessel.name;
+    vesselAdd.dataset.price = vessel.price;
+  }));
+
   const previewButton = document.getElementById('preview-control');
   const reelPreview = document.getElementById('reel-preview');
   previewButton.hidden = false;

@@ -10,24 +10,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../interactions.css">
 </head>
-<body>
+<body data-order-page="have-mercy-cakes" data-currency="ZAR" data-business="Have Mercy Cakes">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <p>Unofficial website concept</p>
     <a class="brand" href="#main">Have Mercy Cakes</a>
-    <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#table">Menu</a><a href="#journal">Journal</a></nav>
+    <nav aria-label="Main navigation"><a href="#story">Story</a><a href="#table">Sample menu</a><a href="#journal">Journal</a></nav>
   </header>
   <main id="main">
     <section class="cover" aria-labelledby="title">
-      <div class="cover-photo"><img src="berries.jpg" width="1800" height="2697" alt="A layered cake topped with strawberries and cherries, an illustrative photograph" fetchpriority="high"></div>
       <div class="cover-text">
-        <p class="kicker">Stellenbosch, Cape Winelands</p>
-        <h1 id="title">For the days<br>we <em>remember.</em></h1>
-        <p class="lede">Custom cakes, sweet bakes and intimate catering from Mercia Jacobs’s bakery in the Cape Winelands.</p>
-        <div class="actions"><a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Have%20Mercy%20Cakes%20website%20concept.">Discuss this concept</a><small>WhatsApp opens a chat with the concept designer.</small></div>
+        <p class="kicker">Celebration cakes &amp; catering · Stellenbosch</p>
+        <h1 id="title">A little more <em>Mercy.</em></h1>
+        <p class="lede">From a first birthday to a wedding table. Explore custom cakes, small-batch bakes and savoury platters inspired by Mercia Jacobs’s bakery in the Cape Winelands.</p>
+        <div class="actions"><a class="cta" href="#table">Explore the sample menu</a><a class="cover-link" href="#designer-contacts">Contact the concept designer</a></div>
+      </div>
+      <div class="cake-stage">
+        <div class="stage-images" id="stage-images">
+          <figure class="stage-slide is-active" data-cake-slide>
+            <img src="heart.jpg" width="1600" height="2000" alt="An illustrative pink heart-shaped cake with a shiny glaze and floral decoration" fetchpriority="high">
+            <figcaption>A cake for the occasion</figcaption>
+          </figure>
+          <figure class="stage-slide" data-cake-slide hidden>
+            <img src="berries.jpg" width="1800" height="2697" alt="An illustrative celebration cake layered with berries">
+            <figcaption>Layered with berries</figcaption>
+          </figure>
+          <figure class="stage-slide" data-cake-slide hidden>
+            <img src="wedding-cake.jpg" width="1600" height="2400" alt="An illustrative wedding cake decorated with white flowers">
+            <figcaption>At the wedding table</figcaption>
+          </figure>
+        </div>
+        <div class="stage-buttons" hidden data-cake-controls aria-label="Featured cake photographs">
+          <button type="button" data-cake-step="-1" aria-label="Previous cake photo">‹</button>
+          <span data-cake-index>1 / 3</span>
+          <button type="button" data-cake-step="1" aria-label="Next cake photo">›</button>
+          <button type="button" data-cake-motion aria-pressed="false">Pause</button>
+        </div>
+        <p class="visually-hidden" data-cake-status aria-live="polite"></p>
       </div>
     </section>
+    <aside id="designer-contacts" class="designer-band" aria-label="Concept designer contact details"><div class="sheet">
+      <p>Enquiries go to the concept designer.</p>
+      <div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Have%20Mercy%20Cakes%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Have%20Mercy%20Cakes%20website%20concept">Email</a></div>
+    </div></aside>
     <section id="story" class="story sheet" aria-labelledby="story-title">
       <div class="story-lead"><p class="kicker">Meet Mercia Jacobs</p><h2 id="story-title">The baker<br>behind the cake.</h2></div>
       <div class="story-detail">
@@ -38,13 +65,40 @@
     </section>
     <section id="table" class="menu" aria-labelledby="table-title">
       <div class="sheet">
-        <div class="menu-title"><p class="kicker">What Have Mercy makes</p><h2 id="table-title">At the celebration table.</h2></div>
-        <ul class="plates">
-          <li><img src="wedding-cake.jpg" width="1600" height="2400" loading="lazy" alt="A tiered wedding cake decorated with white flowers"><h3>Custom cakes</h3><p>From sculpted novelty cakes to wedding centrepieces. Ask about a look, flavour and size that fit the occasion.</p></li>
-          <li><img src="cake.jpg" width="1100" height="1955" loading="lazy" alt="Pale pink birthday cake decorated with piped icing"><h3>Sweet bakes</h3><p>Profiles list cupcakes, cake pops and biscuits for dessert tables, gift boxes and party treats.</p></li>
-          <li><img src="served.jpg" width="1300" height="1948" loading="lazy" alt="A slice of cake served on a plate beside a floral cake"><h3>Intimate catering</h3><p>The bakery offers savoury platters and catering for small gatherings, including family celebrations.</p></li>
+        <div class="counter-head">
+          <div><p class="kicker">The sample menu</p><h2 id="table-title">At the cake counter.</h2><p class="menu-disclosure">Illustrative items and prices in South African rand. No payment is processed. Any request goes to the concept designer and is subject to confirmation.</p></div>
+          <button type="button" class="basket-button" data-cart-open>View cart <span data-cart-count>0</span></button>
+        </div>
+        <div class="counter-tools" data-counter-filters hidden aria-label="Filter sample menu">
+          <button type="button" data-counter-filter="all" aria-pressed="true">All items</button>
+          <button type="button" data-counter-filter="cakes" aria-pressed="false">Celebration cakes</button>
+          <button type="button" data-counter-filter="bakes" aria-pressed="false">Sweet bakes</button>
+          <button type="button" data-counter-filter="catering" aria-pressed="false">Catering</button>
+        </div>
+        <p class="visually-hidden" data-counter-status aria-live="polite"></p>
+        <ul class="plates counter-cards">
+          <li data-counter-item="cakes">
+            <img src="berries.jpg" width="1800" height="2697" loading="lazy" alt="Celebration cake decorated with strawberries and cherries">
+            <div><p class="product-type">Celebration cakes</p><h3>Berry celebration cake</h3><p>Layer cake with a fresh berry finish.</p><div class="item-bottom"><p>R690</p><button type="button" data-cart-add data-name="Berry celebration cake" data-price="690.00">Add to cart</button></div></div>
+          </li>
+          <li data-counter-item="cakes">
+            <img src="heart.jpg" width="1600" height="2000" loading="lazy" alt="Heart-shaped cake with floral decoration">
+            <div><p class="product-type">Celebration cakes</p><h3>Sweetheart cake</h3><p>A glazed heart-shaped centrepiece.</p><div class="item-bottom"><p>R620</p><button type="button" data-cart-add data-name="Sweetheart cake" data-price="620.00">Add to cart</button></div></div>
+          </li>
+          <li data-counter-item="cakes">
+            <img src="wedding-cake.jpg" width="1600" height="2400" loading="lazy" alt="A white tiered cake decorated with flowers">
+            <div><p class="product-type">Celebration cakes</p><h3>Floral wedding cake</h3><p>Tiered centrepiece with a white floral finish.</p><div class="item-bottom"><p>R1,950</p><button type="button" data-cart-add data-name="Floral wedding cake" data-price="1950.00">Add to cart</button></div></div>
+          </li>
+          <li data-counter-item="bakes">
+            <img src="cupcakes.jpg" width="1120" height="1680" loading="lazy" alt="Pink buttercream cupcakes displayed on a tiered stand">
+            <div><p class="product-type">Sweet bakes</p><h3>Buttercream cupcakes</h3><p>A sample set of six decorated cupcakes.</p><div class="item-bottom"><p>R280</p><button type="button" data-cart-add data-name="Buttercream cupcakes, set of six" data-price="280.00">Add to cart</button></div></div>
+          </li>
+          <li data-counter-item="catering">
+            <img src="savoury.jpg" width="1120" height="747" loading="lazy" alt="A colourful savoury grazing platter">
+            <div><p class="product-type">Catering</p><h3>Savoury grazing platter</h3><p>A shareable assortment for a small gathering.</p><div class="item-bottom"><p>R650</p><button type="button" data-cart-add data-name="Savoury grazing platter" data-price="650.00">Add to cart</button></div></div>
+          </li>
         </ul>
-        <p class="caption">Illustrative photographs. <a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">See the bakery’s public offering</a>.</p>
+        <p class="caption">Products use illustrative photographs. <a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">See the bakery’s public offering</a>.</p>
       </div>
     </section>
     <section class="sheet journey" aria-labelledby="journey-title">
@@ -91,7 +145,9 @@
       <a class="cta" href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20would%20like%20to%20discuss%20the%20Have%20Mercy%20Cakes%20website%20concept.">WhatsApp the designer</a>
     </div></section>
   </main>
-  <footer class="sheet"><p>Have Mercy Cakes website concept · Stellenbosch, South Africa</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/delicious-layered-fruit-cake-with-berries-37531028/">Michal Ufniak</a>, <a href="https://www.pexels.com/photo/wedding-cake-against-flowers-18853333/">Jonathan Borba</a>, <a href="https://www.pexels.com/photo/elegant-pink-birthday-cake-with-white-icing-29192489/">Zeynep Ladin Üstündağ</a> and <a href="https://www.pexels.com/photo/slice-of-wedding-cake-on-a-plate-11198097/">Katelyn Whitson</a>.</p></footer>
+  <footer class="sheet"><p>Have Mercy Cakes website concept · Stellenbosch, South Africa</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/delicious-layered-fruit-cake-with-berries-37531028/">Michal Ufniak</a>, <a href="https://www.pexels.com/photo/wedding-cake-against-flowers-18853333/">Jonathan Borba</a>, <a href="https://www.pexels.com/photo/elegant-pink-birthday-cake-with-white-icing-29192489/">Zeynep Ladin Üstündağ</a> <a href="https://www.pexels.com/photo/slice-of-wedding-cake-on-a-plate-11198097/">Katelyn Whitson</a>, <a href="https://www.pexels.com/photo/photo-of-a-heart-shaped-cake-on-a-plate-8217986/">Дарья Сергунина</a>, <a href="https://www.pexels.com/photo/delicate-pink-cupcakes-on-elegant-tiered-stand-34220288/">Daniel &amp; Hannah Snipes</a> and <a href="https://www.pexels.com/photo/delicious-charcuterie-platter-with-fresh-ingredients-31651682/">Ramaz Bluashvili</a>.</p></footer>
+  <script src="../interactions.js" defer></script>
   <script src="instagram.js" defer></script>
+  <script src="counter.js" defer></script>
 </body>
 </html>

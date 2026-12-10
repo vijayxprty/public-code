@@ -14,7 +14,7 @@
     :root{--paper:#f4f1e9;--dark:#1e2320;--olive:#dfe7aa;--line:#d2d3c8;--font:'DM Sans',sans-serif;--serif:'Instrument Serif',Georgia,serif}
     *,*::before,*::after{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--dark);font:1rem/1.55 var(--font)} h1,h2,p{margin:0} a{color:inherit;text-underline-offset:.25em} a:focus-visible{outline:3px solid #817242;outline-offset:5px}
     .shell{width:min(1270px,100% - clamp(2rem,8vw,8rem));margin-inline:auto}.dark{background:var(--dark);color:var(--paper)}
-    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid #555a50;font-size:.91rem} header strong{font-weight:600} header a{color:var(--olive)}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.5rem;padding:1.25rem 0;border-bottom:1px solid #555a50;font-size:.91rem} header strong{font-weight:600} header a{color:var(--olive)} .contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem}
     .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:1.5rem 2rem;align-items:end;padding-block:clamp(2.5rem,7vw,6rem)}.intro h1{font:400 clamp(3.3rem,9.4vw,8.5rem)/.81 var(--serif);letter-spacing:-.02em;max-width:13ch}.intro p{max-width:29ch;color:#e1e3d8;padding-bottom:.1rem}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,5vw,4.4rem) clamp(1.4rem,4vw,3.5rem);padding-block:clamp(2rem,6vw,4.7rem)}
     .project a{display:block;text-decoration:none}.cover{aspect-ratio:1.64;background:#343f34;overflow:hidden}.cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}.project a:hover img{transform:scale(1.045)}.project a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}.project-copy{padding:.85rem 0 .95rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:.5rem 1rem;flex-wrap:wrap}.project h2{font:400 clamp(1.65rem,3.2vw,3rem)/.95 var(--serif);overflow-wrap:anywhere}.project-copy p,.project-copy span{font-size:.81rem}.project-copy p{margin-bottom:.23rem}.project-copy span{text-align:right;color:#50574f}
@@ -26,8 +26,8 @@
 </head>
 <body>
   <div class="dark">
-    <header class="shell"><strong>Independent business website concepts</strong><a href="https://wa.me/919041961669?text=Hi%2C+I%E2%80%99d+like+to+talk+about+your+small+business+website+concepts.">WhatsApp the designer</a></header>
-    <section class="intro shell" aria-labelledby="title"><h1 id="title">Ten businesses.<br>Ten distinct websites.</h1><p>Explore the redesigned concepts, from a bakery in Kolkata to a mobile bicycle workshop in France.</p></section>
+    <header class="shell"><strong>Independent business website concepts</strong><nav class="contact-links" aria-label="Contact the concept designer"><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%2C+I%E2%80%99d+like+to+talk+about+your+small+business+website+concepts.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com">Email the designer</a></nav></header>
+    <section class="intro shell" aria-labelledby="title"><h1 id="title">Ten businesses.<br>Ten distinct websites.</h1><p>Try the sample shops and service enquiry flows. Each contact link reaches the concept designer.</p></section>
   </div>
   <main class="grid shell" aria-label="Website concepts">
       <article class="project">
@@ -86,7 +86,7 @@
       </article>
       <article class="project">
         <a href="have-mercy-cakes/">
-          <div class="cover"><img src="have-mercy-cakes/berries.jpg" alt="" loading="lazy" style="object-position:50% 52%"></div>
+          <div class="cover"><img src="have-mercy-cakes/heart.jpg" alt="" loading="lazy" style="object-position:50% 52%"></div>
           <div class="project-copy"><div><p>Custom cakes and event catering</p><h2>Have Mercy Cakes</h2></div><span>Stellenbosch, South Africa</span></div>
         </a>
       </article>
