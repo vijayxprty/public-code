@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,65,1,750;9..144,65,1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
-  <link rel="stylesheet" href="../motion.css?v=motion-20261211">
-  <script src="../motion.js?v=motion-20261211" defer></script>
+  <link rel="stylesheet" href="../motion.css?v=loop-20261211">
+  <script src="../motion.js?v=loop-20261211" defer></script>
   <style>
     :root { --green:#123b27; --dark:#103021; --mango:#ffcc43; --mustard:#f2b725; --chili:#a53b25; --cream:#fff8dc; --rust:#6f2e1f; --body:"Atkinson Hyperlegible Next",Arial,sans-serif; --title:"Fraunces",Georgia,serif; }
     :root { --interaction-paper:var(--cream); --interaction-ink:var(--dark); --interaction-accent:var(--green); --interaction-border:#ad9e68; --interaction-font:var(--body); }
@@ -47,7 +47,6 @@
     .packing-card img { aspect-ratio:1/1.08; object-position:50% 70%; object-fit:cover; background:#412113; }
     .packing-card figcaption { padding:.65rem .85rem; font-size:.76rem; }
     .packing-card figcaption a { margin:0; }
-    .packing-card::after { content:"✸"; position:absolute; top:-.55em; right:-.38em; color:#fff2b2; font-size:clamp(2.8rem,6vw,6rem); line-height:1; text-shadow:2px 2px var(--dark),-2px -2px var(--dark); }
     @keyframes print-in { from { opacity:0; transform:translateY(11px); } to { opacity:1; transform:none; } }
     @keyframes slip-in { from { opacity:0; transform:translateX(16px) rotate(-2deg); } to { opacity:1; transform:rotate(3deg); } }
     .intro { display:grid; grid-template-columns:.9fr 1.1fr; align-items:start; gap:clamp(1.5rem,6vw,6.75rem); padding-block:clamp(3.5rem,8vw,8rem); }
@@ -130,6 +129,20 @@
     .timeline::after { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--chili); transform:scaleY(var(--motion-progress,0)); transform-origin:top; z-index:-1; }
     .timeline li { border-color:#d5a184; }
     @media(prefers-reduced-motion:reduce) { .timeline::after { transform:none; } }
+    .packing-card figcaption { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .85rem; padding-block:.38rem; }
+    .pantry-stamp { position:absolute; z-index:2; right:-5%; top:-7%; width:clamp(6.1rem,12vw,10.4rem); aspect-ratio:1; border-radius:50%; background:var(--mango); color:var(--chili); border:5px double var(--chili); box-shadow:5px 5px var(--green); display:grid; align-content:center; gap:.13rem; text-align:center; transform:rotate(-8deg); animation:pantry-stamp 6.6s cubic-bezier(.45,.2,.2,1) infinite both; animation-play-state:var(--ambient-play,paused); }
+    .pantry-stamp-title { font-size:clamp(.68rem,1.13vw,1rem); line-height:1.15; font-weight:750; }
+    .stamp-words { position:relative; height:1.2em; overflow:hidden; font:900 clamp(.96rem,2.1vw,2rem)/1.12 var(--title); letter-spacing:-.037em; }
+    .stamp-words span { display:block; position:absolute; inset:0; }
+    .stamp-achar { animation:stamp-achar 6.6s infinite both; animation-play-state:var(--ambient-play,paused); }
+    .stamp-chutney { transform:translateY(110%); animation:stamp-chutney 6.6s infinite both; animation-play-state:var(--ambient-play,paused); }
+    .stamp-murabba { transform:translateY(110%); animation:stamp-murabba 6.6s infinite both; animation-play-state:var(--ambient-play,paused); }
+    .pantry-stamp-toggle { min-height:44px; padding:.3rem .65rem; background:var(--green); color:var(--cream); border:1px solid var(--cream); font-size:.78rem; font-weight:700; }
+    .pantry-stamp-toggle:hover { background:var(--cream); color:var(--green); }
+    @keyframes pantry-stamp { 0%,11%,100% { transform:rotate(-8deg); } 22% { transform:rotate(7deg) scale(1.09); } 31%,44% { transform:rotate(3deg); } 54% { transform:rotate(-10deg) scale(1.08); } 64%,77% { transform:rotate(-4deg); } 88% { transform:rotate(3deg) scale(1.07); } }
+    @keyframes stamp-achar { 0%,12%,92%,100% { transform:translateY(0); } 23%,77% { transform:translateY(-110%); } 77.1%,81% { transform:translateY(110%); } }
+    @keyframes stamp-chutney { 0%,12% { transform:translateY(110%); } 23%,44% { transform:translateY(0); } 55%,100% { transform:translateY(-110%); } }
+    @keyframes stamp-murabba { 0%,44% { transform:translateY(110%); } 55%,81% { transform:translateY(0); } 92%,100% { transform:translateY(-110%); } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
@@ -140,7 +153,7 @@
     <nav aria-label="Main navigation"><a class="nav-optional" href="#about">About</a><a href="#pantry">The pantry</a><a class="nav-journey" href="#journey">The journey</a><button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button></nav>
   </div></header>
   <main>
-    <section class="poster" aria-labelledby="title"><div class="wrap" data-motion-scene><div class="poster-paper" data-motion-parallax="-.22" aria-hidden="true"></div>
+    <section class="poster" aria-labelledby="title"><div class="wrap" data-motion-scene data-ambient><div class="poster-paper" data-motion-parallax="-.22" aria-hidden="true"></div>
       <div class="headline">
         <p class="location">Burari, Delhi</p>
         <h1 id="title">Chatkara<span>Punjabi Achar</span></h1>
@@ -149,7 +162,15 @@
       </div>
       <figure class="packing-card" data-motion-parallax=".23">
         <img src="chilies.jpg" width="950" height="1425" alt="Illustrative photograph of vivid dried red chilies and a bowl of ground chili." fetchpriority="high">
-        <figcaption>Illustrative spice photography by <a href="https://unsplash.com/photos/dried-red-chilies-and-chili-powder-in-a-small-bowl-7eSYtfR6V9E">iKshana Productions</a></figcaption>
+        <div class="pantry-stamp" data-ambient-layer aria-hidden="true">
+          <span class="pantry-stamp-title">The pantry</span>
+          <div class="stamp-words">
+            <span class="stamp-achar" data-ambient-layer>Achar</span>
+            <span class="stamp-chutney" data-ambient-layer>Chutney</span>
+            <span class="stamp-murabba" data-ambient-layer>Murabba</span>
+          </div>
+        </div>
+        <figcaption><span>Illustrative spice photography by <a href="https://unsplash.com/photos/dried-red-chilies-and-chili-powder-in-a-small-bowl-7eSYtfR6V9E">iKshana Productions</a></span><button class="pantry-stamp-toggle" type="button" data-ambient-toggle hidden>Pause animation</button></figcaption>
       </figure>
     </div></section>
     <aside class="designer-strip" aria-label="Concept designer contact"><div class="wrap">

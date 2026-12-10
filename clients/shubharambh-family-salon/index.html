@@ -12,8 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
-  <link rel="stylesheet" href="../motion.css?v=motion-20261211">
-  <script src="../motion.js?v=motion-20261211" defer></script>
+  <link rel="stylesheet" href="../motion.css?v=loop-20261211">
+  <script src="../motion.js?v=loop-20261211" defer></script>
   <style>
     :root { --espresso:#221513; --raisin:#592438; --peach:#ffd4bd; --paper:#fff2e9; --white:#fffbf6; --line:#b69889; --display:"Instrument Serif",Georgia,serif; --body:"Rethink Sans",Arial,sans-serif; }
     * { box-sizing:border-box; }
@@ -28,9 +28,9 @@
     .wrap { width:min(1280px,100% - clamp(36px,10vw,144px)); margin-inline:auto; }
     .utility { color:var(--espresso); background:var(--peach); text-align:center; padding:.34rem .75rem; font-size:.76rem; }
     .hero-shell { position:relative; isolation:isolate; overflow:hidden; background:var(--espresso); color:var(--white); }
-    .hero-shell .portrait { position:absolute; width:62%; height:100%; right:0; top:0; object-fit:cover; object-position:50% 39%; z-index:-2; animation:portrait-focus 1s ease-out both; }
+    .hero-shell .portrait-stack { position:absolute; inset:0 0 0 auto; width:62%; height:100%; z-index:-2; overflow:hidden; }
+    .hero-shell .portrait { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
     .hero-shell::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--espresso) 0%,#221513f7 26%,#221513e0 40%,#22151320 74%),linear-gradient(#18111182 0%,transparent 22%); }
-    @keyframes portrait-focus { from { opacity:.68; transform:scale(1.04); } to { opacity:1; transform:none; } }
     .nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.12rem; border-bottom:1px solid #ffd4bd7a; }
     .wordmark { text-decoration:none; font:400 clamp(1.45rem,2.7vw,2.3rem)/.85 var(--display); }
     .wordmark small { display:block; font:600 .77rem/1.2 var(--body); margin-top:.34rem; }
@@ -92,8 +92,8 @@
     .closing p { max-width:37ch; margin-bottom:1.05rem; }
     footer { padding-block:1.3rem; color:#673f3a; font-size:.8rem; }
     footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.65rem 2rem; }
-    @media(max-width:775px) { .intro,.service-grid,.visit .wrap,.proof,.closing .wrap { grid-template-columns:1fr; } .hero-shell .portrait { width:76%; } .hero-shell::after { background:linear-gradient(90deg,var(--espresso),#221513b5 46%,transparent 100%),linear-gradient(#18111182 0%,transparent 19%); } }
-    @media(max-width:540px) { .nav .nav-optional { display:none; } .hero-shell .portrait { width:100%; object-position:56% 45%; } .hero-shell::after { background:linear-gradient(0deg,#221513 1%,#221513c9 27%,#22151315 87%,#22151367),linear-gradient(90deg,#2215136b,transparent); } .hero { min-height:630px; align-content:end; padding-top:9rem; padding-bottom:2.3rem; } .hero h1 { font-size:clamp(3.6rem,16vw,6rem); } .lookbook { grid-template-columns:1fr; } .lookbook figure img { aspect-ratio:1.35; } .lookbook figure:first-child { border-right:none; } }
+    @media(max-width:775px) { .intro,.service-grid,.visit .wrap,.proof,.closing .wrap { grid-template-columns:1fr; } .hero-shell .portrait-stack { width:76%; } .hero-shell::after { background:linear-gradient(90deg,var(--espresso),#221513b5 46%,transparent 100%),linear-gradient(#18111182 0%,transparent 19%); } }
+    @media(max-width:540px) { .nav .nav-optional { display:none; } .hero-shell .portrait-stack { width:100%; } .hero-shell .portrait { object-position:56% 45%; } .hero-shell::after { background:linear-gradient(0deg,#221513 1%,#221513c9 27%,#22151315 87%,#22151367),linear-gradient(90deg,#2215136b,transparent); } .hero { min-height:630px; align-content:end; padding-top:9rem; padding-bottom:2.3rem; } .hero h1 { font-size:clamp(3.6rem,16vw,6rem); } .lookbook { grid-template-columns:1fr; } .lookbook figure img { aspect-ratio:1.35; } .lookbook figure:first-child { border-right:none; } }
     .hero h1 { font-size:clamp(4rem,7.8vw,8.9rem); max-width:8.2ch; }
     .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.2rem; }
     .hero-actions a:not(.button) { font-size:.92rem; font-weight:700; }
@@ -131,7 +131,7 @@
     .request .form-note { font-size:.86rem; max-width:46ch; padding-top:.2rem; }
     @media(max-width:775px) { .request .wrap { grid-template-columns:1fr; } }
     @media(max-width:540px) { .hero { min-height:605px; } .hero h1 { font-size:clamp(3.65rem,14vw,5.6rem); } .bridal-inset { display:none; } .service-preview { grid-template-columns:1fr; } .service-preview img { aspect-ratio:1.4; min-height:0; height:auto; } .request form { grid-template-columns:1fr; } }
-    .hero-shell .portrait { --motion-scale:1.21; }
+    .hero-shell .portrait-stack { --motion-scale:1.21; }
     .lookbook { position:relative; }
     .lookbook::after { content:""; position:absolute; inset:auto 0 0; height:4px; pointer-events:none; background:var(--peach); transform:scaleX(var(--motion-progress,0)); transform-origin:center; }
     .lookbook-media { overflow:hidden; }
@@ -139,13 +139,27 @@
     .service-picks button { transition:background-color .24s ease,color .24s ease; }
     .proof .post-links { --motion-step:100ms; }
     @media(prefers-reduced-motion:reduce) { .lookbook::after { transform:none; } }
+    .portrait-base { animation:salon-base 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
+    .portrait-bridal { opacity:0; animation:salon-bridal 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
+    .portrait-styling { opacity:0; animation:salon-styling 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
+    .hero-photo-note { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:-.5rem; padding-bottom:1rem; z-index:3; }
+    .lookbook-toggle { min-height:44px; background:var(--espresso); color:var(--white); border:1px solid var(--peach); border-radius:.2rem; padding:.38rem .69rem; font-size:.79rem; font-weight:700; }
+    .lookbook-toggle:hover { color:var(--espresso); background:var(--peach); }
+    .lookbook-toggle:focus-visible { outline-color:var(--peach); }
+    @keyframes salon-base { 0%,100% { transform:scale(1.015); } 32%,76% { transform:scale(1.10); } }
+    @keyframes salon-bridal { 0%,8%,62%,100% { opacity:0; transform:scale(1.06); } 24%,48% { opacity:1; transform:scale(1.01); } }
+    @keyframes salon-styling { 0%,46%,100% { opacity:0; transform:scale(1.06); } 59%,79% { opacity:1; transform:scale(1.01); } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
 <body id="top">
   <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
-  <div class="hero-shell" data-motion-scene>
-    <img class="portrait" data-motion-parallax=".24" src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
+  <div class="hero-shell" data-motion-scene data-ambient>
+    <div class="portrait-stack" data-motion-parallax=".24" aria-hidden="true">
+      <img class="portrait portrait-base" data-ambient-layer src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
+      <img class="portrait portrait-bridal" data-ambient-layer src="bridal.jpg" width="1200" height="1800" alt="">
+      <img class="portrait portrait-styling" data-ambient-layer src="hair-styling.jpg" width="1250" height="1875" alt="">
+    </div>
     <header class="wrap nav">
       <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
       <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#request">Request a visit</a></nav>
@@ -157,7 +171,10 @@
       <div class="hero-actions"><a class="button peach" data-motion-hover="sweep" href="#request">Request a visit</a><a href="#services">Explore services</a></div>
     </div>
     <figure class="bridal-inset" data-motion-parallax="-.23"><img src="bridal.jpg" width="1200" height="1800" alt="" loading="lazy"><figcaption>Bridal inspiration</figcaption></figure>
-    <p class="wrap photo-label">Illustrative portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></p>
+    <div class="wrap photo-label hero-photo-note">
+      <p>Illustrative photography. Credits in the <a href="#lookbook">lookbook</a>.</p>
+      <button class="lookbook-toggle" type="button" data-ambient-toggle hidden>Pause animation</button>
+    </div>
   </div>
   <main>
     <aside class="designer-strip" aria-label="Concept designer contact"><div class="wrap">
@@ -176,8 +193,8 @@
         <p>Colour and facials are part of its everyday menu. Bridal makeup is a separate service for dates that benefit from planning in advance. Service details and experience come from the <a href="https://linktr.ee/shubharambh_family_salon">salon’s public profile</a>.</p>
       </div>
     </section>
-    <div class="lookbook" data-motion-stagger data-motion-progress aria-label="Illustrative salon and bridal photography">
-      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax=".18" src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"></div><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a></figcaption></figure>
+    <div class="lookbook" id="lookbook" data-motion-stagger data-motion-progress aria-label="Illustrative salon and bridal photography">
+      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax=".18" src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"></div><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a> · Hero portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></figcaption></figure>
       <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax="-.18" src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"></div><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
     </div>
     <section class="wrap services" id="services" aria-labelledby="services-title">

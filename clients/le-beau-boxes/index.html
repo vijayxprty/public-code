@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../interactions.css">
 <script src="../interactions.js" defer></script>
-<link rel="stylesheet" href="../motion.css?v=motion-20261211">
-<script src="../motion.js?v=motion-20261211" defer></script>
+<link rel="stylesheet" href="../motion.css?v=loop-20261211">
+<script src="../motion.js?v=loop-20261211" defer></script>
 <style>
 :root{--plum:#27172e;--rose:#623f5b;--apricot:#ffd1ae;--china:#fff4e8;--line:#a8849e;--dark-line:#79566f;--display:"Playfair Display",Georgia,serif;--body:"Instrument Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--plum);color:var(--china);font:1rem/1.65 var(--body)}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}.wrap{width:min(1330px,calc(100% - 9vw));margin-inline:auto}.small{font-size:.82rem;line-height:1.4}.label{font-size:.87rem;font-weight:700}.main-link{font-weight:700;text-underline-offset:.22em}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;background:var(--apricot);border:1px solid var(--apricot);color:var(--plum);padding:.65rem 1.2rem;font-weight:700;text-decoration:none}.button:hover{background:var(--china)}.pad{padding-block:clamp(3rem,7.8vw,8rem)}
@@ -42,6 +42,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
 @media(hover:hover) and (pointer:fine){.nav .links a{transition:color .2s,text-decoration-color .2s;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.25em}.nav .links a:hover{color:var(--apricot);text-decoration-color:var(--apricot)}.planner-stage:hover .box-drawing::before,.planner:focus-within .box-drawing::before{transform:translateY(-58%) skew(-16deg) rotate(-7deg)}.specialty-list article{transition:background-color .3s}.specialty-list article:hover{background-color:#382441}}
 @media(max-width:650px){.story-inner::before{translate:0 -.25rem}.hero .grain-mat{right:0}}
 @media(prefers-reduced-motion:reduce){.story-inner::before,.capsule:not(:has(details[open])) .case::before{transform:none}.box-drawing::before,.nav .links a,.specialty-list article{transition:none}}
+.hinge-demo{width:clamp(9.7rem,20vw,16.5rem);position:absolute;z-index:2;top:1.2rem;right:1.3rem;color:var(--apricot)}
+.hinge-art{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:1.29;border:1px solid var(--line);background:radial-gradient(ellipse at 54% 42%,#664360,#2b1b31 72%);box-shadow:.3rem .35rem 0 #26172a;isolation:isolate}
+.hinge-art::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.4;background:repeating-linear-gradient(0deg,transparent 0 11px,#e6bdaf30 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,#e6bdaf30 11px 12px)}
+.hinge-model{position:absolute;top:53%;left:19%;width:62%;height:24%;perspective:370px}
+.hinge-base{position:absolute;inset:0;border:1px solid #f7c599;border-radius:.13rem;background:repeating-linear-gradient(4deg,#654138 0 5px,#84604f 5px 6px,#69463d 7px 9px);box-shadow:.22rem .33rem 0 #1d1323}
+.hinge-base::before,.hinge-base::after{content:"";position:absolute;background:#ffe0a7;box-shadow:0 0 0 1px #9c7853}
+.hinge-base::before{border-radius:50%;top:-.16rem;left:-.18rem;width:.35rem;aspect-ratio:1;z-index:1}
+.hinge-base::after{top:20%;left:47%;width:6%;height:24%;border-radius:.07rem}
+.hinge-lid{position:absolute;top:-53%;left:-1%;width:102%;height:55%;transform-origin:0 100%;border:1px solid #f7c599;border-radius:.15rem .15rem 0 0;background:repeating-linear-gradient(2deg,#ac7e66 0 6px,#966550 6px 8px,#ad7e66 8px 9px);animation:keepsake-hinge 4.15s cubic-bezier(.5,.16,.22,.96) infinite;animation-play-state:var(--ambient-play,paused)}
+.hinge-glow{position:absolute;inset:20% 4% 45%;background:#ffd1ae;filter:blur(.6rem);z-index:-1;opacity:.12;animation:keepsake-light 4.15s ease-in-out infinite;animation-play-state:var(--ambient-play,paused)}
+.hinge-demo [data-ambient-toggle]{position:absolute;right:.44rem;bottom:.33rem;z-index:1;min-height:1.66rem;padding:.18rem .35rem;border:1px solid var(--line);border-radius:0;background:var(--plum);color:var(--china);cursor:pointer;font:700 .66rem/1.1 var(--body)}
+@keyframes keepsake-hinge{0%,17%,100%{transform:rotate(0)}43%,56%{transform:rotate(-33deg)}}
+@keyframes keepsake-light{0%,18%,100%{opacity:.1;transform:scaleX(.7)}43%,61%{opacity:.68;transform:scaleX(1.12)}}
+@media(max-width:650px){.hinge-demo{top:.8rem;right:.85rem;width:clamp(8.8rem,36vw,12rem)}}
+@media(prefers-reduced-motion:reduce){.hinge-lid,.hinge-glow{animation:none}}
 </style>
 </head>
 <body data-order-page="le-beau-boxes" data-currency="USD" data-business="Le Beau Boxes">
@@ -60,9 +75,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1rem;
       <p>Handcrafted boxes from the maker behind Portland Saturday Market’s anniversary time capsule.</p>
       <a class="button" href="#box-planner" data-motion-hover="sweep">Plan a keepsake box</a>
     </div>
-    <figure class="visual" data-motion-scene>
+    <figure class="visual" data-motion-scene data-ambient>
       <span class="grain-mat" aria-hidden="true" data-motion-parallax="-.24"></span>
       <div class="case-cut"><img src="woodwork.webp" alt="An open wooden box with compartments and visible wood grain" fetchpriority="high" data-motion-parallax=".23"></div>
+      <div class="hinge-demo">
+        <div class="hinge-art" aria-hidden="true"><div class="hinge-model"><div class="hinge-glow" data-ambient-layer></div><div class="hinge-base"></div><div class="hinge-lid" data-ambient-layer></div></div></div>
+        <button type="button" data-ambient-toggle hidden>Pause animation</button>
+      </div>
       <figcaption>Illustrative photograph</figcaption>
     </figure>
   </section>

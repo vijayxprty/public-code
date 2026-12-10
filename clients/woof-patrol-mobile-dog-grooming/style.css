@@ -183,3 +183,83 @@ footer { border-top: 1px solid #535347; color: var(--muted); align-items: flex-s
   }
 }
 body { overflow-x: clip; }
+
+.dispatch-board {
+  max-width: 25rem;
+  margin-top: 1.05rem;
+  padding: .28rem .68rem .38rem;
+  border: 1px solid #355267;
+  background: #19394b;
+  color: #f4f1e2;
+}
+.dispatch-track {
+  position: relative;
+  height: clamp(2.65rem, 5vw, 4rem);
+  overflow: hidden;
+}
+.dispatch-road {
+  position: absolute;
+  right: 9%;
+  bottom: .55rem;
+  left: 7%;
+  border-bottom: 2px dashed #cbdbd3;
+  opacity: .66;
+}
+.dispatch-dot {
+  position: absolute;
+  width: .56rem;
+  height: .56rem;
+  bottom: .34rem;
+  left: 6%;
+  border-radius: 50%;
+  background: #f7c044;
+  box-shadow: 0 0 0 3px #aabcc364;
+}
+.dispatch-dot--home { left: auto; right: 8%; }
+.dispatch-van {
+  position: absolute;
+  bottom: .39rem;
+  left: 38%;
+  width: clamp(3.2rem, 7.25vw, 5.45rem);
+}
+.dispatch-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  padding-top: .12rem;
+  color: #e2ede8;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.dispatch-caption [data-ambient-toggle] {
+  min-height: 2.75rem;
+  border: 1px solid #b8ccd0;
+  background: #254a5c;
+  color: #fff9e9;
+  padding: .25rem .5rem;
+  font: 700 .75rem/1 var(--body);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dispatch-van {
+    animation: route-round 5.4s cubic-bezier(.43,.08,.49,.92) infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .dispatch-dot--home {
+    animation: arrival-ring 5.4s ease-in-out infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+}
+@keyframes route-round {
+  0% { left: 8%; transform: scaleX(1); }
+  43% { left: 74%; transform: scaleX(1); }
+  49% { left: 74%; transform: scaleX(-1); }
+  93% { left: 8%; transform: scaleX(-1); }
+  100% { left: 8%; transform: scaleX(1); }
+}
+@keyframes arrival-ring {
+  0%, 37%, 75%, 100% { box-shadow: 0 0 0 3px #aabcc364; }
+  48% { box-shadow: 0 0 0 8px #f7c04466; }
+}

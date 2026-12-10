@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=motion-20261211">
+  <link rel="stylesheet" href="style.css?v=loop-20261211">
   <link rel="stylesheet" href="../interactions.css">
-  <link rel="stylesheet" href="../motion.css?v=motion-20261211">
+  <link rel="stylesheet" href="../motion.css?v=loop-20261211">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +28,21 @@
         <h1 id="title">A fresh coat,<br>right at home.</h1>
         <p class="lede">Baths, trims and nail care for dogs and cats from a mobile grooming van in the Helderberg area.</p>
         <div class="actions"><a class="cta" href="#visit" data-motion-hover="sweep">Try the visit planner</a><small>Unofficial website concept. Requests go to the concept designer.</small></div>
+        <div class="dispatch-board" data-ambient>
+          <div class="dispatch-track" aria-hidden="true">
+            <div class="dispatch-road"></div><span class="dispatch-dot"></span><span class="dispatch-dot dispatch-dot--home" data-ambient-layer></span>
+            <svg class="dispatch-van" data-ambient-layer viewBox="0 0 94 53" fill="none">
+              <path d="M6 39V15C6 10 10 6 16 6H56C60 6 64 9 67 13L82 29H88C90 29 91 31 91 33V42H6Z" fill="#f7c044" stroke="#172f44" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M62 14L76 29H56V14Z" fill="#c4dbe1" stroke="#172f44" stroke-width="2"/>
+              <path d="M11 33H49M11 37H44" stroke="#172f44" stroke-width="2" stroke-dasharray="3 3" opacity=".55"/>
+              <path d="M30 13L31.7 17.3L36.4 17.7L32.8 20.7L33.9 25.2L30 22.7L26.1 25.2L27.2 20.7L23.6 17.7L28.3 17.3L30 13Z" fill="#172f44"/>
+              <circle cx="25" cy="43" r="7.5" fill="#172f44" stroke="#fff0c2" stroke-width="1.5"/>
+              <circle cx="75" cy="43" r="7.5" fill="#172f44" stroke="#fff0c2" stroke-width="1.5"/>
+              <circle cx="25" cy="43" r="2.6" fill="#c4dbe1"/><circle cx="75" cy="43" r="2.6" fill="#c4dbe1"/>
+            </svg>
+          </div>
+          <div class="dispatch-caption"><span>Mobile grooming at your door</span><button type="button" data-ambient-toggle hidden>Pause animation</button></div>
+        </div>
       </div>
       <span class="van-label" data-motion-parallax="-.2">Dogs &amp; cats<br>at your doorstep</span>
     </section>
@@ -122,7 +137,7 @@
   </main>
   <footer><p>Woof Patrol website concept · Strand, Cape Town</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/close-up-of-border-collie-head-16620558/">Alberlan Barros</a>, <a href="https://www.pexels.com/photo/a-pet-dog-in-a-bath-tub-8343325/">Elina Volkova</a> and <a href="https://www.pexels.com/photo/close-up-photo-of-bathing-of-dog-6131165/">Tima Miroshnichenko</a>.</p></footer>
   <script src="../interactions.js" defer></script>
-  <script src="../motion.js?v=motion-20261211" defer></script>
+  <script src="../motion.js?v=loop-20261211" defer></script>
   <script src="visit.js" defer></script>
 </body>
 </html>

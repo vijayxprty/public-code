@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="atelier.css?v=motion-20261211">
+  <link rel="stylesheet" href="atelier.css?v=loop-20261211">
   <link rel="stylesheet" href="../interactions.css">
-  <link rel="stylesheet" href="../motion.css?v=motion-20261211">
+  <link rel="stylesheet" href="../motion.css?v=loop-20261211">
   <script src="../interactions.js" defer></script>
-  <script src="../motion.js?v=motion-20261211" defer></script>
+  <script src="../motion.js?v=loop-20261211" defer></script>
   <script src="atelier.js" defer></script>
 </head>
 <body>
@@ -31,8 +31,15 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" data-motion-scene>
+    <section class="hero" aria-labelledby="hero-title" data-motion-scene data-ambient>
       <img class="hero-photo" src="halage.jpg" alt="" width="1650" height="1100" fetchpriority="high" data-motion-parallax=".27">
+      <div class="rolling-wheel">
+        <div class="rolling-wheel-art" aria-hidden="true">
+          <span class="wheel-spokes" data-ambient-layer></span>
+          <span class="wheel-marker" data-ambient-layer></span>
+        </div>
+        <button type="button" data-ambient-toggle data-play-label="Reprendre l’animation" hidden>Mettre en pause</button>
+      </div>
       <div class="shell hero-copy" data-motion-parallax="-.12">
         <p class="label"><span class="signal" aria-hidden="true"></span> Réparation vélo itinérante</p>
         <h1 id="hero-title">On reprend<br>la route<span>.</span></h1>

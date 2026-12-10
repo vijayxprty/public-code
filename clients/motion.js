@@ -7,6 +7,7 @@
   const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const scenes = new Map();
   const entries = [...document.querySelectorAll('[data-motion-reveal], [data-motion-stagger]')];
+  const ambientScenes = new Map();
   let frame = 0;
   let observer;
 
@@ -25,6 +26,55 @@
   for (const element of document.querySelectorAll('[data-motion-progress]')) sceneFor(element).progress = true;
   for (const group of document.querySelectorAll('[data-motion-stagger]')) {
     [...group.children].forEach((child, index) => child.style.setProperty('--motion-index', Math.min(index, 8)));
+  }
+
+  function updateAmbient(scene) {
+    const available = !reduced.matches;
+    const playing = available && scene.visible && !scene.userPaused && !document.hidden;
+    const changed = scene.element.hasAttribute('data-ambient-active') !== playing ||
+      scene.element.hasAttribute('data-ambient-paused') !== scene.userPaused;
+    scene.button.hidden = !available;
+    scene.button.textContent = scene.userPaused ? scene.playLabel : scene.pauseLabel;
+    scene.element.toggleAttribute('data-ambient-active', playing);
+    scene.element.toggleAttribute('data-ambient-paused', scene.userPaused);
+    if (changed) scene.element.dispatchEvent(new CustomEvent('ambientstatechange', { detail: { playing, paused: scene.userPaused } }));
+  }
+
+  for (const element of document.querySelectorAll('[data-ambient]')) {
+    const button = element.querySelector('[data-ambient-toggle]');
+    if (!button) continue;
+    const scene = {
+      element, button, visible: false, userPaused: false,
+      pauseLabel: button.dataset.pauseLabel || button.textContent.trim() || 'Pause animation',
+      playLabel: button.dataset.playLabel || 'Resume animation',
+    };
+    ambientScenes.set(element, scene);
+    button.addEventListener('click', () => {
+      scene.userPaused = !scene.userPaused;
+      updateAmbient(scene);
+    });
+  }
+
+  function updateAmbientScenes() {
+    for (const scene of ambientScenes.values()) updateAmbient(scene);
+  }
+
+  if (ambientScenes.size) {
+    if ('IntersectionObserver' in window) {
+      const ambientObserver = new IntersectionObserver((changes) => {
+        for (const change of changes) {
+          const scene = ambientScenes.get(change.target);
+          scene.visible = change.isIntersecting && change.intersectionRatio > 0;
+          updateAmbient(scene);
+        }
+      });
+      for (const scene of ambientScenes.values()) ambientObserver.observe(scene.element);
+    } else {
+      for (const scene of ambientScenes.values()) scene.visible = true;
+    }
+    document.addEventListener('visibilitychange', updateAmbientScenes);
+    reduced.addEventListener?.('change', updateAmbientScenes);
+    updateAmbientScenes();
   }
 
   function clamp(value, low, high) {

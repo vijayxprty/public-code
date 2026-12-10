@@ -211,3 +211,59 @@ p { max-width: 59ch; }
   .coverage::after, .milestones::before { transform: none; }
   .journal::before { translate: none; }
 }
+
+.rolling-wheel {
+  position: absolute;
+  z-index: 2;
+  top: clamp(2rem, 6vw, 6.5rem);
+  right: clamp(1.15rem, 5vw, 6.75rem);
+  width: clamp(132px, 18.5vw, 255px);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.rolling-wheel-art {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  border: 2px solid #fbf9eea8;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6538 0 4.7%, transparent 5.3% 41%, #f2e8cd70 41.4% 42%, #141f1955 42.2% 47%, transparent 47.5%);
+  box-shadow: 0 0 0 6px #171c1859, 0 5px 24px #12181166;
+}
+.wheel-spokes, .wheel-marker { position: absolute; inset: 0; border-radius: 50%; }
+.wheel-spokes {
+  background: repeating-conic-gradient(#fbf9eead 0deg 1.4deg, transparent 1.5deg 30deg);
+  mask-image: radial-gradient(circle, transparent 0 8%, #000 9% 58%, transparent 59%);
+  animation: wheel-spoke-turn 9s linear infinite;
+}
+.wheel-marker { animation: wheel-spoke-turn 5s linear infinite; }
+.wheel-marker::after {
+  content: '';
+  position: absolute;
+  width: clamp(9px, 1.28vw, 17px);
+  aspect-ratio: 1;
+  inset: 50% -1px auto auto;
+  transform: translate(34%, -50%);
+  border: 2px solid #ffb398;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 15px #ff6538b8;
+}
+.rolling-wheel button {
+  pointer-events: auto;
+  margin-top: .62rem;
+  min-height: 44px;
+  padding: .34rem .65rem;
+  border: 1px solid #e9e7dc95;
+  background: #151c17e3;
+  color: var(--white);
+  font: 600 .76rem/1.1 var(--body);
+}
+.rolling-wheel button:hover { background: #283529; }
+@keyframes wheel-spoke-turn { to { transform: rotate(1turn); } }
+@media (max-width: 775px) {
+  .rolling-wheel { right: .7rem; top: .75rem; width: clamp(70px, 16vw, 112px); }
+  .rolling-wheel button { margin-top: .32rem; max-width: 6rem; padding: .24rem .31rem; font-size: .69rem; }
+  .wheel-marker::after { border-width: 1px; }
+}

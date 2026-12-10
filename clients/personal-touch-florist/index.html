@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Rethink+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=motion-20261211">
+  <link rel="stylesheet" href="style.css?v=loop-20261211">
   <link rel="stylesheet" href="../interactions.css">
-  <link rel="stylesheet" href="../motion.css?v=motion-20261211">
+  <link rel="stylesheet" href="../motion.css?v=loop-20261211">
 </head>
 <body data-order-page="personal-touch-florist" data-currency="ZAR" data-business="Personal Touch Florist">
   <a class="skip" href="#main">Skip to content</a>
@@ -21,14 +21,20 @@
     <span class="status">Unofficial website concept</span>
   </header>
   <main id="main">
-    <section class="opening" aria-labelledby="title">
+    <section class="opening" aria-labelledby="title" data-ambient>
       <div class="opening-text"><p class="eyebrow">Musgrave, Durban</p><h1 id="title">From Musgrave,<br>with flowers.</h1><p>Fresh bouquets, thoughtful gifts and florals for weddings and gatherings.</p></div>
       <div class="gallery" aria-label="Illustrative floral photography">
-        <figure class="gallery-left" data-motion-scene><img data-motion-parallax="-.24" src="still-life.jpg" width="1200" height="2133" alt="Sunlit arrangement on a wooden table"><figcaption>Bouquets &amp; gifts</figcaption></figure>
-        <figure class="gallery-centre" data-motion-scene><img data-motion-parallax=".22" src="bouquet.jpg" width="1100" height="1650" alt="Dense arrangement of pink and orange flowers" fetchpriority="high"><figcaption>Floral design</figcaption></figure>
-        <figure class="gallery-right" data-motion-scene><img data-motion-parallax="-.17" src="arch.jpg" width="1200" height="1600" alt="A walkway beneath an arch covered in white blossoms"><figcaption>Garden weddings</figcaption></figure>
+        <figure class="gallery-left" data-motion-scene data-ambient-layer><img data-motion-parallax="-.24" src="still-life.jpg" width="1200" height="2133" alt="Sunlit arrangement on a wooden table"><figcaption>Bouquets &amp; gifts</figcaption></figure>
+        <figure class="gallery-centre" data-motion-scene>
+          <img data-motion-parallax=".22" src="bouquet.jpg" width="1100" height="1650" alt="A bouquet of densely arranged pink and orange flowers" fetchpriority="high">
+          <div class="bloom-layer bloom-layer--rose" data-ambient-layer aria-hidden="true"><img data-motion-parallax=".22" src="soft-rose.jpg" width="1250" height="2222" alt=""></div>
+          <div class="bloom-layer bloom-layer--citrus" data-ambient-layer aria-hidden="true"><img data-motion-parallax=".22" src="citrus.jpg" width="1250" height="1875" alt=""></div>
+          <span class="bloom-glass" data-ambient-layer aria-hidden="true"></span>
+          <figcaption>Floral design</figcaption>
+        </figure>
+        <figure class="gallery-right" data-motion-scene data-ambient-layer><img data-motion-parallax="-.17" src="arch.jpg" width="1200" height="1600" alt="A walkway beneath an arch covered in white blossoms"><figcaption>Garden weddings</figcaption></figure>
       </div>
-      <p class="gallery-note">Illustrative photography</p>
+      <div class="gallery-note"><span>Illustrative photography</span><button type="button" data-ambient-toggle hidden>Pause animation</button></div>
       <div class="opening-actions"><a class="cta" href="#flower-counter" data-motion-hover="sweep">Find your arrangement</a><a class="designer-jump" href="#designer-contacts">Contact the concept designer</a></div>
     </section>
     <aside id="designer-contacts" class="designer-strip" aria-label="Concept designer contact details"><div class="bound"><p>Enquiries go to the concept designer.</p><div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Personal%20Touch%20Florist%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Personal%20Touch%20Florist%20website%20concept">Email</a></div></div></aside>
@@ -116,7 +122,7 @@
     <p>Illustrative photography by <a href="https://www.pexels.com/photo/cozy-indoor-table-with-sunlit-flowers-36143719/">Huy Nguyen</a>, <a href="https://www.pexels.com/photo/vibrant-bouquet-of-pink-and-orange-flowers-40492127/">Ssümçiğ</a>, <a href="https://www.pexels.com/photo/arches-made-of-white-flowers-and-leaves-for-wedding-20704637/">with cloudd</a>, <a href="https://www.pexels.com/photo/florist-arranging-bouquet-of-flowers-in-light-room-6913743/">Teona Swift</a> <a href="https://www.pexels.com/photo/wedding-setup-in-the-garden-14703685/">Soulseeker</a>, <a href="https://www.pexels.com/photo/bouquet-wrapped-paper-17588254/">Asmaa Mohammed</a>, <a href="https://www.pexels.com/photo/elegant-bouquet-in-hands-16536527/">Kader D. Kahraman</a> and <a href="https://www.pexels.com/photo/bouquet-of-pink-roses-on-round-pink-box-1233440/">Irina Iriser</a>.</p>
   </footer>
   <script src="../interactions.js" defer></script>
-  <script src="../motion.js?v=motion-20261211" defer></script>
+  <script src="../motion.js?v=loop-20261211" defer></script>
   <script src="occasion.js" defer></script>
 </body>
 </html>

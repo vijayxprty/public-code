@@ -1,5 +1,15 @@
 [data-motion-scene][data-motion-clip] { overflow: clip; }
 [data-motion-ready] main { overflow-x: clip; }
+[data-ambient] { --ambient-play: paused; }
+[data-ambient][data-ambient-active] { --ambient-play: running; }
+[data-ambient-layer] { animation-play-state: var(--ambient-play, paused) !important; }
+[data-ambient-toggle][hidden] { display: none !important; }
+[data-ambient-toggle] { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ambient-layer] { animation: none !important; }
+  [data-ambient-toggle] { display: none !important; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   [data-motion-ready] [data-motion-parallax] {

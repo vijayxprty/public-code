@@ -175,3 +175,69 @@ footer { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; justify-content: sp
   }
 }
 body { overflow-x: clip; }
+
+.gallery-centre .bloom-layer,
+.gallery-centre .bloom-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gallery-centre .bloom-layer { clip-path: inset(0 100% 0 0); }
+.gallery-centre .bloom-layer img { animation: none; object-position: center 48%; }
+.gallery-centre .bloom-layer--citrus img { object-position: center 47%; }
+.bloom-glass {
+  background: linear-gradient(106deg, transparent 35%, #fff4df8c 49%, transparent 65%);
+  opacity: 0;
+}
+.gallery-note { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; }
+.gallery-note [data-ambient-toggle] {
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  color: var(--wine);
+  border: 1px solid #aa7f84;
+  background: var(--ivory);
+  font: 700 .82rem/1 var(--body);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-left[data-ambient-layer] {
+    animation: frame-drift 4.3s ease-in-out infinite alternate;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .gallery-right[data-ambient-layer] {
+    animation: frame-drift 4.3s ease-in-out infinite alternate-reverse;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .gallery-centre .bloom-layer--rose {
+    animation: rose-reveal 9s cubic-bezier(.28,.73,.21,1) infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .gallery-centre .bloom-layer--citrus {
+    animation: citrus-reveal 9s cubic-bezier(.28,.73,.21,1) infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+  .gallery-centre .bloom-glass {
+    animation: gallery-light 4.5s linear infinite;
+    animation-play-state: var(--ambient-play, paused);
+  }
+}
+@keyframes frame-drift {
+  from { translate: 0 -.55rem; }
+  to { translate: 0 .8rem; }
+}
+@keyframes rose-reveal {
+  0%, 5% { clip-path: inset(0 100% 0 0); }
+  17%, 52% { clip-path: inset(0); }
+  66%, 100% { clip-path: inset(0 0 0 100%); }
+}
+@keyframes citrus-reveal {
+  0%, 49% { clip-path: inset(0 0 0 100%); }
+  60%, 87% { clip-path: inset(0); }
+  100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes gallery-light {
+  0%, 7% { transform: translateX(-85%); opacity: 0; }
+  17% { opacity: .65; }
+  37%, 100% { transform: translateX(85%); opacity: 0; }
+}

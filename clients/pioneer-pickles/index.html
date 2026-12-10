@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../interactions.css">
 <script src="../interactions.js" defer></script>
-<link rel="stylesheet" href="../motion.css?v=motion-20261211">
-<script src="../motion.js?v=motion-20261211" defer></script>
+<link rel="stylesheet" href="../motion.css?v=loop-20261211">
+<script src="../motion.js?v=loop-20261211" defer></script>
 <style>
 :root{--ink:#192d19;--lime:#eaf24b;--cream:#fffbe7;--pink:#ef9775;--line:#9da47b;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.62 var(--body)}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}img{width:100%;display:block;object-fit:cover}figure,p,h1,h2,h3{margin:0}.wrap{width:min(1360px,calc(100% - 8vw));margin-inline:auto}.eyeline{font-size:.86rem;font-weight:800}.details{font-size:.84rem;line-height:1.4}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.2rem;background:var(--ink);color:var(--cream);border:1px solid var(--ink);font-weight:800;text-decoration:none}.button:hover{background:var(--cream);color:var(--ink)}.button:focus-visible{outline-color:var(--pink)}.editorial-link{font-weight:800;text-underline-offset:.25em}
@@ -49,6 +49,18 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
 .event-route li::before{content:"";position:absolute;top:1.5rem;left:-1.54rem;width:.58rem;height:.58rem;background:var(--ink);border:1px solid var(--lime);border-radius:50%}
 @media(hover:hover) and (pointer:fine){.nav .links a{transition:background-color .18s,color .18s;box-shadow:0 0 0 .27rem transparent}.nav .links a:hover{background:var(--ink);color:var(--lime);box-shadow:0 0 0 .27rem var(--ink);text-decoration:none}}
 @media(prefers-reduced-motion:reduce){.hero-image .sticker{will-change:auto}.nav .links a{transition:none}.event-route::after{transform:none}}
+.brine-loop{position:absolute;top:1rem;right:1rem;z-index:3;width:clamp(8.1rem,16vw,14rem);color:var(--ink)}
+.brine-card{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:1.14;border:1px solid var(--ink);background:var(--lime);box-shadow:.26rem .28rem 0 #192d19;isolation:isolate}
+.brine-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:repeating-linear-gradient(135deg,transparent 0 10px,var(--ink) 10px 11px)}
+.brine-jar{position:relative;margin-top:.42rem;width:34%;height:55%;border:2px solid var(--ink);border-radius:25% 25% 19% 19%/20% 20% 15% 15%;background:linear-gradient(100deg,#36500e,#617a13 24%,#acc239 25% 35%,#5f7918 36% 65%,#88a42d);box-shadow:.12rem .14rem 0 var(--ink);animation:brine-rock 3.2s cubic-bezier(.46,.24,.28,.95) infinite;animation-play-state:var(--ambient-play,paused);transform-origin:50% 80%}
+.brine-jar::before{content:"";position:absolute;left:6%;right:6%;top:-16%;height:18%;border:2px solid var(--ink);border-radius:.2rem;background:repeating-linear-gradient(90deg,#ef9775 0 6px,#d37555 6px 8px)}
+.brine-jar::after{content:"DILL";position:absolute;inset:32% 8% auto;display:grid;place-items:center;height:43%;border:1px solid var(--ink);border-radius:.1rem;background:var(--cream);font:900 clamp(.7rem,2vw,1.48rem)/1 var(--display);letter-spacing:.06em}
+.brine-mark{position:absolute;width:15%;height:15%;top:20%;left:18%;background:var(--pink);clip-path:polygon(50% 0,58% 37%,100% 50%,63% 58%,50% 100%,37% 64%,0 50%,38% 40%);animation:brine-spark 3.2s .45s ease-in-out infinite;animation-play-state:var(--ambient-play,paused)}
+.brine-loop [data-ambient-toggle]{position:absolute;right:.4rem;bottom:.38rem;z-index:2;min-height:1.65rem;padding:.2rem .35rem;border:1px solid var(--ink);border-radius:0;background:var(--cream);color:var(--ink);cursor:pointer;font:800 .66rem/1.15 var(--body)}
+@keyframes brine-rock{0%,100%{transform:translate(-21%,5%) rotate(-15deg)}38%{transform:translate(24%,-16%) rotate(17deg)}72%{transform:translate(-4%,-3%) rotate(-4deg)}}
+@keyframes brine-spark{0%,100%{transform:translate(0,0) rotate(0) scale(.65)}50%{transform:translate(.58rem,-.48rem) rotate(95deg) scale(1.18)}}
+@media(max-width:600px){.brine-loop{top:.55rem;right:.55rem}.brine-loop [data-ambient-toggle]{right:.25rem;bottom:.25rem}}
+@media(prefers-reduced-motion:reduce){.brine-jar,.brine-mark{animation:none}}
 </style>
 </head>
 <body data-order-page="pioneer-pickles" data-currency="USD" data-business="Pioneer Pickles">
@@ -70,9 +82,13 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
           <p class="intro">Homemade pickles, bouquets and little dresses, all on one table at the Methow Valley Farmers Market.</p>
           <a class="button" href="#stall" data-motion-hover="sweep">Explore the market stall</a>
         </div>
-        <figure class="hero-image" data-motion-scene>
+        <figure class="hero-image" data-motion-scene data-ambient>
           <div class="jar-window"><img src="jar-lineup.webp" alt="Glass preserving jars of colorful pickled vegetables" fetchpriority="high" data-motion-parallax=".24"></div>
           <span class="sticker" aria-hidden="true" data-motion-parallax="-.21">Twisp<br>market<br>stall</span>
+          <div class="brine-loop">
+            <div class="brine-card" aria-hidden="true"><div class="brine-jar" data-ambient-layer></div><span class="brine-mark" data-ambient-layer></span></div>
+            <button type="button" data-ambient-toggle hidden>Pause animation</button>
+          </div>
           <figcaption>Illustrative photography</figcaption>
         </figure>
       </div>

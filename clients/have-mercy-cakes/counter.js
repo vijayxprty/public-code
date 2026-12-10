@@ -23,11 +23,10 @@ const slides = [...stage.querySelectorAll("[data-cake-slide]")];
 const controls = stage.querySelector("[data-cake-controls]");
 const index = stage.querySelector("[data-cake-index]");
 const status = stage.querySelector("[data-cake-status]");
-const motion = stage.querySelector("[data-cake-motion]");
+const ambientScene = stage.closest("[data-ambient]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let current = 0;
 let interval;
-let paused = reducedMotion.matches;
 
 function showCake(position, announce) {
   current = (position + slides.length) % slides.length;
@@ -40,15 +39,8 @@ function showCake(position, announce) {
 
 function scheduleCakeRotation() {
   clearInterval(interval);
-  if (paused || document.hidden || reducedMotion.matches || stage.matches(":hover, :focus-within")) return;
+  if (!ambientScene.hasAttribute("data-ambient-active") || document.hidden || reducedMotion.matches || stage.matches(":hover, :focus-within")) return;
   interval = setInterval(() => showCake(current + 1, false), 5200);
-}
-
-function updateMotionControl() {
-  motion.textContent = paused ? "Play" : "Pause";
-  motion.setAttribute("aria-pressed", String(paused));
-  motion.hidden = reducedMotion.matches;
-  scheduleCakeRotation();
 }
 
 controls.hidden = false;
@@ -58,16 +50,10 @@ controls.addEventListener("click", (event) => {
   showCake(current + Number(step.dataset.cakeStep), true);
   scheduleCakeRotation();
 });
-motion.addEventListener("click", () => {
-  paused = !paused;
-  updateMotionControl();
-});
-reducedMotion.addEventListener("change", () => {
-  paused = reducedMotion.matches;
-  updateMotionControl();
-});
+ambientScene.addEventListener("ambientstatechange", scheduleCakeRotation);
+reducedMotion.addEventListener("change", scheduleCakeRotation);
 for (const type of ["mouseenter", "mouseleave", "focusin", "focusout"]) {
   stage.addEventListener(type, () => requestAnimationFrame(scheduleCakeRotation));
 }
 document.addEventListener("visibilitychange", scheduleCakeRotation);
-updateMotionControl();
+scheduleCakeRotation();
