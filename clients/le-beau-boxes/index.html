@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="An unofficial landing page concept for Le Beau Boxes, a maker at Portland Saturday Market.">
+  <meta name="theme-color" content="#102e29">
+  <title>Le Beau Boxes | Portland Saturday Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Young+Serif&display=swap" rel="stylesheet">
+  <style>
+    :root{--pine:#102e29;--forest:#173c34;--apricot:#ffc99d;--cream:#fff6e1;--light:#e7ddd0;--display:"Young Serif",Georgia,serif;--body:Manrope,Arial,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--pine);color:var(--cream);font:1rem/1.6 var(--body)}
+    a{color:inherit}
+    a:focus-visible,summary:focus-visible{outline:3px solid var(--apricot);outline-offset:5px}
+    .wrap{width:min(1320px,calc(100% - 9vw));margin-inline:auto}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #56746b}
+    .brand{font:1.45rem var(--display);letter-spacing:-.03em;text-decoration:none}
+    .menu{display:flex;align-items:center;gap:clamp(.75rem,4vw,2.7rem);font-weight:700}
+    .menu a{text-decoration:none}
+    .menu a:hover{text-decoration:underline}
+    .concept{margin:0;font-size:.8rem;color:var(--light)}
+    .hero{padding:clamp(2.7rem,6vw,6.3rem) 0 0}
+    .hero-copy{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(1.25rem,7vw,6.5rem);align-items:end;margin-bottom:2rem}
+    h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.045em}
+    h1{font-size:clamp(3.65rem,7.6vw,8rem);line-height:1.02}
+    .hero-copy p{margin:0 0 1rem;max-width:40ch;font-size:clamp(1rem,1.45vw,1.18rem)}
+    .button{min-height:48px;display:inline-flex;align-items:center;padding:.65rem 1.15rem;background:var(--apricot);color:var(--pine);border:1px solid var(--apricot);border-radius:.22rem;font-weight:800;text-decoration:none}
+    .button:hover{background:var(--cream);border-color:var(--cream)}
+    figure{position:relative;margin:0;background:var(--forest);border:1px solid #85968d;border-radius:1rem 1rem 0 0;isolation:isolate}
+    figure img{display:block;width:100%;height:clamp(17rem,39vw,36rem);object-fit:cover;object-position:50% 53%;border-radius:inherit}
+    figcaption{position:absolute;right:0;bottom:0;padding:.38rem .8rem;background:var(--pine);font-size:.77rem}
+    .project{background:var(--apricot);color:var(--pine);padding:clamp(2.7rem,6vw,5.5rem) 0}
+    .project-inner{display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(1.2rem,8vw,8rem);align-items:start}
+    h2{font-size:clamp(2.7rem,5.1vw,5.15rem);line-height:1.05}
+    .project p{max-width:47ch;margin:0 0 .9rem}
+    .project a{font-weight:800;text-underline-offset:4px}
+    .project a:focus-visible{outline-color:var(--pine)}
+    .contact{padding:clamp(2.8rem,6vw,6rem) 0}
+    .contact-inner{display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(1.2rem,8vw,8rem)}
+    .contact p{max-width:46ch;margin:.2rem 0 1.2rem}
+    footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1rem;padding-block:1.1rem;border-top:1px solid #56746b;font-size:.84rem;color:var(--light)}
+    @media(max-width:720px){
+      nav{padding-block:.7rem;align-items:flex-start;flex-wrap:wrap}
+      .menu{font-size:.9rem}
+      .concept{order:3;width:100%}
+      .hero-copy,.project-inner,.contact-inner{grid-template-columns:1fr}
+      .hero-copy{margin-bottom:1.5rem}
+      figure img{object-position:center}
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Le Beau Boxes</a>
+      <p class="concept">Unofficial website concept</p>
+      <div class="menu"><a href="#project">Time capsule</a><a href="#contact">Enquire</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">A place for the<br>things you keep.</h1>
+        <div>
+          <p>Handcrafted boxes by a Portland Saturday Market maker. Ask about available pieces or share an idea for a keepsake.</p>
+          <a class="button" href="mailto:LeBeauBoxes@gmail.com?subject=Le%20Beau%20Boxes%20enquiry">Ask about a box</a>
+        </div>
+      </div>
+      <figure>
+        <img src="woodwork.webp" alt="An open wooden box with compartments and visible wood grain" fetchpriority="high">
+        <figcaption>Illustrative photo</figcaption>
+      </figure>
+    </section>
+    <section class="project" id="project">
+      <div class="project-inner wrap">
+        <h2>A box for a market’s memories.</h2>
+        <div>
+          <p>For its 52nd anniversary in 2026, Portland Saturday Market gathered small keepsakes for a time capsule designed and made by Le Beau Boxes.</p>
+          <a href="https://www.portlandsaturdaymarket.com/events/portland-saturday-markets-52nd-anniversary">Read the market’s time capsule story</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact wrap" id="contact">
+      <div class="contact-inner">
+        <h2>What would you keep?</h2>
+        <div>
+          <p>Tell the maker what the box needs to hold, the approximate size and any date you have in mind. Email to ask about available pieces or confirm the next market appearance.</p>
+          <a class="button" href="mailto:LeBeauBoxes@gmail.com?subject=Le%20Beau%20Boxes%20enquiry">Email Le Beau Boxes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Le Beau Boxes · Unofficial website concept</span>
+    <a href="https://www.portlandsaturdaymarket.com/craft-vendors">Market directory</a>
+    <a href="https://unsplash.com/photos/opened-brown-wooden-box-I6uvtfsqbTU">Photo by Octavian-Dan Craciun</a>
+  </footer>
+</body>
+</html>

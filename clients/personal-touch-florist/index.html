@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="An unofficial website concept for Personal Touch Florist, a flower and gift boutique in Musgrave, Durban.">
+  <title>Personal Touch Florist | Flowers &amp; Events in Durban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --ink: #2c3827;
+      --rose: #8a2153;
+      --mist: #fff1f3;
+      --leaf: #dae8ca;
+      --line: #8f9e82;
+      --display: "Cormorant Garamond",Georgia,serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--mist);
+      font: 400 1rem/1.53 "Instrument Sans",system-ui,sans-serif;
+    }
+    a {
+      color: inherit;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    h1,h2,h3,p,figure {
+      margin: 0;
+    }
+    h1,h2,h3 {
+      font-family: var(--display);
+      line-height: .86;
+      letter-spacing: -.055em;
+    }
+    .wrap {
+      max-width: 78rem;
+      width: calc(100% - 3rem);
+      margin-inline: auto;
+    }
+    a:focus-visible,.button:focus-visible {
+      outline: 3px solid #c12861;
+      outline-offset: 4px;
+    }
+    .preview {
+      text-align: center;
+      background: var(--leaf);
+      font-size: .83rem;
+      padding: .43rem 1rem;
+    }
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 5.75rem;
+      gap: 1rem;
+      border-bottom: 1px solid #ba9ba4;
+    }
+    .nav a {
+      font-weight: 600;
+      text-underline-offset: 4px;
+    }
+    .brand {
+      color: var(--rose);
+      font: 700 1.65rem/.85 var(--display)!important;
+      letter-spacing: -.035em;
+      text-align: center;
+      text-decoration: none;
+    }
+    .nav .nav-enquire {
+      text-align: right;
+    }
+    .hero {
+      padding: clamp(2.4rem,5vw,4.55rem) 0 3.85rem;
+    }
+    .hero h1 {
+      color: var(--rose);
+      font-size: clamp(4.5rem,10.5vw,10.1rem);
+      text-align: center;
+      line-height: .73;
+      margin-bottom: clamp(1.55rem,4vw,2.75rem);
+      font-weight: 700;
+    }
+    .hero-body {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);
+      gap: clamp(.9rem,3vw,2.8rem);
+      align-items: center;
+    }
+    .hero figure {
+      padding: .55rem;
+      border: 1px solid #bc6b8f;
+      border-radius: 49% 49% 2rem 2rem/45% 45% 2rem 2rem;
+      background: #ffe2e8;
+      min-width: 0;
+      position: relative;
+    }
+    .hero img {
+      border-radius: inherit;
+      aspect-ratio: 1.06/1;
+      object-position: 50% 50%;
+    }
+    .hero figcaption {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff1f3f2;
+      border-radius: 1rem;
+      padding: .16rem .55rem;
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+    .hero-note {
+      max-width: 25ch;
+      font-size: clamp(1rem,1.2vw,1.1rem);
+    }
+    .hero-note .button {
+      margin-top: 1.2rem;
+    }
+    .studio {
+      justify-self: end;
+      max-width: 15.25rem;
+      border-block: 1px solid #ba9ba4;
+      padding: .9rem 0;
+    }
+    .studio strong {
+      display: block;
+      font: 700 1.65rem/.95 var(--display);
+      letter-spacing: -.035em;
+      margin-bottom: .5rem;
+    }
+    .studio address {
+      font-style: normal;
+    }
+    .studio a {
+      display: inline-block;
+      margin-top: .55rem;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.2rem;
+      padding: .72rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--rose);
+      background: var(--rose);
+      color: #fff;
+      font: 700 .98rem/1.2 "Instrument Sans",system-ui,sans-serif;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button:hover {
+      background: #68143d;
+    }
+    .offerings {
+      background: var(--leaf);
+      padding: clamp(3rem,7vw,6.3rem) 0;
+    }
+    .offer-head {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.15rem;
+      align-items: end;
+      margin-bottom: 2rem;
+    }
+    .offer-head h2,.contact h2 {
+      font-size: clamp(3.65rem,8vw,7rem);
+      font-weight: 700;
+    }
+    .offer-head p {
+      max-width: 36ch;
+    }
+    .offer-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 1.1rem;
+      margin: 0;
+      padding: 0;
+    }
+    .offer-list li {
+      padding: 1.05rem 0 .5rem;
+      border-top: 1px solid var(--line);
+    }
+    .offer-list strong {
+      display: block;
+      font: 700 2rem/.95 var(--display);
+      letter-spacing: -.035em;
+      margin-bottom: .6rem;
+    }
+    .offer-list p {
+      max-width: 31ch;
+    }
+    .contact {
+      padding: clamp(3rem,7vw,6.3rem) 0;
+      text-align: center;
+    }
+    .contact h2 {
+      color: var(--rose);
+      margin-bottom: .95rem;
+    }
+    .contact p {
+      max-width: 44ch;
+      margin: 0 auto 1.45rem;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .65rem;
+    }
+    .contact-links .secondary {
+      background: transparent;
+      color: var(--rose);
+    }
+    .contact-links .secondary:hover {
+      background: #f7dce5;
+    }
+    .foot {
+      border-top: 1px solid #ba9ba4;
+    }
+    .foot .wrap {
+      padding-block: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .4rem 1rem;
+      font-size: .86rem;
+    }
+    .foot a {
+      text-underline-offset: 3px;
+    }
+    @media(max-width:780px) {
+      .hero h1 {
+        font-size: clamp(4.15rem,12vw,6.8rem);
+        margin-bottom: 1.7rem;
+      }
+      .hero-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.35rem;
+      }
+      .hero figure {
+        grid-row: 1;
+        grid-column: span 2;
+        width: min(100%,25rem);
+        margin-inline: auto;
+      }
+      .hero-note,.studio {
+        align-self: start;
+      }
+      .offer-head {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+    @media(max-width:500px) {
+      .wrap {
+        width: calc(100% - 2rem);
+      }
+      .nav {
+        grid-template-columns: minmax(0,1fr) auto;
+        min-height: 4.15rem;
+        gap: .75rem;
+      }
+      .nav a:first-child {
+        display: none;
+      }
+      .brand {
+        text-align: left;
+        font-size: 1.42rem!important;
+      }
+      .nav .nav-enquire {
+        font-size: .88rem;
+      }
+      .hero-body {
+        grid-template-columns: 1fr;
+      }
+      .hero figure {
+        grid-column: auto;
+      }
+      .hero-note {
+        max-width: 33ch;
+      }
+      .studio {
+        justify-self: start;
+        width: 100%;
+        max-width: none;
+      }
+      .offer-list {
+        grid-template-columns: 1fr;
+        gap: .8rem;
+      }
+      .contact-links .button {
+        width: 100%;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="preview">Unofficial website concept</div>
+  <header><nav class="nav wrap" aria-label="Main navigation"><a href="#flowers">Flowers &amp; events</a><a class="brand" href="#top">Personal Touch Florist</a><a class="nav-enquire" href="#enquire">Enquire</a></nav></header>
+  <main>
+    <section class="hero wrap" aria-labelledby="home-title">
+      <h1 id="home-title">Flowers for<br> your moment.</h1>
+      <div class="hero-body">
+        <div class="hero-note"><p>Fresh flowers, gifts and floral styling from a neighbourhood florist in Musgrave, Durban.</p><a class="button" href="#enquire">Talk flowers</a></div>
+        <figure><img src="bouquet.jpg" width="1100" height="1650" alt="A colourful arrangement of orange and pink flowers"><figcaption>Illustrative photo</figcaption></figure>
+        <div class="studio"><strong>Find the boutique</strong><address>191 Musgrave Road<br>Durban, South Africa</address><a href="https://www.google.com/maps/search/?api=1&amp;query=191+Musgrave+Road%2C+Durban%2C+South+Africa">Get directions</a></div>
+      </div>
+    </section>
+    <section id="flowers" class="offerings" aria-labelledby="flowers-title">
+      <div class="wrap"><div class="offer-head"><h2 id="flowers-title">From a bunch to a celebration.</h2><p>Tell the florist who it’s for, what the occasion is and when you need the flowers.</p></div>
+        <ul class="offer-list">
+          <li><strong>Fresh bouquets</strong><p>Ask about flowers for a birthday, a thank-you or just because.</p></li>
+          <li><strong>Weddings &amp; parties</strong><p>Share your venue and date to talk through flowers for the day.</p></li>
+          <li><strong>Gifts &amp; delivery</strong><p>Check gift options and ask whether delivery is available for your date and address.</p></li>
+        </ul>
+      </div>
+    </section>
+    <section id="enquire" class="contact wrap" aria-labelledby="enquire-title">
+      <h2 id="enquire-title">Let’s talk flowers.</h2>
+      <p>For a bouquet, include the date you need it and your preferred colours. For an event, add the venue and a little about how you’d like it to feel.</p>
+      <div class="contact-links">
+        <a class="button" href="https://wa.me/27744215906?text=Hi%20Personal%20Touch%20Florist%21%20I%27d%20like%20to%20ask%20about%20a%20bouquet.">Ask about a bouquet</a>
+        <a class="button secondary" href="https://wa.me/27744215906?text=Hi%20Personal%20Touch%20Florist%21%20I%27d%20like%20to%20ask%20about%20flowers%20for%20an%20event.">Ask about an event</a>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><span>Unofficial website concept · Musgrave, Durban</span><span><a href="https://www.findglocal.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Business listing</a> · <a href="https://www.pexels.com/photo/vibrant-bouquet-of-pink-and-orange-flowers-40492127/">Photo by Ssümçiğ</a></span></div></footer>
+</body>
+</html>

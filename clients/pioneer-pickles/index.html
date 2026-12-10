@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="An unofficial landing page concept for Pioneer Pickles, a farmers market vendor in Twisp, Washington.">
+  <meta name="theme-color" content="#ffed9b">
+  <title>Pioneer Pickles | Twisp Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,900,70&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#24350e;--lemon:#ffed9b;--paper:#fffbeb;--olive:#dde8a5;--plum:#492540;--body:"Space Grotesk",Arial,sans-serif;--display:Fraunces,Georgia,serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--body)}
+    a{color:inherit}
+    a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+    .wrap{width:min(1320px,calc(100% - 8vw));margin-inline:auto}
+    .concept{margin:0;padding:.36rem;text-align:center;background:var(--ink);color:var(--paper);font-size:.8rem;font-weight:600}
+    header{background:var(--lemon)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.15rem;border-bottom:1px solid var(--ink)}
+    .brand{font:900 clamp(1.22rem,3vw,1.75rem)/1 var(--display);letter-spacing:-.05em;text-decoration:none}
+    .menu{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(.8rem,3vw,2rem);font-weight:700}
+    .menu a{text-decoration:none}
+    .menu a:hover{text-decoration:underline}
+    .hero{background:var(--lemon);padding-block:clamp(2.3rem,6.5vw,7rem);overflow:hidden}
+    .hero-inner{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(2rem,6vw,7rem)}
+    .location{margin:0 0 1.25rem;font-weight:700}
+    h1,h2,h3{font-family:var(--display);margin:0}
+    h1{font-size:clamp(4rem,8.7vw,9rem);line-height:.88;letter-spacing:-.078em}
+    .intro{max-width:35ch;font-size:clamp(1.05rem,1.7vw,1.3rem);margin:1.65rem 0 1.75rem}
+    .button{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:.7rem 1.3rem;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;border:1px solid var(--ink);border-radius:100px}
+    .button:hover{background:var(--paper);color:var(--ink)}
+    .picture{position:relative;margin:.55rem 1.5rem 1.5rem 0;border:1px solid var(--ink);border-radius:48% 48% 17px 17px / 42% 42% 17px 17px;box-shadow:13px 15px 0 var(--ink);background:var(--olive)}
+    .picture img{width:100%;aspect-ratio:1.21;display:block;object-fit:cover;border-radius:inherit}
+    .picture figcaption{position:absolute;right:-1.4rem;bottom:-1.8rem;background:#ffeef9;color:var(--plum);border:1px solid currentColor;border-radius:100px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;transform:rotate(-6deg)}
+    .checks{height:14px;background:conic-gradient(from 90deg,var(--ink) 25%,var(--olive) 0 50%,var(--ink) 0 75%,var(--olive) 0) 0 0/14px 14px}
+    .stall{padding-block:clamp(3rem,7vw,6rem)}
+    h2{font-size:clamp(2.6rem,5.8vw,6rem);line-height:.95;letter-spacing:-.06em}
+    .offerings{list-style:none;margin:2.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink)}
+    .offerings li{padding:1.65rem clamp(1.2rem,3vw,2.5rem);border-left:1px solid var(--ink)}
+    .offerings li:first-child{border-left:0;padding-left:0}
+    h3{font-size:clamp(1.4rem,2.7vw,2.5rem);line-height:1.15;letter-spacing:-.04em}
+    .offerings p{max-width:30ch;margin:.75rem 0 0}
+    .visit{background:var(--olive);padding-block:clamp(2.4rem,6vw,5rem)}
+    .visit-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.7rem}
+    .visit p{max-width:45ch}
+    .visit .button{margin:.45rem 1.25rem .45rem 0}
+    footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.7rem;padding-block:1.2rem;font-size:.85rem}
+    @media(max-width:700px){
+      nav{align-items:flex-start}
+      .menu{gap:.45rem .9rem;justify-content:flex-end;font-size:.88rem}
+      .hero-inner,.visit-inner{grid-template-columns:1fr}
+      .picture{width:min(92%,37rem);margin-inline:auto}
+      .offerings{grid-template-columns:1fr}
+      .offerings li,.offerings li:first-child{padding:1.05rem 0;border:0}
+      .offerings li+li{border-top:1px solid var(--ink)}
+    }
+  </style>
+</head>
+<body>
+  <p class="concept">Unofficial website concept</p>
+  <header id="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Pioneer Pickles</a>
+      <div class="menu"><a href="#stall">At the stall</a><a href="#visit">Visit &amp; contact</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div>
+          <p class="location">Twisp, Washington</p>
+          <h1 id="hero-title">A good<br>crunch.</h1>
+          <p class="intro">Homemade pickles, flowers and little dresses at the Methow Valley Farmers Market.</p>
+          <a class="button" href="mailto:bonnystephens456@gmail.com?subject=Pioneer%20Pickles%20market%20enquiry">Ask what’s available</a>
+        </div>
+        <figure class="picture">
+          <img src="pickles.webp" alt="Pickles, dill and spices in a glass jar" fetchpriority="high">
+          <figcaption>Illustrative photo</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="checks" aria-hidden="true"></div>
+    <section class="stall wrap" id="stall">
+      <h2>At the stall</h2>
+      <ul class="offerings">
+        <li><h3>Homemade pickles</h3><p>Ask which jars are available for your next market visit.</p></li>
+        <li><h3>Bouquets</h3><p>Check what flowers are on the table before you make the trip.</p></li>
+        <li><h3>Toddler dresses</h3><p>Ask about available sizes and styles.</p></li>
+      </ul>
+    </section>
+    <section class="visit" id="visit">
+      <div class="visit-inner wrap">
+        <h2>See you<br>in Twisp.</h2>
+        <div>
+          <p>The Methow Valley Farmers Market is seasonal and takes place at the Methow Valley Community Center. Check the market’s listing for upcoming dates and email Pioneer Pickles before visiting.</p>
+          <a class="button" href="mailto:bonnystephens456@gmail.com?subject=Pioneer%20Pickles%20market%20enquiry">Email Pioneer Pickles</a>
+          <a href="https://www.methowvalleyfarmersmarket.com/">Market dates</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Pioneer Pickles · Unofficial website concept</span>
+    <a href="https://unsplash.com/photos/pickles-with-dill-and-spices-in-a-jar-dPwGdunfxZU">Photo by Camila Mofsovich</a>
+  </footer>
+</body>
+</html>

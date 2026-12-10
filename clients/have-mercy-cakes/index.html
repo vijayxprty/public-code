@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="An unofficial website concept for Have Mercy Cakes, a custom cake bakery and caterer in Stellenbosch.">
+  <title>Have Mercy Cakes | Cakes &amp; Catering in Stellenbosch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght,SOFT@9..144,600..800,60&amp;display=swap">
+  <style>
+    :root {
+      --ink: #40203a;
+      --jam: #5e2355;
+      --cream: #fff8ee;
+      --lavender: #e9dbfc;
+      --lemon: #fff29d;
+      --display: "Fraunces",Georgia,serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 400 1rem/1.5 "DM Sans",system-ui,sans-serif;
+    }
+    a {
+      color: inherit;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    figure,h1,h2,h3,p {
+      margin: 0;
+    }
+    .wrap {
+      width: min(100% - 3rem,78rem);
+      margin-inline: auto;
+    }
+    a:focus-visible {
+      outline: 3px solid #bb438e;
+      outline-offset: 4px;
+    }
+    .preview {
+      text-align: center;
+      background: var(--lemon);
+      padding: .42rem 1rem;
+      font-size: .83rem;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 5.35rem;
+    }
+    .brand {
+      text-decoration: none;
+      font: 750 1.68rem/.95 var(--display);
+      letter-spacing: -.055em;
+    }
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      font-size: .96rem;
+      font-weight: 700;
+      text-underline-offset: 4px;
+    }
+    .navigation .outline {
+      border: 1px solid var(--jam);
+      padding: .66rem .95rem;
+      text-decoration: none;
+      border-radius: .35rem;
+    }
+    .navigation .outline:hover {
+      background: var(--lavender);
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,.92fr);
+      min-height: clamp(32rem,43vw,42.8rem);
+      isolation: isolate;
+    }
+    .hero-text {
+      padding: clamp(2.3rem,5vw,4.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      background: var(--lavender);
+      border-radius: 1rem 0 0 1rem;
+    }
+    .hero-text>p:first-child {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font: 750 clamp(3.9rem,7.7vw,7.6rem)/.81 var(--display);
+      letter-spacing: -.06em;
+      word-spacing: .095em;
+      color: var(--jam);
+      max-width: 9ch;
+    }
+    .hero .description {
+      margin: 1.5rem 0 1.6rem;
+      max-width: 36ch;
+      font-size: clamp(1.04rem,1.5vw,1.2rem);
+    }
+    .button {
+      display: inline-flex;
+      padding: .74rem 1.18rem;
+      min-height: 3.18rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--jam);
+      border-radius: .35rem;
+      background: var(--jam);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+    .button:hover {
+      background: #752663;
+    }
+    .picture {
+      position: relative;
+      min-width: 0;
+    }
+    .picture img {
+      position: absolute;
+      inset: 0;
+      object-position: 54% 44%;
+      border-radius: 0 1rem 1rem 0;
+    }
+    .picture figcaption {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: #fff8eef5;
+      color: var(--ink);
+      font-size: .78rem;
+      padding: .32rem .55rem;
+      border-radius: .23rem;
+    }
+    .ripple {
+      position: absolute;
+      width: 1.65rem;
+      top: 0;
+      bottom: 0;
+      left: 52.08%;
+      z-index: 2;
+      transform: translateX(-13%);
+      background: radial-gradient(circle at 0 50%,var(--lavender) 0 12px,transparent 13px) left top/100% 27px repeat-y;
+      pointer-events: none;
+    }
+    .menu {
+      padding: clamp(3.5rem,7.6vw,7.25rem) 0;
+      display: grid;
+      grid-template-columns: minmax(0,.85fr) minmax(0,1fr);
+      gap: clamp(1.4rem,4vw,4.5rem);
+    }
+    .menu h2,.contact h2 {
+      font: 700 clamp(3.1rem,6.2vw,5.7rem)/.92 var(--display);
+      letter-spacing: -.055em;
+      word-spacing: .095em;
+      max-width: 10ch;
+    }
+    .menu-lead {
+      max-width: 31ch;
+      margin-top: 1rem;
+    }
+    .menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #ba99a9;
+    }
+    .menu-list li {
+      display: grid;
+      grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+      gap: 1rem;
+      padding: 1.125rem 0;
+      border-bottom: 1px solid #ba99a9;
+    }
+    .menu-list h3 {
+      font: 700 1.45rem/1.05 var(--display);
+      letter-spacing: -.045em;
+    }
+    .menu-list p {
+      font-size: .97rem;
+    }
+    .contact {
+      background: var(--lemon);
+      padding: clamp(2.75rem,6vw,5.75rem) 0;
+      border-top: 1px solid #b7a846;
+    }
+    .contact .wrap {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,.85fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .contact h2 {
+      color: var(--jam);
+      max-width: 12ch;
+    }
+    .contact p {
+      max-width: 39ch;
+    }
+    .contact .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      margin-top: 1.1rem;
+    }
+    .secondary {
+      background: transparent;
+      color: var(--jam);
+    }
+    .secondary:hover {
+      background: var(--cream);
+    }
+    .foot .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: .6rem 1.5rem;
+      flex-wrap: wrap;
+      padding-block: 1.15rem;
+      font-size: .85rem;
+    }
+    .foot a {
+      text-underline-offset: 3px;
+    }
+    @media(max-width:770px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-text {
+        padding: clamp(1.5rem,7vw,3.8rem);
+        border-radius: 1rem 1rem 0 0;
+        min-height: 22rem;
+      }
+      .hero h1 {
+        font-size: clamp(3.8rem,11vw,6.8rem);
+      }
+      .picture {
+        min-height: clamp(18rem,72vw,29rem);
+      }
+      .picture img {
+        border-radius: 0 0 1rem 1rem;
+      }
+      .ripple {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: auto;
+        transform: translateY(-13%);
+        width: 100%;
+        height: 1.65rem;
+        background: radial-gradient(circle at 50% 0,var(--lavender) 0 12px,transparent 13px) top left/27px 100% repeat-x;
+        align-self: start;
+        grid-row: 2;
+      }
+      .menu,.contact .wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media(max-width:460px) {
+      .wrap {
+        width: calc(100% - 1.75rem);
+      }
+      .nav {
+        min-height: 4.35rem;
+      }
+      .brand {
+        font-size: 1.35rem;
+      }
+      .navigation>a:not(.outline) {
+        display: none;
+      }
+      .navigation .outline {
+        font-size: .88rem;
+        padding: .55rem .7rem;
+      }
+      .menu-list li {
+        grid-template-columns: 1fr;
+        gap: .45rem;
+      }
+      .contact .actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="preview">Unofficial website concept</div>
+  <header><nav class="nav wrap" aria-label="Main navigation"><a class="brand" href="#top">Have Mercy Cakes</a><div class="navigation"><a href="#menu">Cakes &amp; catering</a><a class="outline" href="#enquire">Ask about a date</a></div></nav></header>
+  <main>
+    <section class="hero wrap" aria-labelledby="home-title">
+      <div class="hero-text"><p>Stellenbosch, Cape Winelands</p><h1 id="home-title">Make it a cake day.</h1><p class="description">Custom celebration cakes, sweet bakes and catering for small gatherings, made from scratch in Stellenbosch.</p><a class="button" href="#enquire">Ask about a date</a></div>
+      <figure class="picture"><img src="cake.jpg" width="1100" height="1955" alt="A pink celebration cake with white piped icing"><figcaption>Illustrative photo</figcaption></figure>
+      <div class="ripple" aria-hidden="true"></div>
+    </section>
+    <section class="menu wrap" id="menu" aria-labelledby="menu-title">
+      <div><h2 id="menu-title">What’s the occasion?</h2><p class="menu-lead">From the cake at the centre of the table to the little bites everyone takes home.</p></div>
+      <ul class="menu-list">
+        <li><h3>Custom cakes</h3><p>Ask about a cake for a birthday, wedding, baby shower or family celebration.</p></li>
+        <li><h3>Sweet bakes</h3><p>Enquire about cupcakes, biscuits and other treats for your dessert table.</p></li>
+        <li><h3>Small-event catering</h3><p>Discuss savoury platters and catering for an intimate gathering.</p></li>
+      </ul>
+    </section>
+    <section class="contact" id="enquire" aria-labelledby="enquire-title">
+      <div class="wrap"><h2 id="enquire-title">Tell Mercy what you’re planning.</h2><div><p>Send your date, guest count and any ideas for the cake or menu. Ask about availability and a quote.</p><div class="actions"><a class="button" href="https://wa.me/27785912401?text=Hi%20Have%20Mercy%20Cakes%21%20I%27d%20like%20to%20ask%20about%20an%20order.">Enquire on WhatsApp</a><a class="button secondary" href="mailto:havemercycakes@gmail.com?subject=Have%20Mercy%20Cakes%20enquiry">Email an enquiry</a></div></div></div>
+    </section>
+  </main>
+  <footer class="foot"><div class="wrap"><span>Unofficial website concept · Stellenbosch, South Africa</span><span><a href="https://www.foodbevg.com/ZA/Stellenbosch/516769741713447/Have-Mercy-Cakes">Business listing</a> · <a href="https://www.pexels.com/photo/elegant-pink-birthday-cake-with-white-icing-29192489/">Photo by Zeynep Ladin Üstündağ</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A website concept for The Elgin Bakehouse, a Kolkata bakery offering brownies, cookies, tea cakes and custom hampers.">
+  <meta name="theme-color" content="#f8f0fb">
+  <title>The Elgin Bakehouse | Brownies, Cookies & Hampers in Kolkata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f8f0fb; --ink:#38142f; --plum:#5b254f; --pink:#ffcbdd; --lemon:#ffec9c; --lavender:#e6d2fa; --body:"DM Sans",Arial,sans-serif; --display:"Bricolage Grotesque","Arial Rounded MT Bold",Arial,sans-serif; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.0625rem/1.55 var(--body); }
+    a { color:inherit; text-underline-offset:.22em; }
+    a:focus-visible { outline:3px solid #944f91; outline-offset:5px; }
+    img { display:block; width:100%; height:auto; }
+    p { margin:0 0 1.3rem; }
+    h1,h2,h3 { margin:0; font-family:var(--display); font-weight:800; letter-spacing:-.031em; line-height:.96; }
+    .brand { display:inline-flex; align-items:center; gap:.6rem; text-decoration:none; font:800 clamp(1.25rem,2.3vw,1.85rem)/.9 var(--display); letter-spacing:-.055em; }
+    .brand span:first-child { font-size:1.48em; }
+    .wrap { width:min(1280px,100% - clamp(36px,9vw,128px)); margin-inline:auto; }
+    .header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:1.25rem; }
+    .header nav { display:flex; align-items:center; gap:clamp(1rem,3vw,2.6rem); font-weight:700; font-size:.94rem; }
+    .header nav a:not(.button) { text-decoration:none; }
+    .header nav a:not(.button):hover { text-decoration:underline; }
+    .concept { text-align:center; padding:.42rem 1rem; background:var(--lavender); color:var(--plum); font-size:.78rem; font-weight:700; }
+    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; border-radius:100px; border:1px solid var(--ink); padding:.62rem 1.2rem; background:var(--ink); color:white; font-weight:700; text-decoration:none; line-height:1.18; }
+    .button:hover { background:var(--plum); }
+    .button.pale { color:var(--ink); background:var(--lemon); }
+    .button.pale:hover { background:#fff6c9; }
+    .button.outline { color:var(--ink); background:transparent; }
+    .button.outline:hover { background:#f4d7ee; }
+    .hero { display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:clamp(1rem,4vw,4rem); padding-block:clamp(2.8rem,7vw,6.4rem); }
+    .place { display:flex; align-items:center; gap:.55rem; font-weight:700; color:var(--plum); margin-bottom:1rem; }
+    .place::before { content:""; width:.65rem; height:.65rem; border-radius:50%; background:#d68eaf; border:1px solid var(--plum); }
+    h1 { font-size:clamp(3.15rem,7.5vw,7.55rem); }
+    .hero p:not(.place) { margin-top:1.5rem; max-width:36ch; }
+    .actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .picture { margin:0; position:relative; isolation:isolate; padding:clamp(.5rem,1.5vw,1rem); background:var(--pink); border:1px solid var(--ink); border-radius:48% 48% 1.2rem 1.2rem; box-shadow:9px 9px 0 var(--plum); }
+    .picture img { aspect-ratio:1/1; object-fit:cover; object-position:center; border-radius:48% 48% .75rem .75rem; background:#e4abcd; }
+    .picture::after { content:"✦"; position:absolute; top:12%; right:-.2em; line-height:1; font-size:clamp(2.9rem,7vw,7rem); color:var(--lemon); text-shadow:1px 1px var(--ink),-1px -1px var(--ink),1px -1px var(--ink),-1px 1px var(--ink); }
+    .checker { height:21px; background:conic-gradient(var(--plum) 25%,var(--lavender) 0 50%,var(--plum) 0 75%,var(--lavender) 0) 0 0/21px 21px; border-block:1px solid var(--plum); }
+    .menu { padding-block:clamp(3rem,7vw,6rem); }
+    h2 { font-size:clamp(2.55rem,5.6vw,5.15rem); }
+    .menu > p { margin-top:.8rem; }
+    .menu-list { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:2rem 0 0; padding:0; list-style:none; }
+    .menu-list li { display:flex; flex-direction:column; justify-content:end; min-height:12.5rem; background:var(--lavender); border:1px solid var(--ink); border-radius:5rem 5rem 1.25rem 1.25rem; padding:1.35rem; }
+    .menu-list li:nth-child(2) { background:var(--lemon); }
+    .menu-list li:nth-child(3) { background:#f2d8ed; }
+    .menu-list li:nth-child(4) { background:var(--pink); }
+    .menu-list h3 { font-size:clamp(1.75rem,2.5vw,2.65rem); margin-bottom:.45rem; }
+    .menu-list p { margin:0; font-size:.95rem; }
+    .shape { display:block; width:2.35rem; height:2.35rem; margin:0 0 1.15rem; background:var(--plum); }
+    .brownie { border-radius:5px; transform:rotate(-12deg); background:repeating-linear-gradient(135deg,var(--plum) 0 7px,#d48bb6 7px 9px); }
+    .tea-cake { border-radius:100% 100% 18% 18%; border-bottom:6px solid #cb8e40; }
+    .cookie { border-radius:50%; background:radial-gradient(circle at 35% 35%,var(--plum) 0 2px,transparent 3px),radial-gradient(circle at 62% 60%,var(--plum) 0 3px,transparent 4px),radial-gradient(circle at 62% 29%,var(--plum) 0 2px,transparent 3px),#e3a060; }
+    .hamper { border-radius:4px; background:linear-gradient(90deg,transparent 44%,var(--pink) 44% 57%,transparent 57%),linear-gradient(0deg,var(--plum) 58%,#9a5f87 58%); }
+    .order { color:#fff2f8; background:var(--ink); padding-block:clamp(2.8rem,6.7vw,6rem); }
+    .order .wrap { display:grid; grid-template-columns:1fr .8fr; gap:2rem; align-items:start; }
+    .order p { max-width:40ch; }
+    .order a.plain { align-self:center; }
+    footer { display:flex; justify-content:space-between; gap:1.15rem; flex-wrap:wrap; font-size:.84rem; padding-block:1.55rem; }
+    @media (max-width:820px) { .menu-list { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:680px) { .hero,.order .wrap { grid-template-columns:1fr; } .hero { gap:2.1rem; } .picture { margin-inline:0 8px; } .picture img { aspect-ratio:1.22; } .header nav a:not(.button) { display:none; } .menu-list { gap:.7rem; } .menu-list li { min-height:10rem; padding:1rem; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <div class="concept">Unofficial website concept</div>
+  <header class="wrap header">
+    <a class="brand" href="./" aria-label="The Elgin Bakehouse home"><span aria-hidden="true">✿</span><span>The Elgin<br>Bakehouse</span></a>
+    <nav aria-label="Main navigation"><a href="#bakes">Bakes</a><a href="#orders">Custom orders</a><a class="button outline" href="mailto:theelginbakehouse@gmail.com?subject=Elgin%20Bakehouse%20enquiry">Email the bakery</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="intro">
+      <div>
+        <p class="place">Kolkata, India</p>
+        <h1 id="intro">Good days deserve good bakes.</h1>
+        <p>Brownies, tea cakes and cookies for the afternoon table. Custom hampers for the days that call for a little more.</p>
+        <div class="actions"><a class="button" href="#orders">Plan a custom order</a><a class="button outline" href="#bakes">Explore the bakes</a></div>
+      </div>
+      <figure class="picture"><img src="brownies.jpg" alt="A stack of chocolate brownies on a plate. Illustrative photo." width="1150" height="801" fetchpriority="high"></figure>
+    </section>
+    <div class="checker" aria-hidden="true"></div>
+    <section class="wrap menu" id="bakes" aria-labelledby="bakes-heading">
+      <h2 id="bakes-heading">From the bakehouse</h2>
+      <p>Ask what's available for your date or put together something for an occasion.</p>
+      <ul class="menu-list">
+        <li><span class="shape brownie" aria-hidden="true"></span><h3>Brownies</h3><p>Chocolate squares for dessert or the middle of the afternoon.</p></li>
+        <li><span class="shape tea-cake" aria-hidden="true"></span><h3>Tea cakes</h3><p>A cake to slice and pass around with tea.</p></li>
+        <li><span class="shape cookie" aria-hidden="true"></span><h3>Cookies</h3><p>Box them up for sharing or add them to a hamper.</p></li>
+        <li><span class="shape hamper" aria-hidden="true"></span><h3>Hampers</h3><p>Ask about putting together a gift for your occasion.</p></li>
+      </ul>
+    </section>
+    <section class="order" id="orders" aria-labelledby="order-heading">
+      <div class="wrap">
+        <h2 id="order-heading">Let’s put a box together.</h2>
+        <div>
+          <p>Share your occasion, preferred bakes, quantities and the date you need them. Ask about ingredient or allergy requirements before ordering.</p>
+          <div class="actions"><a class="button pale" href="https://wa.me/919836900051?text=Hi%20Elgin%20Bakehouse%21%20I%27d%20like%20to%20ask%20about%20a%20custom%20bake%20or%20hamper.">Ask on WhatsApp</a><a class="plain" href="mailto:theelginbakehouse@gmail.com?subject=Elgin%20Bakehouse%20custom%20order">Send an email</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Unofficial website concept for The Elgin Bakehouse.</span><span><a href="https://linktr.ee/theelginbakehouse">Business profile</a> · <a href="https://unsplash.com/photos/a-stack-of-brownies-sitting-on-top-of-a-plate-6TiEZpSumk0">Illustrative photo by victoria.</a></span></footer>
+</body>
+</html>
