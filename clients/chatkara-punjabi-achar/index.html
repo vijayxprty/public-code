@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Fraunces:opsz,SOFT,WONK,wght@9..144,65,1,750;9..144,65,1,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
+  <link rel="stylesheet" href="../motion.css">
+  <script src="../motion.js" defer></script>
   <style>
     :root { --green:#123b27; --dark:#103021; --mango:#ffcc43; --mustard:#f2b725; --chili:#a53b25; --cream:#fff8dc; --rust:#6f2e1f; --body:"Atkinson Hyperlegible Next",Arial,sans-serif; --title:"Fraunces",Georgia,serif; }
     :root { --interaction-paper:var(--cream); --interaction-ink:var(--dark); --interaction-accent:var(--green); --interaction-border:#ad9e68; --interaction-font:var(--body); }
@@ -118,6 +120,16 @@
     .pickles:hover img { filter:saturate(1.15); transform:scale(.985); }
     @media(max-width:650px) { nav .nav-optional { display:none; } .pantry-item h3 { font-size:clamp(1.24rem,5.25vw,1.72rem); } .item-order { justify-content:end; gap:.34rem .57rem; } }
     @media(max-width:382px) { nav .nav-journey { display:none; } .pantry-item { align-items:start; } .item-order { display:grid; text-align:right; } }
+    .poster .poster-paper { position:absolute; z-index:-1; width:clamp(18rem,37vw,42rem); height:clamp(10rem,29vw,33rem); right:-3%; top:12%; opacity:.43; background:repeating-linear-gradient(45deg,#b2462c 0 1px,transparent 1px 10px),repeating-linear-gradient(-45deg,#b2462c 0 1px,transparent 1px 10px); mask-image:radial-gradient(ellipse at center,#000 22%,transparent 70%); pointer-events:none; }
+    .pantry-list { --motion-step:74ms; }
+    .pickle-image { overflow:hidden; }
+    .pickle-image img { --motion-scale:1.24; }
+    .pantry-item { transition:background-color .21s ease; }
+    @media(hover:hover) and (pointer:fine) { .pantry-item:hover { background:#ffffff0c; } }
+    .timeline { position:relative; isolation:isolate; --motion-step:120ms; }
+    .timeline::after { content:""; position:absolute; inset:0 auto 0 0; width:3px; background:var(--chili); transform:scaleY(var(--motion-progress,0)); transform-origin:top; z-index:-1; }
+    .timeline li { border-color:#d5a184; }
+    @media(prefers-reduced-motion:reduce) { .timeline::after { transform:none; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
@@ -128,14 +140,14 @@
     <nav aria-label="Main navigation"><a class="nav-optional" href="#about">About</a><a href="#pantry">The pantry</a><a class="nav-journey" href="#journey">The journey</a><button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button></nav>
   </div></header>
   <main>
-    <section class="poster" aria-labelledby="title"><div class="wrap">
+    <section class="poster" aria-labelledby="title"><div class="wrap" data-motion-scene><div class="poster-paper" data-motion-parallax="-.22" aria-hidden="true"></div>
       <div class="headline">
         <p class="location">Burari, Delhi</p>
         <h1 id="title">Chatkara<span>Punjabi Achar</span></h1>
         <p class="lede">Homemade Punjabi pickles, chutney and murabba from Sukhvinder Kaur’s Delhi kitchen.</p>
-        <a href="#pantry">Explore the pantry</a>
+        <a href="#pantry" data-motion-hover="lift">Explore the pantry</a>
       </div>
-      <figure class="packing-card">
+      <figure class="packing-card" data-motion-parallax=".23">
         <img src="chilies.jpg" width="950" height="1425" alt="Illustrative photograph of vivid dried red chilies and a bowl of ground chili." fetchpriority="high">
         <figcaption>Illustrative spice photography by <a href="https://unsplash.com/photos/dried-red-chilies-and-chili-powder-in-a-small-bowl-7eSYtfR6V9E">iKshana Productions</a></figcaption>
       </figure>
@@ -150,47 +162,47 @@
     </div></aside>
     <section class="pantry" id="pantry" aria-labelledby="pantry-title"><div class="wrap">
       <div>
-        <h2 id="pantry-title">The pantry</h2>
+        <h2 id="pantry-title" data-motion-reveal="line">The pantry</h2>
         <p class="copy">Build a sample order. Sizes and prices are illustrative. The designer receives the request, and any actual order depends on the maker’s confirmation. This preview takes no payment.</p>
-        <div class="product-options" role="group" aria-label="Choose preserves">
-          <button class="pantry-switch" type="button" data-pantry-filter="all" aria-pressed="true" disabled>All jars</button>
-          <button class="pantry-switch" type="button" data-pantry-filter="achar" aria-pressed="false" disabled>Achar</button>
-          <button class="pantry-switch" type="button" data-pantry-filter="chutney" aria-pressed="false" disabled>Chutney</button>
-          <button class="pantry-switch" type="button" data-pantry-filter="murabba" aria-pressed="false" disabled>Murabba</button>
+        <div class="product-options" data-motion-reveal="up" role="group" aria-label="Choose preserves">
+          <button class="pantry-switch" type="button" data-motion-hover="lift" data-pantry-filter="all" aria-pressed="true" disabled>All jars</button>
+          <button class="pantry-switch" type="button" data-motion-hover="lift" data-pantry-filter="achar" aria-pressed="false" disabled>Achar</button>
+          <button class="pantry-switch" type="button" data-motion-hover="lift" data-pantry-filter="chutney" aria-pressed="false" disabled>Chutney</button>
+          <button class="pantry-switch" type="button" data-motion-hover="lift" data-pantry-filter="murabba" aria-pressed="false" disabled>Murabba</button>
         </div>
-        <ul class="pantry-list">
-          <li class="pantry-item" data-type="achar"><div><h3>Mango achar</h3><p>Punjabi mango pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹180</strong><button class="button" type="button" data-cart-add data-name="Mango achar (250 g)" data-price="180.00" aria-label="Add mango achar">Add jar</button></div></li>
-          <li class="pantry-item" data-type="achar"><div><h3>Garlic achar</h3><p>Garlic pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹200</strong><button class="button" type="button" data-cart-add data-name="Garlic achar (250 g)" data-price="200.00" aria-label="Add garlic achar">Add jar</button></div></li>
-          <li class="pantry-item" data-type="achar"><div><h3>Ginger achar</h3><p>Ginger pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹200</strong><button class="button" type="button" data-cart-add data-name="Ginger achar (250 g)" data-price="200.00" aria-label="Add ginger achar">Add jar</button></div></li>
-          <li class="pantry-item" data-type="achar"><div><h3>Carrot &amp; cauliflower achar</h3><p>Mixed vegetable pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹190</strong><button class="button" type="button" data-cart-add data-name="Carrot and cauliflower achar (250 g)" data-price="190.00" aria-label="Add carrot and cauliflower achar">Add jar</button></div></li>
-          <li class="pantry-item" data-type="chutney"><div><h3>Chutney</h3><p>Confirm the current flavour · sample 200 g jar</p></div><div class="item-order"><strong>₹160</strong><button class="button" type="button" data-cart-add data-name="Chutney (200 g)" data-price="160.00" aria-label="Add chutney">Add jar</button></div></li>
-          <li class="pantry-item" data-type="murabba"><div><h3>Murabba</h3><p>Sweet preserve · sample 250 g jar</p></div><div class="item-order"><strong>₹220</strong><button class="button" type="button" data-cart-add data-name="Murabba (250 g)" data-price="220.00" aria-label="Add murabba">Add jar</button></div></li>
+        <ul class="pantry-list" data-motion-stagger>
+          <li class="pantry-item" data-motion-reveal="right" data-type="achar"><div><h3>Mango achar</h3><p>Punjabi mango pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹180</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Mango achar (250 g)" data-price="180.00" aria-label="Add mango achar">Add jar</button></div></li>
+          <li class="pantry-item" data-motion-reveal="right" data-type="achar"><div><h3>Garlic achar</h3><p>Garlic pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹200</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Garlic achar (250 g)" data-price="200.00" aria-label="Add garlic achar">Add jar</button></div></li>
+          <li class="pantry-item" data-motion-reveal="right" data-type="achar"><div><h3>Ginger achar</h3><p>Ginger pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹200</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Ginger achar (250 g)" data-price="200.00" aria-label="Add ginger achar">Add jar</button></div></li>
+          <li class="pantry-item" data-motion-reveal="right" data-type="achar"><div><h3>Carrot &amp; cauliflower achar</h3><p>Mixed vegetable pickle · sample 250 g jar</p></div><div class="item-order"><strong>₹190</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Carrot and cauliflower achar (250 g)" data-price="190.00" aria-label="Add carrot and cauliflower achar">Add jar</button></div></li>
+          <li class="pantry-item" data-motion-reveal="right" data-type="chutney"><div><h3>Chutney</h3><p>Confirm the current flavour · sample 200 g jar</p></div><div class="item-order"><strong>₹160</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Chutney (200 g)" data-price="160.00" aria-label="Add chutney">Add jar</button></div></li>
+          <li class="pantry-item" data-motion-reveal="right" data-type="murabba"><div><h3>Murabba</h3><p>Sweet preserve · sample 250 g jar</p></div><div class="item-order"><strong>₹220</strong><button class="button" type="button" data-motion-hover="sweep" data-cart-add data-name="Murabba (250 g)" data-price="220.00" aria-label="Add murabba">Add jar</button></div></li>
         </ul>
         <div class="pantry-footer"><button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button></div>
       </div>
-      <figure class="pickles">
-        <img src="mango-pickle.jpg" width="945" height="1680" alt="Illustrative photograph of homemade mango and chili pickle in glass jars." loading="lazy">
+      <figure class="pickles" data-motion-reveal="clip">
+        <div class="pickle-image" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax="-.17" src="mango-pickle.jpg" width="945" height="1680" alt="Illustrative photograph of homemade mango and chili pickle in glass jars." loading="lazy"></div>
         <figcaption>Illustrative pickle photograph by <a href="https://commons.wikimedia.org/wiki/File:Raw_Mango,_Lemon_and_green_chili_pickle.jpg">Archanazende</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and framed.</figcaption>
       </figure>
     </div></section>
     <section class="intro wrap" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">A pantry built at home.</h2>
+      <h2 id="about-title" data-motion-reveal="up">A pantry built at home.</h2>
       <div class="copy">
         <p>Chatkara began with the kind of Punjabi achar Sukhvinder Kaur already cooked for people around her in Delhi.</p>
         <p>Her range now spans pickles, chutneys and murabba. Mango and ginger are among the achar varieties in the published profile. The same report describes garlic and a carrot-and-cauliflower pickle, with Sukhvinder still packaging orders by hand at the time of reporting.</p>
         <p>Those details come from the <a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Samhita-CGF feature on Sukhvinder and Chatkara</a>.</p>
       </div>
     </section>
-    <section class="journey wrap" id="journey" aria-labelledby="journey-title">
+    <section class="journey wrap" id="journey" data-motion-progress aria-labelledby="journey-title">
       <header>
         <h2 id="journey-title">Sukhvinder’s journey</h2>
         <p>Based on the <a href="https://www.samhita.org/assets/docs/stories/all-fired-up-the-making-of-sukhvinders-achaar-business.pdf#page=1">Samhita-CGF account</a>.</p>
-        <figure><img src="mangoes.jpg" width="1100" height="806" alt="Illustrative photograph of a market display of green mangoes." loading="lazy"><figcaption>Illustrative mango photograph by <a href="https://unsplash.com/photos/a-pile-of-green-mangoes-sitting-on-top-of-each-other-IdssljOpFEM">Noman</a>.</figcaption></figure>
+        <figure data-motion-reveal="clip"><div class="pickle-image" data-motion-hover="tilt" data-motion-scene><img data-motion-parallax=".17" src="mangoes.jpg" width="1100" height="806" alt="Illustrative photograph of a market display of green mangoes." loading="lazy"></div><figcaption>Illustrative mango photograph by <a href="https://unsplash.com/photos/a-pile-of-green-mangoes-sitting-on-top-of-each-other-IdssljOpFEM">Noman</a>.</figcaption></figure>
       </header>
-      <ol class="timeline">
-        <li><h3 class="phase">Small orders from her kitchen</h3><p>Sukhvinder started by selling homemade pickles to people who already knew her cooking. Sales paused during the pandemic.</p></li>
-        <li><h3 class="phase">Building the business</h3><p>She took part in entrepreneurship training in 2022. The feature describes how she learned to manage accounts and used a returnable grant to buy equipment and supplies.</p></li>
-        <li><h3 class="phase">Taking Chatkara to the market</h3><p>She brought her jars to functions and festival stalls. The feature reports that Chatkara developed repeat customers, fulfilled larger orders and reached customers abroad.</p></li>
+      <ol class="timeline" data-motion-stagger>
+        <li data-motion-reveal="up"><h3 class="phase">Small orders from her kitchen</h3><p>Sukhvinder started by selling homemade pickles to people who already knew her cooking. Sales paused during the pandemic.</p></li>
+        <li data-motion-reveal="up"><h3 class="phase">Building the business</h3><p>She took part in entrepreneurship training in 2022. The feature describes how she learned to manage accounts and used a returnable grant to buy equipment and supplies.</p></li>
+        <li data-motion-reveal="up"><h3 class="phase">Taking Chatkara to the market</h3><p>She brought her jars to functions and festival stalls. The feature reports that Chatkara developed repeat customers, fulfilled larger orders and reached customers abroad.</p></li>
       </ol>
     </section>
     <section class="report" aria-label="Customer reviews and public coverage"><div class="wrap">
@@ -204,7 +216,7 @@
       </article>
     </div></section>
     <section class="closing" id="concept" aria-labelledby="concept-title"><div class="wrap">
-      <h2 id="concept-title">Discuss the website concept.</h2>
+      <h2 id="concept-title" data-motion-reveal="right">Discuss the website concept.</h2>
       <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Chatkara%20Punjabi%20Achar.">Message the concept designer</a></div>
     </div></section>
   </main>

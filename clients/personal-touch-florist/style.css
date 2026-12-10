@@ -135,7 +135,7 @@ footer { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; justify-content: sp
 .occasion-status { margin-top: .55rem; }
 .flower-list { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.55rem,1.5vw,1.2rem); list-style: none; padding: 0; margin: 1.25rem 0 0; }
 .flower-list li { background: #faf1e6; color: var(--ink); }
-.flower-list li:not([hidden]) { animation: bouquet-unfold 450ms cubic-bezier(.18,.7,.23,1) both; }
+.flower-list li:not([hidden]) .flower-photo { animation: bouquet-unfold 450ms cubic-bezier(.18,.7,.23,1) both; }
 .flower-list li img { height: auto; aspect-ratio: .89; }
 .flower-list li > div { padding: .9rem; }
 .flower-list h3 { font-size: clamp(1.35rem,2.95vw,2.45rem); margin: 0 0 .52rem; }
@@ -150,3 +150,28 @@ footer { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; justify-content: sp
   .flower-list li > div { padding: .6rem; }
   .flower-list li p { font-size: .9rem; }
 }
+
+/* The gallery frames stay fixed while the three photographs move at different rates. */
+.gallery figure img,
+.wedding-image img { --motion-scale: 1.23; }
+.gallery-centre img { --motion-scale: 1.21; }
+.wedding-image,
+.flower-photo { overflow: hidden; }
+.flower-list[data-motion-stagger],
+.timeline ol[data-motion-stagger] { --motion-step: 105ms; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery figcaption { transition: translate .32s ease, background-color .32s ease; }
+  .gallery figure:hover figcaption { translate: 0 -.65rem; background: #f6d4cf; }
+  .occasion-filter span { transition: box-shadow .22s ease, translate .22s ease; }
+  .occasion-filter label:hover span { translate: 0 -.15rem; box-shadow: 0 .14rem #eab8c1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery figcaption, .occasion-filter span { transition: none; }
+  .gallery figure:hover figcaption, .occasion-filter label:hover span { translate: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] :is(.gallery figure, .wedding-image) img[data-motion-parallax] {
+    translate: 0 clamp(-10%, var(--motion-y, 0px), 10%);
+  }
+}
+body { overflow-x: clip; }

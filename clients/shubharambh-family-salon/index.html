@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
+  <link rel="stylesheet" href="../motion.css">
+  <script src="../motion.js" defer></script>
   <style>
     :root { --espresso:#221513; --raisin:#592438; --peach:#ffd4bd; --paper:#fff2e9; --white:#fffbf6; --line:#b69889; --display:"Instrument Serif",Georgia,serif; --body:"Rethink Sans",Arial,sans-serif; }
     * { box-sizing:border-box; }
@@ -129,13 +131,21 @@
     .request .form-note { font-size:.86rem; max-width:46ch; padding-top:.2rem; }
     @media(max-width:775px) { .request .wrap { grid-template-columns:1fr; } }
     @media(max-width:540px) { .hero { min-height:605px; } .hero h1 { font-size:clamp(3.65rem,14vw,5.6rem); } .bridal-inset { display:none; } .service-preview { grid-template-columns:1fr; } .service-preview img { aspect-ratio:1.4; min-height:0; height:auto; } .request form { grid-template-columns:1fr; } }
+    .hero-shell .portrait { --motion-scale:1.21; }
+    .lookbook { position:relative; }
+    .lookbook::after { content:""; position:absolute; inset:auto 0 0; height:4px; pointer-events:none; background:var(--peach); transform:scaleX(var(--motion-progress,0)); transform-origin:center; }
+    .lookbook-media { overflow:hidden; }
+    .lookbook-media img { --motion-scale:1.24; }
+    .service-picks button { transition:background-color .24s ease,color .24s ease; }
+    .proof .post-links { --motion-step:100ms; }
+    @media(prefers-reduced-motion:reduce) { .lookbook::after { transform:none; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
 <body id="top">
   <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
-  <div class="hero-shell">
-    <img class="portrait" src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
+  <div class="hero-shell" data-motion-scene>
+    <img class="portrait" data-motion-parallax=".24" src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
     <header class="wrap nav">
       <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
       <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#request">Request a visit</a></nav>
@@ -144,9 +154,9 @@
       <span class="place">Pimple Saudagar, Pune</span>
       <h1>A look that feels like you.</h1>
       <p class="lead">Hair colour and styling, facials, and bridal makeup at a unisex salon in Pimple Saudagar.</p>
-      <div class="hero-actions"><a class="button peach" href="#request">Request a visit</a><a href="#services">Explore services</a></div>
+      <div class="hero-actions"><a class="button peach" data-motion-hover="sweep" href="#request">Request a visit</a><a href="#services">Explore services</a></div>
     </div>
-    <figure class="bridal-inset"><img src="bridal.jpg" width="1200" height="1800" alt="" loading="lazy"><figcaption>Bridal inspiration</figcaption></figure>
+    <figure class="bridal-inset" data-motion-parallax="-.23"><img src="bridal.jpg" width="1200" height="1800" alt="" loading="lazy"><figcaption>Bridal inspiration</figcaption></figure>
     <p class="wrap photo-label">Illustrative portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></p>
   </div>
   <main>
@@ -159,24 +169,24 @@
       </div>
     </div></aside>
     <section class="intro wrap" id="salon" aria-labelledby="salon-title">
-      <header><p class="opening">About the salon</p><h2 id="salon-title">From everyday styling to bridal makeup.</h2></header>
-      <div class="story">
+      <header data-motion-reveal="left"><p class="opening">About the salon</p><h2 id="salon-title">From everyday styling to bridal makeup.</h2></header>
+      <div class="story" data-motion-reveal="up">
         <p>Shubharambh is a unisex family salon at The Crest in Pimple Saudagar, Pune.</p>
         <p>The salon’s public profile describes more than a decade of experience across hair, beauty and makeup. It lists colour, styling, facials and bridal makeup. The salon shares examples of its work through its Instagram, Facebook and video links.</p>
         <p>Colour and facials are part of its everyday menu. Bridal makeup is a separate service for dates that benefit from planning in advance. Service details and experience come from the <a href="https://linktr.ee/shubharambh_family_salon">salon’s public profile</a>.</p>
       </div>
     </section>
-    <div class="lookbook" aria-label="Illustrative salon and bridal photography">
-      <figure><img src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a></figcaption></figure>
-      <figure><img src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
+    <div class="lookbook" data-motion-stagger data-motion-progress aria-label="Illustrative salon and bridal photography">
+      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax=".18" src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"></div><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a></figcaption></figure>
+      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax="-.18" src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"></div><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
     </div>
     <section class="wrap services" id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Find your service.</h2>
+      <h2 id="services-title" data-motion-reveal="line">Find your service.</h2>
       <p class="deck">Choose a treatment to see what to discuss before your visit.</p>
-      <div class="service-picks" role="group" aria-label="Salon services">
-        <button type="button" aria-pressed="true" aria-controls="service-preview" data-service-pick="hair" disabled>Hair colour &amp; styling</button>
-        <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="facials" disabled>Facials</button>
-        <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="bridal" disabled>Bridal makeup</button>
+      <div class="service-picks" data-motion-reveal="up" role="group" aria-label="Salon services">
+        <button type="button" aria-pressed="true" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="hair" disabled>Hair colour &amp; styling</button>
+        <button type="button" aria-pressed="false" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="facials" disabled>Facials</button>
+        <button type="button" aria-pressed="false" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="bridal" disabled>Bridal makeup</button>
       </div>
       <div class="service-preview" id="service-preview">
         <div class="preview-copy"><div aria-live="polite"><h3 id="service-name">Hair colour &amp; styling</h3><p id="service-description">Bring a reference photo if you have one. Share your current colour and the look you want, then ask what care the colour or style will need.</p></div><a class="button" id="service-request" href="#request">Request this service</a></div>
@@ -185,20 +195,20 @@
     </section>
     <section class="request" id="request" aria-labelledby="request-title">
       <div class="wrap">
-        <div class="copy"><h2 id="request-title">Request a visit.</h2><p>Choose a service and a preferred date. The form opens a WhatsApp draft for the concept designer. Any real appointment must be confirmed with the salon.</p></div>
-        <form data-service-form data-business="Shubharambh Family Salon" data-message-title="Website concept appointment request">
+        <div class="copy" data-motion-reveal="left"><h2 id="request-title">Request a visit.</h2><p>Choose a service and a preferred date. The form opens a WhatsApp draft for the concept designer. Any real appointment must be confirmed with the salon.</p></div>
+        <form data-motion-reveal="up" data-service-form data-business="Shubharambh Family Salon" data-message-title="Website concept appointment request">
           <label>Your name<input type="text" name="name" autocomplete="name" required></label>
           <label>Your phone<input type="tel" name="phone" autocomplete="tel" required></label>
           <label>Service<select name="service" id="request-service" required><option value="">Choose a service</option><option>Hair colour &amp; styling</option><option>Facials</option><option>Bridal makeup</option></select></label>
           <label>Preferred date (optional)<input type="date" name="date"></label>
           <label class="form-wide">Notes (optional)<textarea name="notes" rows="3"></textarea></label>
-          <div class="form-wide"><button class="button" type="submit">Open WhatsApp request</button><p class="form-note">Your details go into a message to the designer. Review it before sending.</p></div>
+          <div class="form-wide"><button class="button" type="submit" data-motion-hover="sweep">Open WhatsApp request</button><p class="form-note">Your details go into a message to the designer. Review it before sending.</p></div>
         </form>
       </div>
     </section>
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="wrap">
-        <h2 id="visit-title">The Crest, Pune.</h2>
+        <h2 id="visit-title" data-motion-reveal="right">The Crest, Pune.</h2>
         <div>
           <p>The salon’s public listing places it at Malpani Estates in Pimple Saudagar.</p>
           <address>Shop 4, The Crest · Shiv Sai Lane<br>Pimple Saudagar, Pimpri-Chinchwad, Pune</address>
@@ -210,10 +220,10 @@
       <article>
         <h3>The salon’s public work</h3>
         <p>Visit the salon’s own channels to see the work it shares.</p>
-        <ul class="post-links" aria-label="Selected public Instagram posts">
-          <li><a href="https://www.instagram.com/shubharambh_salon/p/DQPSNsmAeIu/">View salon photograph <span>Instagram post</span></a></li>
-          <li><a href="https://www.instagram.com/shubharambh_salon/p/DQPSE-DAW5F/">View another studio photo <span>Instagram post</span></a></li>
-          <li><a href="https://www.instagram.com/shubharambh_salon/reel/DfXZfJLBZWj/">Watch the salon’s makeup reel <span>Instagram reel</span></a></li>
+        <ul class="post-links" data-motion-stagger aria-label="Selected public Instagram posts">
+          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/p/DQPSNsmAeIu/">View salon photograph <span>Instagram post</span></a></li>
+          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/p/DQPSE-DAW5F/">View another studio photo <span>Instagram post</span></a></li>
+          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/reel/DfXZfJLBZWj/">Watch the salon’s makeup reel <span>Instagram reel</span></a></li>
         </ul>
         <details class="post-preview"><summary>Load a salon post here</summary><iframe data-src="https://www.instagram.com/p/DQPSNsmAeIu/embed/" title="Public Instagram post by Shubharambh Family Salon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>
         <div class="social-links"><a href="https://www.instagram.com/shubharambh_salon/">Instagram profile</a><a href="https://www.youtube.com/@makeupsamrajya9220">YouTube</a><a href="https://www.facebook.com/profile.php?id=61558942332305">Facebook</a></div>

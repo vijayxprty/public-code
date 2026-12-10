@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../interactions.css">
+  <link rel="stylesheet" href="../motion.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,20 +21,20 @@
     <span class="status">Unofficial website concept</span>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="title">
-      <figure class="hero-photo"><img src="patrol.jpg" width="1800" height="2700" alt="A bright-eyed border collie outdoors, illustrative stock photograph" fetchpriority="high"></figure>
+    <section class="hero" aria-labelledby="title" data-motion-scene>
+      <figure class="hero-photo" data-motion-scene><img data-motion-parallax=".27" src="patrol.jpg" width="1800" height="2700" alt="A bright-eyed border collie outdoors, illustrative stock photograph" fetchpriority="high"></figure>
       <div class="hero-copy">
         <p class="location">Mobile grooming <span></span> Strand, Cape Town</p>
         <h1 id="title">A fresh coat,<br>right at home.</h1>
         <p class="lede">Baths, trims and nail care for dogs and cats from a mobile grooming van in the Helderberg area.</p>
-        <div class="actions"><a class="cta" href="#visit">Try the visit planner</a><small>Unofficial website concept. Requests go to the concept designer.</small></div>
+        <div class="actions"><a class="cta" href="#visit" data-motion-hover="sweep">Try the visit planner</a><small>Unofficial website concept. Requests go to the concept designer.</small></div>
       </div>
-      <span class="van-label">Dogs &amp; cats<br>at your doorstep</span>
+      <span class="van-label" data-motion-parallax="-.2">Dogs &amp; cats<br>at your doorstep</span>
     </section>
     <aside id="designer-contacts" class="contact-bar" aria-label="Concept designer contact details"><div class="section"><p>Talk to the concept designer</p><div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Woof%20Patrol%20Mobile%20Dog%20Grooming%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Woof%20Patrol%20Mobile%20Dog%20Grooming%20website%20concept">Email</a></div></div></aside>
     <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="about-media"><img src="bath.jpg" width="1100" height="1650" loading="lazy" alt="A dog leaning over the edge of a bathtub"><span>Illustrative photography</span></div>
-      <div class="about-copy"><p class="kicker">The grooming van</p><h2 id="about-title">A familiar place.<br>A fresh coat.</h2>
+      <div class="about-media" data-motion-reveal="clip" data-motion-scene><img data-motion-parallax="-.2" src="bath.jpg" width="1100" height="1650" loading="lazy" alt="A dog leaning over the edge of a bathtub"><span>Illustrative photography</span></div>
+      <div class="about-copy" data-motion-reveal="right"><p class="kicker">The grooming van</p><h2 id="about-title">A familiar place.<br>A fresh coat.</h2>
         <p>Based in Strand, Woof Patrol takes grooming appointments to people’s driveways. Its public updates show the team making rounds through Helderberg, bringing the bath and the trim to the same address.</p>
         <p>Dogs are the focus of the business name, and the team has also publicised home visits for cats. The listing gives pet owners an idea of what the van can handle, from washing and brushing to haircuts and nail clipping.</p>
         <a class="source" href="https://www.voofla.com/ZA/Cape-Town/481172701753737/Woof-Patrol-Mobile-Dog-Grooming">Read Woof Patrol’s public profile</a>
@@ -42,21 +43,21 @@
     <section id="grooming" class="services" aria-labelledby="services-title">
       <div class="section service-grid">
         <div><p class="kicker">Grooming services</p><h2 id="services-title">From bath<br>to brush-out.</h2><p>What a visit involves depends on your pet and the grooming you ask for.</p></div>
-        <div class="service-menu">
-          <details open><summary>Baths and brushing</summary><p>Woof Patrol advertises washes and brushing for dogs. Describe your pet’s coat and tell the groomer if there are tangles or areas your pet dislikes having touched.</p></details>
-          <details><summary>Haircuts and nail care</summary><p>Haircuts, nail clipping and teeth brushing are listed services. Let the team know which services you’re asking about when discussing an appointment.</p></details>
-          <details><summary>Grooming for cats</summary><p>The team’s November update describes at-home cat washes and trims. Share how your cat handles grooming so the team can advise on the visit.</p></details>
+        <div class="service-menu" data-motion-stagger>
+          <details open><summary data-motion-hover="sweep">Baths and brushing</summary><p>Woof Patrol advertises washes and brushing for dogs. Describe your pet’s coat and tell the groomer if there are tangles or areas your pet dislikes having touched.</p></details>
+          <details><summary data-motion-hover="sweep">Haircuts and nail care</summary><p>Haircuts, nail clipping and teeth brushing are listed services. Let the team know which services you’re asking about when discussing an appointment.</p></details>
+          <details><summary data-motion-hover="sweep">Grooming for cats</summary><p>The team’s November update describes at-home cat washes and trims. Share how your cat handles grooming so the team can advise on the visit.</p></details>
           <p class="cred"><a href="https://www.voofla.com/ZA/Cape-Town/481172701753737/Woof-Patrol-Mobile-Dog-Grooming">Source for grooming services</a></p>
         </div>
       </div>
     </section>
     <section class="booking" id="visit" aria-labelledby="visit-title"><div class="section">
-      <div class="booking-heading"><p class="kicker">Grooming visit &amp; callback concept</p><h2 id="visit-title">Plan a visit.</h2><p>Choose a service and open a request in WhatsApp. It goes to the concept designer to demonstrate this form. A request is subject to confirmation and no payment is processed.</p></div>
+      <div class="booking-heading" data-motion-reveal="left"><p class="kicker">Grooming visit &amp; callback concept</p><h2 id="visit-title">Plan a visit.</h2><p>Choose a service and open a request in WhatsApp. It goes to the concept designer to demonstrate this form. A request is subject to confirmation and no payment is processed.</p></div>
       <div class="booking-grid">
         <form data-service-form data-message-title="Website concept service request" data-business="Woof Patrol Mobile Dog Grooming" aria-describedby="visit-title">
           <fieldset>
             <legend>What do you need?</legend>
-            <div class="service-options" data-service-options>
+            <div class="service-options" data-service-options data-motion-stagger>
               <label><input type="radio" name="service" value="Dog bath and groom" checked><span><strong>Dog bath &amp; groom</strong><small>Wash, brushing and coat care</small></span></label>
               <label><input type="radio" name="service" value="Cat grooming visit"><span><strong>Cat grooming visit</strong><small>Discuss wash and trim needs</small></span></label>
               <label><input type="radio" name="service" value="Nail and tidy-up visit"><span><strong>Nails &amp; tidy-up</strong><small>Ask about a shorter visit</small></span></label>
@@ -69,10 +70,10 @@
           </div>
           <label class="booking-date" data-visit-date>Preferred date <span>(optional)</span><input type="date" name="date"></label>
           <label>Suburb and any pet details <span>(optional)</span><textarea name="notes" rows="3" maxlength="500" placeholder="Example: Strand, one medium-sized dog."></textarea></label>
-          <button class="cta" type="submit" data-visit-submit>Continue to WhatsApp</button>
+          <button class="cta" type="submit" data-visit-submit data-motion-hover="sweep">Continue to WhatsApp</button>
           <p class="booking-note">Review the message in WhatsApp before sending it to the concept designer.</p>
         </form>
-        <aside class="booking-slip" aria-label="Live request summary">
+        <aside class="booking-slip" aria-label="Live request summary" data-motion-reveal="right">
           <div class="route-stamp">
             <svg aria-hidden="true" width="48" height="28" viewBox="0 0 48 28" fill="none"><path d="M4 8h24v13H4zm24 5h10l6 6v2H28z" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="22" r="3" fill="currentColor"/><circle cx="37" cy="22" r="3" fill="currentColor"/></svg>
             <span>Woof Patrol<br>Request preview</span>
@@ -85,10 +86,16 @@
         </aside>
       </div>
     </div></section>
-    <section class="route" aria-labelledby="route-title">
-      <picture><img src="grooming.jpg" width="1400" height="2100" loading="lazy" alt="A small dog being gently washed, illustrative example"></picture>
+    <section class="route" id="route" aria-labelledby="route-title" data-motion-progress>
+      <picture data-motion-scene><img data-motion-parallax=".24" src="grooming.jpg" width="1400" height="2100" loading="lazy" alt="A small dog being gently washed, illustrative example"></picture>
       <div class="route-copy">
-        <svg aria-hidden="true" viewBox="0 0 420 145" fill="none"><path class="route-line" d="M15 116h148c47 0 67-26 67-55 0-29 23-45 56-45h113" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="116" r="9" fill="currentColor"/><circle cx="399" cy="16" r="11" stroke="currentColor" stroke-width="3"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 420 145" fill="none">
+          <path class="route-line-guide" d="M15 116h148c47 0 67-26 67-55 0-29 23-45 56-45h113" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path class="route-line-progress" d="M15 116h148c47 0 67-26 67-55 0-29 23-45 56-45h113" pathLength="1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="15" cy="116" r="8" fill="currentColor"/>
+          <circle class="route-destination" cx="399" cy="16" r="10" fill="currentColor"/>
+          <circle cx="399" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+        </svg>
         <p class="kicker">How a visit works</p><h2 id="route-title">From Strand<br>to your street.</h2>
         <ol><li>Share your suburb and the grooming your pet needs.</li><li>Confirm whether Woof Patrol is making rounds in your area.</li><li>Arrange a suitable time and a place for the van to park.</li></ol>
         <a class="source" href="https://www.voofla.com/ZA/Cape-Town/481172701753737/Woof-Patrol-Mobile-Dog-Grooming">See published route announcements</a>
@@ -96,7 +103,7 @@
     </section>
     <section id="dispatch" class="section dispatch" aria-labelledby="dispatch-title">
       <p class="kicker">Business updates</p><h2 id="dispatch-title">On the road.</h2>
-      <div class="post-list">
+      <div class="post-list" data-motion-stagger>
         <article><time datetime="2026-12-02">2 Dec 2026</time><div><h3>Festive grooming rounds</h3><p>The team announced December appointments for baths and brushing ahead of family photos and festivities.</p></div></article>
         <article><time datetime="2026-11-12">12 Nov 2026</time><div><h3>Cat grooming at home</h3><p>A November post details driveway visits for cats, with washes and trims among the services.</p></div></article>
         <article><time datetime="2026-11-10">10 Nov 2026</time><div><h3>Across the Helderberg</h3><p>Woof Patrol posted about grooming rounds covering the Helderberg area for dogs and cats.</p></div></article>
@@ -115,6 +122,7 @@
   </main>
   <footer><p>Woof Patrol website concept · Strand, Cape Town</p><p>Illustrative photography by <a href="https://www.pexels.com/photo/close-up-of-border-collie-head-16620558/">Alberlan Barros</a>, <a href="https://www.pexels.com/photo/a-pet-dog-in-a-bath-tub-8343325/">Elina Volkova</a> and <a href="https://www.pexels.com/photo/close-up-photo-of-bathing-of-dog-6131165/">Tima Miroshnichenko</a>.</p></footer>
   <script src="../interactions.js" defer></script>
+  <script src="../motion.js" defer></script>
   <script src="visit.js" defer></script>
 </body>
 </html>

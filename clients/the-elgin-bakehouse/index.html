@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,650;12..96,750;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
+  <link rel="stylesheet" href="../motion.css">
+  <script src="../motion.js" defer></script>
   <style>
     :root { --violet:#602db7; --ink:#26172b; --butter:#f9e795; --lilac:#efe7fb; --catmint:#dcd2f2; --white:#fffcf8; --edge:#bcabd3; --title:"Bricolage Grotesque","Arial Rounded MT Bold",sans-serif; --sans:"DM Sans",Arial,sans-serif; }
     :root { --interaction-paper:var(--lilac); --interaction-ink:var(--ink); --interaction-accent:var(--violet); --interaction-border:var(--edge); --interaction-font:var(--sans); }
@@ -125,6 +127,14 @@
     @media(max-width:900px) { .about,.order,.social-grid { grid-template-columns:1fr; } .counter .items { grid-template-columns:repeat(2,minmax(0,1fr)); } .closing { display:block; } .closing div+div { margin-top:1.3rem; } }
     @media(max-width:655px) { .hero { grid-template-columns:1fr; padding-top:2.4rem; } .front-photo { margin:.8rem .6rem .1rem .4rem; } .front-photo .brownie-image { aspect-ratio:1.38; } nav .nav-optional { display:none; } nav { gap:.5rem .85rem; } .contact-strip .wrap { gap:0 .5rem; } }
     @media(max-width:420px) { nav .nav-gifting { display:none; } .counter .items { grid-template-columns:1fr; } .counter article img,.hamper-art { aspect-ratio:1.55; } }
+    .front-photo .brownie-frame { position:relative; }
+    .hero .cake-photo img { transition:filter .24s ease; }
+    .counter .items { --motion-step:105ms; }
+    .shop-filters .filter { transition:background-color .22s ease,color .22s ease; }
+    .counter .product-copy { position:relative; z-index:1; }
+    .order.dressing { position:relative; }
+    .order.dressing::after { content:""; position:absolute; inset:auto 0 0; height:5px; pointer-events:none; background:var(--ink); transform:scaleX(var(--motion-progress,0)); transform-origin:left; }
+    @media(prefers-reduced-motion:reduce) { .order.dressing::after { transform:none; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
   </style>
 </head>
@@ -145,12 +155,12 @@
         <p class="location">The Elgin Bakehouse · Kolkata</p>
         <h1 id="headline">Good things come in a box.</h1>
         <p class="lede">Chocolate brownies, tea cakes, cookies and custom hampers. Build a sample order from the bake counter.</p>
-        <div class="hero-actions"><a class="button" href="#bakes">Shop the bake counter</a><a href="#bespoke">Explore gifting</a></div>
+        <div class="hero-actions"><a class="button" href="#bakes" data-motion-hover="sweep">Shop the bake counter</a><a href="#bespoke">Explore gifting</a></div>
       </div>
-      <figure class="front-photo">
-        <img class="brownie-image" src="brownies.jpg" width="1150" height="801" alt="Illustrative photograph of chocolate brownies stacked on a plate." fetchpriority="high">
-        <span class="tape" aria-hidden="true">Brownies &amp; tea cakes</span>
-        <div class="cake-photo"><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative tea cake slices." loading="lazy"></div>
+      <figure class="front-photo" data-motion-scene>
+        <div class="brownie-frame" data-motion-parallax=".19"><img class="brownie-image" src="brownies.jpg" width="1150" height="801" alt="Illustrative photograph of chocolate brownies stacked on a plate." fetchpriority="high"></div>
+        <span class="tape" data-motion-parallax=".11" aria-hidden="true">Brownies &amp; tea cakes</span>
+        <div class="cake-photo" data-motion-parallax="-.27"><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative tea cake slices." loading="lazy"></div>
       </figure>
     </section>
     <aside class="contact-strip" aria-label="Concept designer contact"><div class="wrap">
@@ -162,8 +172,8 @@
       </div>
     </div></aside>
     <section class="about wrap" id="our-story" aria-labelledby="story-title">
-      <header><span class="section-label">About the bakehouse</span><h2 id="story-title">Tea time and the big days.</h2></header>
-      <div class="story">
+      <header data-motion-reveal="right"><span class="section-label">About the bakehouse</span><h2 id="story-title">Tea time and the big days.</h2></header>
+      <div class="story" data-motion-reveal="up">
         <p class="lede">The Elgin Bakehouse is a Kolkata bakery with brownies, tea cakes, cookies and hampers in its published range.</p>
         <p>The bakehouse uses its public profile to share its range and invite custom orders for special occasions. The same menu can work for a small gathering, a birthday table or a thank-you gift, depending on what’s available and how many people you’re planning for.</p>
         <p>The bakery tells its story through the things it bakes. Its public profile doesn’t give a founding date or storefront history. Browse the <a href="https://linktr.ee/theelginbakehouse">bakery’s published profile</a> for the offerings it lists directly.</p>
@@ -171,7 +181,7 @@
     </section>
     <section class="counter" id="bakes" aria-labelledby="counter-title">
       <div class="wrap">
-        <div class="shop-header">
+        <div class="shop-header" data-motion-reveal="line">
           <div><h2 id="counter-title">The bake counter</h2><p class="shop-note">Sizes and prices are illustrative for this concept. The designer receives the request. Availability and real prices require confirmation from the bakery, and the preview takes no payment.</p></div>
           <button type="button" class="cart-trigger" data-cart-open>View cart <span data-cart-count>0</span></button>
         </div>
@@ -182,34 +192,34 @@
           <button class="filter" type="button" data-filter="cookies" aria-pressed="false" disabled>Cookies</button>
           <button class="filter" type="button" data-filter="gifts" aria-pressed="false" disabled>Gifting</button>
         </div>
-        <div class="items">
-          <article data-category="brownies">
-            <figure><img src="brownies.jpg" width="1150" height="801" alt="Illustrative chocolate brownies." loading="lazy"></figure>
+        <div class="items" data-motion-stagger>
+          <article data-motion-reveal="up" data-category="brownies">
+            <figure data-motion-hover="tilt"><img src="brownies.jpg" width="1150" height="801" alt="Illustrative chocolate brownies." loading="lazy"></figure>
             <div class="product-copy"><h3>Brownie box</h3><p>Six chocolate squares for sharing.</p><div class="product-buy"><span class="price">₹350</span><button class="button" type="button" data-cart-add data-name="Brownie box (6 pieces)" data-price="350.00">Add <span class="sr-only">brownie box</span></button></div></div>
           </article>
-          <article data-category="tea-cakes">
-            <figure><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative photograph of slices of tea cake." loading="lazy"></figure>
+          <article data-motion-reveal="up" data-category="tea-cakes">
+            <figure data-motion-hover="tilt"><img src="tea-cake.jpg" width="1050" height="700" alt="Illustrative photograph of slices of tea cake." loading="lazy"></figure>
             <div class="product-copy"><h3>Tea cake loaf</h3><p>One slice-and-share loaf.</p><div class="product-buy"><span class="price">₹485</span><button class="button" type="button" data-cart-add data-name="Tea cake loaf" data-price="485.00">Add <span class="sr-only">tea cake loaf</span></button></div></div>
           </article>
-          <article data-category="cookies">
-            <figure><img src="cookies.jpg" width="1050" height="1574" alt="Illustrative photograph of chocolate chip cookies." loading="lazy"></figure>
+          <article data-motion-reveal="up" data-category="cookies">
+            <figure data-motion-hover="tilt"><img src="cookies.jpg" width="1050" height="1574" alt="Illustrative photograph of chocolate chip cookies." loading="lazy"></figure>
             <div class="product-copy"><h3>Cookie box</h3><p>Six cookies to set out with tea.</p><div class="product-buy"><span class="price">₹290</span><button class="button" type="button" data-cart-add data-name="Cookie box (6 pieces)" data-price="290.00">Add <span class="sr-only">cookie box</span></button></div></div>
           </article>
-          <article data-category="gifts">
-            <figure class="hamper-art" aria-label="Illustrative gift box" role="img"><span aria-hidden="true"></span></figure>
+          <article data-motion-reveal="up" data-category="gifts">
+            <figure class="hamper-art" data-motion-hover="tilt" aria-label="Illustrative gift box" role="img"><span aria-hidden="true"></span></figure>
             <div class="product-copy"><h3>Mixed hamper</h3><p>A sample gift box with a mix of sweet bakes.</p><div class="product-buy"><span class="price">₹890</span><button class="button" type="button" data-cart-add data-name="Mixed gift hamper" data-price="890.00">Add <span class="sr-only">mixed gift hamper</span></button></div></div>
           </article>
         </div>
       </div>
     </section>
-    <section class="order wrap" id="bespoke" aria-labelledby="gifting-title">
+    <section class="order dressing wrap" id="bespoke" data-motion-progress aria-labelledby="gifting-title">
       <header>
         <h2 id="gifting-title">A box for the occasion.</h2>
         <p>Custom orders and gift hampers are listed on the bakehouse’s public profile. A clear brief makes it easier to discuss the details.</p>
       </header>
-      <div class="brief">
+      <div class="brief" data-motion-reveal="clip">
         <h3>What to include in a gift brief</h3>
-        <ol><li>Tell the bakery the occasion and the date you need it for.</li><li>Describe the mix of bakes and roughly how many people it should serve.</li><li>Share dietary or ingredient questions up front and confirm availability before ordering.</li></ol>
+        <ol data-motion-stagger><li data-motion-reveal="up">Tell the bakery the occasion and the date you need it for.</li><li data-motion-reveal="up">Describe the mix of bakes and roughly how many people it should serve.</li><li data-motion-reveal="up">Share dietary or ingredient questions up front and confirm availability before ordering.</li></ol>
       </div>
     </section>
     <section class="section-social" aria-label="Social and reviews">
@@ -217,10 +227,10 @@
         <article aria-labelledby="insta-title">
           <h3 id="insta-title">The bakery on Instagram</h3>
           <p>The bakery links this Instagram profile from its public link page. Open it for the bakery’s own photos and updates.</p>
-          <ul class="post-links" aria-label="Recent public Instagram posts">
-            <li><a href="https://www.instagram.com/theelginbakehouse/p/DaXUSdwAW65/"><time datetime="2026-07-04">4 July 2026</time>View Instagram post</a></li>
-            <li><a href="https://www.instagram.com/theelginbakehouse/p/DaQSH44AfjV/"><time datetime="2026-07-01">1 July 2026</time>View Instagram post</a></li>
-            <li><a href="https://www.instagram.com/theelginbakehouse/p/DaNjxQjgaPk/"><time datetime="2026-06-30">30 June 2026</time>View Instagram post</a></li>
+          <ul class="post-links" data-motion-stagger aria-label="Recent public Instagram posts">
+            <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/theelginbakehouse/p/DaXUSdwAW65/"><time datetime="2026-07-04">4 July 2026</time>View Instagram post</a></li>
+            <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/theelginbakehouse/p/DaQSH44AfjV/"><time datetime="2026-07-01">1 July 2026</time>View Instagram post</a></li>
+            <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/theelginbakehouse/p/DaNjxQjgaPk/"><time datetime="2026-06-30">30 June 2026</time>View Instagram post</a></li>
           </ul>
           <details class="post-preview"><summary>Load the 4 July post here</summary><iframe data-src="https://www.instagram.com/p/DaXUSdwAW65/embed/" title="Public Instagram post by The Elgin Bakehouse on 4 July 2026" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>
           <a class="button light" href="https://www.instagram.com/theelginbakehouse/">View @theelginbakehouse</a>
@@ -232,7 +242,7 @@
       </div>
     </section>
     <section class="closing wrap" id="concept" aria-labelledby="concept-title">
-      <h2 id="concept-title">Discuss the website concept.</h2>
+      <h2 id="concept-title" data-motion-reveal="left">Discuss the website concept.</h2>
       <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20The%20Elgin%20Bakehouse.">Message the concept designer</a></div>
     </section>
   </main>

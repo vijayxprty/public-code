@@ -63,7 +63,6 @@ details[open] summary::after { content: "−"; }
 .route picture img { object-position: 46% 44%; }
 .route-copy { padding: clamp(3rem, 8vw, 7rem); }
 .route-copy svg { width: min(100%, 24rem); display: block; margin-bottom: 1.8rem; }
-.route-line { stroke-dasharray: 10 12; animation: drive-line 2.4s ease-out both; }
 .route-copy ol { padding-left: 1.25rem; display: grid; gap: .4rem; }
 .dispatch { padding-block: clamp(4rem, 9vw, 8rem); }
 .dispatch .kicker { color: var(--warm); }
@@ -80,7 +79,6 @@ details[open] summary::after { content: "−"; }
 .concept .cta { margin-top: 1rem; }
 footer { border-top: 1px solid #535347; color: var(--muted); align-items: flex-start; flex-wrap: wrap; font-size: .82rem; }
 @keyframes come-into-view { from { transform: scale(1.065); opacity: .6; } to { transform: scale(1); opacity: 1; } }
-@keyframes drive-line { from { stroke-dashoffset: 110; } to { stroke-dashoffset: 0; } }
 @media (max-width: 780px) {
   .mast { min-height: 4.65rem; }
   .mast nav { display: none; }
@@ -149,3 +147,39 @@ footer { border-top: 1px solid #535347; color: var(--muted); align-items: flex-s
   .service-fields { grid-template-columns: 1fr; gap: 0; }
   .service-options label span { padding: .55rem .45rem; }
 }
+
+.hero { overflow: clip; }
+.hero-photo img, .about-media img, .route picture img { --motion-scale: 1.2; }
+.about-media, .route picture { overflow: hidden; }
+.route-line-guide {
+  opacity: .4;
+  stroke-dasharray: 5 8;
+}
+.route-line-progress {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--motion-progress, 1));
+}
+.route-destination {
+  opacity: clamp(.16, calc(var(--motion-progress, 1) * 2 - 1), 1);
+}
+.service-options[data-motion-stagger] { --motion-step: 80ms; }
+@media (hover: hover) and (pointer: fine) {
+  .service-options label span { transition: translate .22s ease, box-shadow .22s ease; }
+  .service-options label:hover span { translate: 0 -.2rem; box-shadow: 0 .2rem 0 #f7c044; }
+  .service-menu summary { transition: padding-inline-start .25s ease; }
+  .service-menu summary:hover { padding-inline-start: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-line-progress { stroke-dashoffset: 0; }
+  .route-destination { opacity: 1; }
+  .service-options label span,
+  .service-menu summary { transition: none; }
+  .service-options label:hover span { translate: none; }
+  .service-menu summary:hover { padding-inline-start: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-ready] :is(.hero-photo, .about-media, .route picture) img[data-motion-parallax] {
+    translate: 0 clamp(-9.5%, var(--motion-y, 0px), 9.5%);
+  }
+}
+body { overflow-x: clip; }

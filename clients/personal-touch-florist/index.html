@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Rethink+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../interactions.css">
+  <link rel="stylesheet" href="../motion.css">
 </head>
 <body data-order-page="personal-touch-florist" data-currency="ZAR" data-business="Personal Touch Florist">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,28 +24,28 @@
     <section class="opening" aria-labelledby="title">
       <div class="opening-text"><p class="eyebrow">Musgrave, Durban</p><h1 id="title">From Musgrave,<br>with flowers.</h1><p>Fresh bouquets, thoughtful gifts and florals for weddings and gatherings.</p></div>
       <div class="gallery" aria-label="Illustrative floral photography">
-        <figure class="gallery-left"><img src="still-life.jpg" width="1200" height="2133" alt="Sunlit arrangement on a wooden table"><figcaption>Bouquets &amp; gifts</figcaption></figure>
-        <figure class="gallery-centre"><img src="bouquet.jpg" width="1100" height="1650" alt="Dense arrangement of pink and orange flowers" fetchpriority="high"><figcaption>Floral design</figcaption></figure>
-        <figure class="gallery-right"><img src="arch.jpg" width="1200" height="1600" alt="A walkway beneath an arch covered in white blossoms"><figcaption>Garden weddings</figcaption></figure>
+        <figure class="gallery-left" data-motion-scene><img data-motion-parallax="-.24" src="still-life.jpg" width="1200" height="2133" alt="Sunlit arrangement on a wooden table"><figcaption>Bouquets &amp; gifts</figcaption></figure>
+        <figure class="gallery-centre" data-motion-scene><img data-motion-parallax=".22" src="bouquet.jpg" width="1100" height="1650" alt="Dense arrangement of pink and orange flowers" fetchpriority="high"><figcaption>Floral design</figcaption></figure>
+        <figure class="gallery-right" data-motion-scene><img data-motion-parallax="-.17" src="arch.jpg" width="1200" height="1600" alt="A walkway beneath an arch covered in white blossoms"><figcaption>Garden weddings</figcaption></figure>
       </div>
       <p class="gallery-note">Illustrative photography</p>
-      <div class="opening-actions"><a class="cta" href="#flower-counter">Find your arrangement</a><a class="designer-jump" href="#designer-contacts">Contact the concept designer</a></div>
+      <div class="opening-actions"><a class="cta" href="#flower-counter" data-motion-hover="sweep">Find your arrangement</a><a class="designer-jump" href="#designer-contacts">Contact the concept designer</a></div>
     </section>
     <aside id="designer-contacts" class="designer-strip" aria-label="Concept designer contact details"><div class="bound"><p>Enquiries go to the concept designer.</p><div><a href="tel:+919041961669">Call +91 90419 61669</a><a href="https://wa.me/919041961669?text=Hi%20Vijay%2C%20I%20have%20a%20question%20about%20the%20Personal%20Touch%20Florist%20website%20concept.">WhatsApp</a><a href="mailto:vijay.xprty@gmail.com?subject=Personal%20Touch%20Florist%20website%20concept">Email</a></div></div></aside>
     <section class="bound about" id="boutique" aria-labelledby="boutique-title">
-      <div class="about-text">
+      <div class="about-text" data-motion-reveal="left">
         <p class="eyebrow">The neighbourhood boutique</p><h2 id="boutique-title">191 Musgrave Road.</h2>
         <p>Personal Touch Florist is a Durban flower and gift boutique. Its public profile describes everything from simple arrangements to larger designs for garden weddings and parties. The shop’s published work ranges from seasonal bouquets to venue styling with draping and plants.</p>
         <p>That range matters when choosing flowers. An arrangement for someone’s home and flowers for an entire wedding need different conversations about colour, scale and timing. Personal Touch’s public work shows both sides of the business.</p>
         <a class="source" href="https://www.findglocal.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Read the boutique’s public profile</a>
       </div>
-      <figure><img src="atelier.jpg" width="1400" height="2100" loading="lazy" alt="A florist arranging foliage and flowers, illustrative stock photograph"><figcaption>Illustrative photograph by Teona Swift</figcaption></figure>
+      <figure data-motion-reveal="clip"><img src="atelier.jpg" width="1400" height="2100" loading="lazy" alt="A florist arranging foliage and flowers, illustrative stock photograph"><figcaption>Illustrative photograph by Teona Swift</figcaption></figure>
     </section>
     <section class="finder" id="flower-counter" aria-labelledby="finder-title">
       <div class="bound">
-        <div class="finder-head">
+        <div class="finder-head" data-motion-reveal="up">
           <div><p class="eyebrow">The sample flower counter</p><h2 id="finder-title">Find flowers for the moment.</h2><p class="finder-disclosure">Sample arrangements and prices in South African rand. No payment is processed. Requests go to the concept designer and are subject to confirmation.</p></div>
-          <button class="flower-basket" type="button" data-cart-open>View cart <span data-cart-count>0</span></button>
+          <button class="flower-basket" type="button" data-motion-hover="lift" data-cart-open>View cart <span data-cart-count>0</span></button>
         </div>
         <fieldset class="occasion-filter" data-occasion-filter hidden>
           <legend>What’s the occasion?</legend>
@@ -54,22 +55,22 @@
           <label><input type="radio" value="gather" name="occasion"><span>Wedding or gathering</span></label>
         </fieldset>
         <p class="occasion-status" data-occasion-status aria-live="polite">Four arrangement ideas, from hand-tied flowers to garden ceremonies.</p>
-        <ul class="flower-list">
+        <ul class="flower-list" data-motion-stagger>
           <li data-flower-for="celebrate thank">
-            <img src="soft-rose.jpg" width="1250" height="2222" loading="lazy" alt="Pastel rose and white flower bouquet wrapped in pink paper">
-            <div><h3>Soft rose bouquet</h3><p>A hand-tied arrangement in pale pink and white.</p><div class="flower-price"><p>R380</p><button type="button" data-cart-add data-name="Soft rose bouquet" data-price="380.00">Add to cart</button></div></div>
+            <figure class="flower-photo" data-motion-hover="zoom"><img src="soft-rose.jpg" width="1250" height="2222" loading="lazy" alt="Pastel rose and white flower bouquet wrapped in pink paper"></figure>
+            <div><h3>Soft rose bouquet</h3><p>A hand-tied arrangement in pale pink and white.</p><div class="flower-price"><p>R380</p><button type="button" data-motion-hover="sweep" data-cart-add data-name="Soft rose bouquet" data-price="380.00">Add to cart</button></div></div>
           </li>
           <li data-flower-for="celebrate">
-            <img src="citrus.jpg" width="1250" height="1875" loading="lazy" alt="Orange and white flowers arranged in a wrapped bouquet">
-            <div><h3>Citrus hand-tie</h3><p>Warm orange and creamy white for a bright occasion.</p><div class="flower-price"><p>R440</p><button type="button" data-cart-add data-name="Citrus hand-tie" data-price="440.00">Add to cart</button></div></div>
+            <figure class="flower-photo" data-motion-hover="zoom"><img src="citrus.jpg" width="1250" height="1875" loading="lazy" alt="Orange and white flowers arranged in a wrapped bouquet"></figure>
+            <div><h3>Citrus hand-tie</h3><p>Warm orange and creamy white for a bright occasion.</p><div class="flower-price"><p>R440</p><button type="button" data-motion-hover="sweep" data-cart-add data-name="Citrus hand-tie" data-price="440.00">Add to cart</button></div></div>
           </li>
           <li data-flower-for="thank">
-            <img src="gift.jpg" width="1250" height="1875" loading="lazy" alt="Pink flowers arranged in a round ribbon-tied box">
-            <div><h3>Petal gift box</h3><p>A low floral arrangement in a presentation box.</p><div class="flower-price"><p>R520</p><button type="button" data-cart-add data-name="Petal gift box" data-price="520.00">Add to cart</button></div></div>
+            <figure class="flower-photo" data-motion-hover="zoom"><img src="gift.jpg" width="1250" height="1875" loading="lazy" alt="Pink flowers arranged in a round ribbon-tied box"></figure>
+            <div><h3>Petal gift box</h3><p>A low floral arrangement in a presentation box.</p><div class="flower-price"><p>R520</p><button type="button" data-motion-hover="sweep" data-cart-add data-name="Petal gift box" data-price="520.00">Add to cart</button></div></div>
           </li>
           <li data-flower-for="gather">
-            <img src="ceremony.jpg" width="1900" height="1264" loading="lazy" alt="A flower-filled outdoor wedding ceremony scene">
-            <div><h3>Ceremony floral pair</h3><p>Two statement arrangements as a starting point for a ceremony.</p><div class="flower-price"><p>R1,750</p><button type="button" data-cart-add data-name="Ceremony floral pair" data-price="1750.00">Add to cart</button></div></div>
+            <figure class="flower-photo" data-motion-hover="zoom"><img src="ceremony.jpg" width="1900" height="1264" loading="lazy" alt="A flower-filled outdoor wedding ceremony scene"></figure>
+            <div><h3>Ceremony floral pair</h3><p>Two statement arrangements as a starting point for a ceremony.</p><div class="flower-price"><p>R1,750</p><button type="button" data-motion-hover="sweep" data-cart-add data-name="Ceremony floral pair" data-price="1750.00">Add to cart</button></div></div>
           </li>
         </ul>
         <p class="counter-caption">Arrangement photography is illustrative.</p>
@@ -78,7 +79,7 @@
     <section class="specialities" id="specialities" aria-labelledby="specialities-title">
       <div class="bound">
         <p class="eyebrow">Flowers &amp; events</p><h2 id="specialities-title">A bouquet or an entire room.</h2>
-        <dl>
+        <dl data-motion-stagger>
           <div><dt>Fresh flowers and gifts</dt><dd>For a birthday, thank-you or just because. The shop publishes bouquet examples and describes itself as a flower and gift boutique.</dd></div>
           <div><dt>Wedding florals</dt><dd>Its roster includes garden weddings and larger floral designs. Share the venue and the date when planning ceremony or reception flowers.</dd></div>
           <div><dt>Venue styling</dt><dd>Public updates show event work with plants and draping. Discuss the venue’s layout and available setup time before deciding on larger arrangements.</dd></div>
@@ -86,10 +87,10 @@
         <a class="source" href="https://www.globuya.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Explore the published work</a>
       </div>
     </section>
-    <figure class="wedding"><img src="ceremony.jpg" width="1900" height="1264" loading="lazy" alt="An outdoor wedding ceremony set among garden flowers"><figcaption>Illustrative garden ceremony · Photo by Soulseeker</figcaption></figure>
+    <figure class="wedding"><div class="wedding-image" data-motion-reveal="clip" data-motion-scene><img data-motion-parallax=".25" src="ceremony.jpg" width="1900" height="1264" loading="lazy" alt="An outdoor wedding ceremony set among garden flowers"></div><figcaption>Illustrative garden ceremony · Photo by Soulseeker</figcaption></figure>
     <section class="bound timeline" aria-labelledby="timeline-title">
-      <div><p class="eyebrow">The boutique’s journey</p><h2 id="timeline-title">Occasions in the archive.</h2><p>Three moments from the public record show the shift in scale from a private gathering to a full wedding venue.</p><a class="source" href="https://www.findglocal.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Source for the archived work</a></div>
-      <ol>
+      <div data-motion-reveal="left"><p class="eyebrow">The boutique’s journey</p><h2 id="timeline-title">Occasions in the archive.</h2><p>Three moments from the public record show the shift in scale from a private gathering to a full wedding venue.</p><a class="source" href="https://www.findglocal.com/ZA/Durban/112502503620162/Personal-Touch-Florist">Source for the archived work</a></div>
+      <ol data-motion-stagger>
         <li><time datetime="2023-07-05">July 2023</time><h3>Returning wedding clients</h3><p>The team shared a celebration for a couple whose wedding it had worked on several years earlier.</p></li>
         <li><time datetime="2024-04-22">April 2024</time><h3>Plants and draping at Zimbali</h3><p>A venue update showed more than bouquets, documenting a setup combining draping and plants at The Capital Zimbali.</p></li>
         <li><time datetime="2025-10-27">October 2025</time><h3>Flowers for a wedding</h3><p>A post published under Personal Touch Events by Sean Haynes shared florals from a recent wedding.</p></li>
@@ -102,7 +103,7 @@
     </div></section>
     <section class="bound journal" id="journal" aria-labelledby="journal-title">
       <p class="eyebrow">Social &amp; public updates</p><h2 id="journal-title">Through the shop window.</h2>
-      <div class="notes">
+      <div class="notes" data-motion-stagger>
         <article><time datetime="2024-03-22">22 Mar 2024</time><h3>Seasonal bouquets</h3><p>An Easter post shows a selection of arrangements prepared for the season.</p></article>
         <article><time datetime="2024-07-14">14 Jul 2024</time><h3>Flowers for delivery</h3><p>A July update outlined fresh flower deliveries and bespoke arrangements for events.</p></article>
       </div>
@@ -115,6 +116,7 @@
     <p>Illustrative photography by <a href="https://www.pexels.com/photo/cozy-indoor-table-with-sunlit-flowers-36143719/">Huy Nguyen</a>, <a href="https://www.pexels.com/photo/vibrant-bouquet-of-pink-and-orange-flowers-40492127/">Ssümçiğ</a>, <a href="https://www.pexels.com/photo/arches-made-of-white-flowers-and-leaves-for-wedding-20704637/">with cloudd</a>, <a href="https://www.pexels.com/photo/florist-arranging-bouquet-of-flowers-in-light-room-6913743/">Teona Swift</a> <a href="https://www.pexels.com/photo/wedding-setup-in-the-garden-14703685/">Soulseeker</a>, <a href="https://www.pexels.com/photo/bouquet-wrapped-paper-17588254/">Asmaa Mohammed</a>, <a href="https://www.pexels.com/photo/elegant-bouquet-in-hands-16536527/">Kader D. Kahraman</a> and <a href="https://www.pexels.com/photo/bouquet-of-pink-roses-on-round-pink-box-1233440/">Irina Iriser</a>.</p>
   </footer>
   <script src="../interactions.js" defer></script>
+  <script src="../motion.js" defer></script>
   <script src="occasion.js" defer></script>
 </body>
 </html>

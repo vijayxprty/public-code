@@ -183,3 +183,31 @@ p { max-width: 59ch; }
 @media (max-width: 800px) { .request-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 470px) { .request-fields { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } .bike-choices button[aria-pressed="true"] { transform: none; } }
+
+.hero-photo { --motion-scale: 1.24; }
+.story-photo img { --motion-scale: 1.19; }
+.coverage { position: relative; }
+.coverage::after {
+  content: '';
+  display: block;
+  height: 5px;
+  background: repeating-linear-gradient(125deg, var(--charcoal) 0 11px, transparent 11px 17px);
+  transform: scaleX(var(--motion-progress, 1));
+  transform-origin: left;
+}
+.milestones { position: relative; padding-left: 1rem; }
+.milestones::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--orange);
+  transform: scaleY(var(--motion-progress, 1));
+  transform-origin: top;
+}
+.journal::before { translate: 0 calc(var(--motion-progress, .5) * -55px); }
+@media (prefers-reduced-motion: reduce) {
+  .coverage::after, .milestones::before { transform: none; }
+  .journal::before { translate: none; }
+}

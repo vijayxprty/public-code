@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../interactions.css">
 <script src="../interactions.js" defer></script>
+<link rel="stylesheet" href="../motion.css">
+<script src="../motion.js" defer></script>
 <style>
 :root{--bone:#f7f4ed;--ink:#1c2544;--blue:#243c91;--chalk:#dee8fc;--gold:#ffd990;--rule:#a6acc2;--display:Gloock,Georgia,serif;--body:Manrope,Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bone);color:var(--ink);font:1rem/1.7 var(--body)}h1,h2,h3,p,figure{margin:0}img{display:block;width:100%;object-fit:cover}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.frame{width:min(1250px,calc(100% - 10vw));margin-inline:auto}.link{font-weight:800;text-underline-offset:.25em}.kicker{font-size:.88rem;font-weight:800;color:var(--blue)}.button{width:fit-content;display:inline-flex;min-height:3.1rem;align-items:center;padding:.65rem 1rem;border:1px solid #fff;background:var(--gold);color:var(--ink);font-weight:800;text-decoration:none}.button:hover{background:white}.note{font-size:.8rem;line-height:1.45}.panel{padding-block:clamp(3rem,8vw,7.5rem)}
 header{background:var(--bone)}.nav{min-height:4.85rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:.65rem}.brand{font:400 clamp(1.24rem,3.1vw,2.05rem)/1.1 var(--display);text-decoration:none}.navigation{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;font-weight:700}.navigation a{text-decoration:none}.navigation a:hover{text-decoration:underline}.concept{justify-self:end;font-size:.76rem;font-weight:700}
@@ -27,6 +29,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
 .sample-show{background:var(--chalk);color:var(--ink);border-block:1px solid #afbbdf}.sample-top{display:grid;grid-template-columns:1fr .65fr;align-items:end;gap:1rem 2.5rem;margin-bottom:1.4rem}.sample-top h2{color:var(--blue)}.sample-top p{max-width:45ch;font-size:.95rem}.vessel-panel{display:grid;grid-template-columns:.96fr 1.04fr;background:var(--bone);border:1px solid var(--blue)}.vessel-panel figure{position:relative;min-height:20rem}.vessel-panel img{height:100%;max-height:34rem;aspect-ratio:1.25;object-position:center}.vessel-panel figcaption{position:absolute;bottom:.6rem;left:.6rem;background:var(--bone);color:var(--ink);padding:.28rem .48rem;font-size:.75rem}.vessel-view{padding:clamp(1.1rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}.vessel-view h3{font:400 clamp(1.8rem,4.5vw,4.1rem)/1.02 var(--display);letter-spacing:-.035em}.vessel-view p{margin-top:.55rem;max-width:38ch}.sample-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin-bottom:1.15rem}.sample-choices button{padding:.55rem .38rem;min-height:44px;background:transparent;color:var(--ink);border:1px solid #a4b1d5;font:800 .84rem/1.2 var(--body);cursor:pointer}.sample-choices button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}.sample-choices button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}.vessel-view .button,.vessel-view .sample-cart{margin-top:.8rem}.vessel-view .button{border:1px solid var(--blue);background:var(--blue);color:#fff}.vessel-view .button:hover{background:var(--bone);color:var(--blue)}.sample-cart{width:fit-content;padding:.3rem 0;background:none;border:0;text-decoration:underline;text-underline-offset:.2rem;color:var(--blue);font:800 .9rem var(--body);cursor:pointer}.showcase-price{font-weight:800}.vessel-panel .changed{animation:shift-plate .48s cubic-bezier(.2,.65,.24,1)}@keyframes shift-plate{from{opacity:.3;transform:translateX(-7px)}to{opacity:1;transform:none}}.contact-links{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.35rem;font-weight:800;text-underline-offset:.22em}
 @media(max-width:640px){.sample-top,.vessel-panel{grid-template-columns:1fr}.vessel-panel figure{min-height:0}.vessel-panel img{max-height:18rem;aspect-ratio:1.45}}
 @media(prefers-reduced-motion:reduce){.vessel-panel .changed{animation:none}}
+.hero-media img{--motion-scale:1.19;animation:none}
+.hero-orbit{position:absolute;inset:13% 7% auto auto;width:clamp(15rem,36vw,35rem);aspect-ratio:1;border:1px solid #ffd99080;border-radius:50%;z-index:-1;pointer-events:none}
+.hero-orbit::before,.hero-orbit::after{content:"";position:absolute;inset:8%;border:1px solid #ffd99065;border-radius:inherit}.hero-orbit::after{inset:16%;border-style:dotted}
+.plate{isolation:isolate;position:relative;overflow:clip}
+.plate::before{content:"";position:absolute;z-index:-1;inset:1% -17% auto auto;width:min(70vw,55rem);aspect-ratio:1.28;pointer-events:none;background:repeating-radial-gradient(ellipse,transparent 0 1.75rem,#dee8fc40 1.8rem 1.85rem,transparent 1.9rem 2.2rem);transform:rotate(calc((var(--motion-progress,0) - .5) * 32deg))}
+.plate .glaze-window,.vessel-panel figure{overflow:clip}
+.photo-grid figure{min-width:0}
+@media(hover:hover) and (pointer:fine){.navigation a{position:relative}.navigation a::after{content:"";position:absolute;bottom:-.2rem;left:0;right:0;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s}.navigation a:hover::after{transform:scaleX(1)}.navigation a:hover{text-decoration:none}.sample-choices button{transition:border-radius .27s,border-color .27s}.sample-choices button:hover{border-radius:46% 46% .2rem .2rem;border-color:var(--blue)}}
+@media(max-width:640px){.hero-orbit{opacity:.55;right:-13%;inset-block-start:6%}.plate::before{width:min(100vw,34rem)}}
+@media(prefers-reduced-motion:reduce){.plate::before{transform:none}.navigation a::after,.sample-choices button{transition:none}}
 </style>
 </head>
 <body data-order-page="smilove-pottery" data-currency="USD" data-business="Smilove Pottery">
@@ -38,21 +50,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
   </nav>
 </header>
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <figure class="hero-media"><img src="shaping-clay.webp" alt="Hands shaping wet clay on a pottery wheel" fetchpriority="high"></figure>
+  <section class="hero" aria-labelledby="hero-title" data-motion-scene>
+    <figure class="hero-media"><img src="shaping-clay.webp" alt="Hands shaping wet clay on a pottery wheel" fetchpriority="high" data-motion-parallax=".26"></figure>
+    <div class="hero-orbit" aria-hidden="true" data-motion-parallax="-.22"></div>
     <div class="hero-body frame">
       <p class="kicker">Pottery in Portland, Oregon</p>
       <h1 id="hero-title">Form in clay.</h1>
       <p class="intro">Meet Smilove Pottery, a ceramics maker listed by Portland Saturday Market.</p>
-      <a class="button" href="#sample-collection">Browse the pottery concept</a>
+      <a class="button" href="#sample-collection" data-motion-hover="sweep">Browse the pottery concept</a>
     </div>
     <span class="photo-note">Illustrative photograph</span>
   </section>
   <section class="sample-show panel" id="sample-collection" aria-labelledby="collection-title">
     <div class="frame">
-      <div class="sample-top"><h2 id="collection-title">Choose a form.</h2><p>Concept pieces and sample USD prices. Final specifications and availability require confirmation from the concept designer. No payment is processed here.</p></div>
-      <div class="vessel-panel">
-        <figure><img src="ceramics.webp" id="vessel-image" alt="An illustrative selection of glazed ceramic cups" loading="lazy"><figcaption>Illustrative photograph</figcaption></figure>
+      <div class="sample-top" data-motion-reveal="line"><h2 id="collection-title">Choose a form.</h2><p>Concept pieces and sample USD prices. Final specifications and availability require confirmation from the concept designer. No payment is processed here.</p></div>
+      <div class="vessel-panel" data-motion-reveal="clip">
+        <figure data-motion-hover="zoom"><img src="ceramics.webp" id="vessel-image" alt="An illustrative selection of glazed ceramic cups" loading="lazy"><figcaption>Illustrative photograph</figcaption></figure>
         <div class="vessel-view">
           <div class="sample-choices" aria-label="Select a pottery form">
             <button type="button" data-vessel="cup" aria-pressed="true">Cup</button>
@@ -60,32 +73,32 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
             <button type="button" data-vessel="bowl" aria-pressed="false">Bowl</button>
           </div>
           <div aria-live="polite"><h3 id="vessel-name">Glazed cup</h3><p id="vessel-description">An everyday cup concept with a glazed finish.</p><p class="showcase-price" id="vessel-price">Sample · $26.00</p></div>
-          <button type="button" class="button" id="vessel-add" data-cart-add data-name="Glazed cup" data-price="26.00">Add to selection</button>
+          <button type="button" class="button" id="vessel-add" data-cart-add data-name="Glazed cup" data-price="26.00" data-motion-hover="lift">Add to selection</button>
           <button type="button" class="sample-cart" data-cart-open>View ceramics cart (<span data-cart-count>0</span>)</button>
         </div>
       </div>
     </div>
   </section>
   <section class="about frame panel" id="about">
-    <div><p class="kicker">About the maker</p><h2>Handcrafted ceramics at the waterfront.</h2></div>
-    <div class="prose">
+    <div data-motion-reveal="left"><p class="kicker">About the maker</p><h2>Handcrafted ceramics at the waterfront.</h2></div>
+    <div class="prose" data-motion-reveal="up">
       <p>Smilove Pottery is listed in Portland Saturday Market’s craft directory. The public record also places the maker in two of the market’s 2026 community events. The organizer thanked Smilove for contributing prizes at its anniversary celebration and named the maker among the vendors supporting the Prettiest Pug Pageant.</p>
       <p>At a maker’s stall, seeing a ceramic piece in person can tell you a lot. You can see how it catches the light, compare its size with other pieces and talk to the person who made it. Visit the market or follow the maker’s linked Instagram account to learn about current work.</p>
       <a class="link" href="https://www.portlandsaturdaymarket.com/craft-vendors">Portland Saturday Market craft directory</a>
     </div>
   </section>
-  <section class="plate panel" aria-labelledby="specialty">
+  <section class="plate panel" aria-labelledby="specialty" data-motion-progress>
     <div class="frame">
-      <div class="plate-header"><h2 id="specialty">The shapes<br>clay can take.</h2><p>Pottery is Smilove’s listed specialty. This photo study looks at clay, vessel shapes and finishes. Browse the maker’s Instagram to see their own work.</p></div>
-      <div class="photo-grid">
-        <figure><img src="shaping-clay.webp" alt="A clay vessel being formed between a potter’s hands" loading="lazy"><figcaption>Clay taking shape · Illustrative photo</figcaption></figure>
-        <figure><img src="white-vessels.webp" alt="White vases and jars in a pottery workshop" loading="lazy"><figcaption>Vessel shapes · Illustrative photo</figcaption></figure>
-        <figure><img src="ceramics.webp" alt="Glazed cups and saucers with patterned details" loading="lazy"><figcaption>Surfaces and finish · Illustrative photo</figcaption></figure>
+      <div class="plate-header" data-motion-reveal="line"><h2 id="specialty">The shapes<br>clay can take.</h2><p>Pottery is Smilove’s listed specialty. This photo study looks at clay, vessel shapes and finishes. Browse the maker’s Instagram to see their own work.</p></div>
+      <div class="photo-grid" data-motion-stagger style="--motion-step:145ms">
+        <figure data-motion-reveal="left"><div class="glaze-window" data-motion-hover="zoom"><img src="shaping-clay.webp" alt="A clay vessel being formed between a potter’s hands" loading="lazy"></div><figcaption>Clay taking shape · Illustrative photo</figcaption></figure>
+        <figure data-motion-reveal="zoom"><div class="glaze-window" data-motion-hover="zoom"><img src="white-vessels.webp" alt="White vases and jars in a pottery workshop" loading="lazy"></div><figcaption>Vessel shapes · Illustrative photo</figcaption></figure>
+        <figure data-motion-reveal="right"><div class="glaze-window" data-motion-hover="zoom"><img src="ceramics.webp" alt="Glazed cups and saucers with patterned details" loading="lazy"></div><figcaption>Surfaces and finish · Illustrative photo</figcaption></figure>
       </div>
     </div>
   </section>
   <section class="record frame panel" id="market">
-    <div><p class="kicker">The market journey</p><h2>Part of Portland Saturdays.</h2></div>
+    <div data-motion-reveal="up"><p class="kicker">The market journey</p><h2>Part of Portland Saturdays.</h2></div>
     <ol class="events">
       <li><time datetime="2026-06">June 2026</time><div><h3>The market’s 52nd anniversary</h3><p>Portland Saturday Market thanked Smilove Pottery and other local vendors for contributing prizes for its anniversary craft and cake walk.</p><a class="link" href="https://www.portlandsaturdaymarket.com/events/portland-saturday-markets-52nd-anniversary">Anniversary event record</a></div></li>
       <li><time datetime="2026-08-29">29 Aug 2026</time><div><h3>PUGapalooza</h3><p>The market listed Smilove Pottery among the vendors supporting the event’s Prettiest Pug Pageant.</p><a class="link" href="https://www.portlandsaturdaymarket.com/events/pugapalooza-1">PUGapalooza event record</a></div></li>
@@ -97,10 +110,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5re
       <div>
         <h2>Smilove on Instagram</h2>
         <p>Three public reels from the maker’s account. Open any reel on Instagram or load the first one here.</p>
-        <ul class="feed" aria-label="Reels from Smilove Pottery">
-          <li><a href="https://www.instagram.com/smilovepottery/reel/DggJcoFyhya/">Reel 1</a></li>
-          <li><a href="https://www.instagram.com/smilovepottery/reel/DggJaX-SsLE/">Reel 2</a></li>
-          <li><a href="https://www.instagram.com/smilovepottery/reel/DggJYh7BjxG/">Reel 3</a></li>
+        <ul class="feed" aria-label="Reels from Smilove Pottery" data-motion-stagger>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/smilovepottery/reel/DggJcoFyhya/" data-motion-hover="lift">Reel 1</a></li>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/smilovepottery/reel/DggJaX-SsLE/" data-motion-hover="lift">Reel 2</a></li>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/smilovepottery/reel/DggJYh7BjxG/" data-motion-hover="lift">Reel 3</a></li>
         </ul>
         <button class="embed-control" id="preview-control" type="button" aria-expanded="false" aria-controls="reel-preview" hidden>Load Instagram preview</button>
         <div class="reel-preview" id="reel-preview"></div>

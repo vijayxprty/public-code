@@ -12,7 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="atelier.css">
   <link rel="stylesheet" href="../interactions.css">
+  <link rel="stylesheet" href="../motion.css">
   <script src="../interactions.js" defer></script>
+  <script src="../motion.js" defer></script>
   <script src="atelier.js" defer></script>
 </head>
 <body>
@@ -29,30 +31,30 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="halage.jpg" alt="" width="1650" height="1100" fetchpriority="high">
-      <div class="shell hero-copy">
+    <section class="hero" aria-labelledby="hero-title" data-motion-scene>
+      <img class="hero-photo" src="halage.jpg" alt="" width="1650" height="1100" fetchpriority="high" data-motion-parallax=".27">
+      <div class="shell hero-copy" data-motion-parallax="-.12">
         <p class="label"><span class="signal" aria-hidden="true"></span> Réparation vélo itinérante</p>
         <h1 id="hero-title">On reprend<br>la route<span>.</span></h1>
         <p class="hero-intro">Un camion-atelier pour les vélos du quotidien et les grandes échappées le long du canal du Midi.</p>
-        <div class="hero-actions"><a class="button" href="#demande">Décrire une panne</a><a href="#atelier">Explorer les réparations</a></div>
+        <div class="hero-actions"><a class="button" href="#demande" data-motion-hover="sweep">Décrire une panne</a><a href="#atelier">Explorer les réparations</a></div>
       </div>
       <div class="shell hero-caption"><span>Au fil du canal du Midi</span><span>Visuel d’illustration</span></div>
     </section>
 
-    <section class="coverage" aria-label="Zone d’intervention">
+    <section class="coverage" aria-label="Zone d’intervention" data-motion-progress>
       <div class="shell coverage-inner"><strong>20 <span>km</span></strong><p>Autour de Castelnaudary, dépannage sur place ou transport à l’atelier selon la réparation.</p><a href="https://www.castelnaudary-tourisme.com/commercesservices/bz-bike/">Voir la fiche de l’Office de tourisme</a></div>
     </section>
 
     <section class="shell workshop" id="atelier" aria-labelledby="atelier-title">
-      <div class="workshop-title">
+      <div class="workshop-title" data-motion-reveal="up">
         <p class="label">Les spécialités</p>
         <h2 id="atelier-title">La mécanique<br>en mouvement.</h2>
         <p>Entretenir le vélo qui vous emmène au travail, régler un VTT ou trouver l’origine d’un bruit avant la prochaine étape. BZ Bike prend en charge toutes marques.</p>
       </div>
       <div class="workshop-grid">
-        <figure class="detail-photo"><img src="atelier.jpg" alt="Illustration d’une intervention sur le moyeu arrière d’un vélo de randonnée" width="1000" height="1000" loading="lazy"><figcaption>Visuel d’illustration</figcaption></figure>
-        <div class="service-list">
+        <div data-motion-reveal="clip"><figure class="detail-photo" data-motion-hover="tilt"><img src="atelier.jpg" alt="Illustration d’une intervention sur le moyeu arrière d’un vélo de randonnée" width="1000" height="1000" loading="lazy"><figcaption>Visuel d’illustration</figcaption></figure></div>
+        <div class="service-list" data-motion-stagger>
           <details open><summary>Vélos de route <span aria-hidden="true"></span></summary><p>Dépannage, réglage et révision pour les trajets quotidiens et les sorties sur route.</p></details>
           <details><summary>VTT <span aria-hidden="true"></span></summary><p>Entretien et réparation avant de reprendre les chemins, avec intervention sur place lorsque c’est possible.</p></details>
           <details><summary>Vélos électriques <span aria-hidden="true"></span></summary><p>La fiche professionnelle indique la réparation de vélos à assistance électrique. Les travaux dépendent du modèle et de la panne.</p></details>
@@ -64,7 +66,7 @@
 
     <section class="service-request" id="demande" aria-labelledby="request-title">
       <div class="shell request-grid">
-        <div class="request-copy">
+        <div class="request-copy" data-motion-reveal="up">
           <p class="label">Le diagnostic en route</p>
           <h2 id="request-title">Quel vélo&nbsp;?</h2>
           <p>Choisissez votre vélo pour préparer les détails utiles avant un dépannage.</p>
@@ -85,25 +87,25 @@
             <label>Date souhaitée<input type="date" name="date"></label>
             <label class="request-details">Commune et problème<textarea name="notes" rows="3" placeholder="Ex. Castelnaudary, bruit à la roue avant" required></textarea></label>
           </div>
-          <button type="submit" class="button dark">Ouvrir la demande dans WhatsApp</button>
+          <button type="submit" class="button dark" data-motion-hover="sweep">Ouvrir la demande dans WhatsApp</button>
           <p class="fineprint">La demande s’ouvre en brouillon WhatsApp à l’attention du concepteur du site.</p>
         </form>
       </div>
     </section>
 
-    <section class="story" id="parcours" aria-labelledby="story-title">
+    <section class="story" id="parcours" aria-labelledby="story-title" data-motion-progress>
       <div class="shell story-grid">
         <div class="story-copy">
           <p class="label">À propos de BZ Bike</p>
-          <h2 id="story-title">L’atelier prend le large.</h2>
+          <h2 id="story-title" data-motion-reveal="line">L’atelier prend le large.</h2>
           <p class="lead">Bernard Zappella a lancé son atelier itinérant dans le Lauragais. Le principe tient dans son camion : des outils et de quoi intervenir là où le vélo s’arrête.</p>
           <p>Installé à Villeneuve-la-Comptal, BZ Bike intervient aussi bien auprès des habitants qu’auprès des cyclistes de passage à Castelnaudary.</p>
-          <ol class="milestones" aria-label="Repères dans le parcours de BZ Bike">
+          <ol class="milestones" aria-label="Repères dans le parcours de BZ Bike" data-motion-stagger>
             <li><span>2022</span><div><h3>Le camion-atelier se lance.</h3><p>La presse locale raconte les débuts de Bernard et ses dépannages auprès des particuliers et des voyageurs à vélo.</p><a href="https://www.ladepeche.fr/2022/10/05/creation-dentreprises-une-semaine-pour-en-parler-10713313.php">La Dépêche du Midi</a></div></li>
             <li><span>2026</span><div><h3>Une adresse sur l’itinéraire.</h3><p>Le guide de la Capitainerie recense BZ Bike parmi les réparateurs itinérants utiles aux cyclistes autour du canal.</p><a href="https://www.castelnaudary-tourisme.com/app/uploads/2026/05/brochure-capitainerie-2026-compressed.pdf#page=12">Guide de la Capitainerie</a></div></li>
           </ol>
         </div>
-        <figure class="story-photo"><img src="camion.jpg" alt="Illustration d’un camion-atelier et d’un vélo équipé pour le voyage" width="1040" height="1300" loading="lazy"><figcaption>Le camion-atelier en illustration</figcaption></figure>
+        <div data-motion-reveal="clip"><figure class="story-photo" data-motion-scene data-motion-clip><img src="camion.jpg" alt="Illustration d’un camion-atelier et d’un vélo équipé pour le voyage" width="1040" height="1300" loading="lazy" data-motion-parallax=".18"><figcaption>Le camion-atelier en illustration</figcaption></figure></div>
       </div>
     </section>
 
@@ -111,14 +113,14 @@
       <div class="review-heading"><p class="label">Avis clients</p><h2 id="reviews-title">Retour de route.</h2></div>
       <div class="rating-layout">
         <div class="rating"><strong>5<span>/5</span></strong><p>2 avis sur PagesJaunes</p><a href="https://www.pagesjaunes.fr/pros/61672225#bloc-tab-avis">Voir les avis à la source</a></div>
-        <div class="review-list">
+        <div class="review-list" data-motion-stagger>
           <figure><blockquote>« Intervention rapide […] je suis ravie. »</blockquote><figcaption>Emidelaposte · 28 juin 2023 · PagesJaunes</figcaption></figure>
           <figure><blockquote>« a pu faire les réparations dans la journée à un tarif très raisonnable ».</blockquote><figcaption>p11400 · 14 septembre 2022 · PagesJaunes</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="journal" id="journal" aria-labelledby="journal-title">
+    <section class="journal" id="journal" aria-labelledby="journal-title" data-motion-progress>
       <div class="shell journal-inner">
         <div class="journal-intro"><p class="label">Sur les réseaux et dans le Lauragais</p><h2 id="journal-title">Carnet de route.</h2><p>Retrouvez BZ Bike sur sa page Facebook et prolongez la visite avec le guide cyclable du canal.</p></div>
         <div class="dispatches">

@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../interactions.css">
 <script src="../interactions.js" defer></script>
+<link rel="stylesheet" href="../motion.css">
+<script src="../motion.js" defer></script>
 <style>
 :root{--ink:#192d19;--lime:#eaf24b;--cream:#fffbe7;--pink:#ef9775;--line:#9da47b;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.62 var(--body)}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}img{width:100%;display:block;object-fit:cover}figure,p,h1,h2,h3{margin:0}.wrap{width:min(1360px,calc(100% - 8vw));margin-inline:auto}.eyeline{font-size:.86rem;font-weight:800}.details{font-size:.84rem;line-height:1.4}.button{width:fit-content;display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.2rem;background:var(--ink);color:var(--cream);border:1px solid var(--ink);font-weight:800;text-decoration:none}.button:hover{background:var(--cream);color:var(--ink)}.button:focus-visible{outline-color:var(--pink)}.editorial-link{font-weight:800;text-underline-offset:.25em}
@@ -34,6 +36,19 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
 @media(max-width:900px){.cover-grid{grid-template-columns:.85fr 1.15fr}.nav-cart{margin-left:auto}.hero-image img{height:clamp(18rem,49vw,29rem)}}
 @media(max-width:680px){.cover-grid{grid-template-columns:1fr;gap:.25rem}.cover h1{font-size:clamp(4rem,16.8vw,8rem);max-width:none}.cover h1 span{display:inline-block}.cover-copy{padding-bottom:0}.hero-image img{height:clamp(16rem,64vw,26rem)}.sticker{left:.55rem;bottom:.65rem}.nav-cart{margin-left:0}.offering.dress{grid-column:auto;display:flex}.print{border-right:0;border-bottom:1px solid var(--ink)}}
 @media(prefers-reduced-motion:reduce){.sticker,.offering.show-item{animation:none}}
+.jar-window{overflow:clip;border:1px solid var(--ink);background:var(--ink)}
+.jar-window img{border:0;--motion-scale:1.18}
+.hero-image .sticker{will-change:translate}
+.cover{position:relative;padding-bottom:3.6rem}
+.market-trim{position:absolute;inset:auto 0 0;background-position-x:calc(var(--motion-progress,0) * 145px)}
+.offering figure{overflow:clip}
+.event-route{padding-left:1.35rem;position:relative;isolation:isolate}
+.event-route::before,.event-route::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--line);transform-origin:top;pointer-events:none}
+.event-route::after{background:var(--lime);transform:scaleY(var(--motion-progress,1))}
+.event-route li{position:relative}
+.event-route li::before{content:"";position:absolute;top:1.5rem;left:-1.54rem;width:.58rem;height:.58rem;background:var(--ink);border:1px solid var(--lime);border-radius:50%}
+@media(hover:hover) and (pointer:fine){.nav .links a{transition:background-color .18s,color .18s;box-shadow:0 0 0 .27rem transparent}.nav .links a:hover{background:var(--ink);color:var(--lime);box-shadow:0 0 0 .27rem var(--ink);text-decoration:none}}
+@media(prefers-reduced-motion:reduce){.hero-image .sticker{will-change:auto}.nav .links a{transition:none}.event-route::after{transform:none}}
 </style>
 </head>
 <body data-order-page="pioneer-pickles" data-currency="USD" data-business="Pioneer Pickles">
@@ -41,32 +56,32 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
   <nav class="nav wrap" aria-label="Main navigation">
     <a class="brand" href="#top">Pioneer<br>Pickles</a>
     <div class="links"><a href="#stall">Shop the concept</a><a href="#market">Market guide</a><a href="#enquire">Contact</a></div>
-    <button class="button nav-cart" type="button" data-cart-open>Cart&nbsp; <span data-cart-count>0</span></button>
+    <button class="button nav-cart" type="button" data-cart-open data-motion-hover="lift">Cart&nbsp; <span data-cart-count>0</span></button>
     <span class="concept">Unofficial website concept</span>
   </nav>
 </header>
 <main id="top">
-  <section class="cover" aria-labelledby="page-title">
+  <section class="cover" aria-labelledby="page-title" data-motion-progress>
     <div class="wrap">
       <div class="mastline eyeline"><span>From the Methow Valley</span><span>Twisp, Washington</span></div>
       <div class="cover-grid">
         <div class="cover-copy">
           <h1 id="page-title"><span>Pioneer</span> <span>Pickles</span></h1>
           <p class="intro">Homemade pickles, bouquets and little dresses, all on one table at the Methow Valley Farmers Market.</p>
-          <a class="button" href="#stall">Explore the market stall</a>
+          <a class="button" href="#stall" data-motion-hover="sweep">Explore the market stall</a>
         </div>
-        <figure class="hero-image">
-          <img src="jar-lineup.webp" alt="Glass preserving jars of colorful pickled vegetables" fetchpriority="high">
-          <span class="sticker" aria-hidden="true">Twisp<br>market<br>stall</span>
+        <figure class="hero-image" data-motion-scene>
+          <div class="jar-window"><img src="jar-lineup.webp" alt="Glass preserving jars of colorful pickled vegetables" fetchpriority="high" data-motion-parallax=".24"></div>
+          <span class="sticker" aria-hidden="true" data-motion-parallax="-.21">Twisp<br>market<br>stall</span>
           <figcaption>Illustrative photography</figcaption>
         </figure>
       </div>
     </div>
+    <div class="market-trim" aria-hidden="true"></div>
   </section>
-  <div class="market-trim" aria-hidden="true"></div>
   <section class="offerings" id="stall">
     <div class="wrap">
-      <div class="offering-head"><h2>Shop the stall.</h2><p>Build a sample market basket and take it to WhatsApp.</p></div>
+      <div class="offering-head" data-motion-reveal="line"><h2>Shop the stall.</h2><p>Build a sample market basket and take it to WhatsApp.</p></div>
       <div class="stall-controls">
         <div class="stall-filters" aria-label="Filter the sample catalogue">
           <button type="button" data-stall-filter="all" aria-pressed="true">Everything</button>
@@ -77,9 +92,9 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
         <button class="button stall-cart" type="button" data-cart-open>View basket&nbsp; <span data-cart-count>0</span></button>
       </div>
       <p class="catalogue-note" id="sample-note">Sample products and USD prices for the website concept. Orders go to the designer for confirmation. No payment is processed here.</p>
-      <div class="offering-grid" id="stall-results" aria-describedby="sample-note">
-        <article class="offering" data-stall-item="pantry">
-          <figure><img src="pickles.webp" alt="Dill and pickles in a glass preserving jar" loading="lazy"><span>Illustrative photo</span></figure>
+      <div class="offering-grid" id="stall-results" aria-describedby="sample-note" data-motion-stagger style="--motion-step:110ms">
+        <article class="offering" data-stall-item="pantry" data-motion-reveal="up">
+          <figure data-motion-hover="zoom"><img src="pickles.webp" alt="Dill and pickles in a glass preserving jar" loading="lazy"><span>Illustrative photo</span></figure>
           <div class="copy">
             <h3>Dill pickle jar</h3><p>A sample pantry jar for your picnic basket.</p>
             <div class="jar-options" aria-label="Choose a sample jar size"><button type="button" data-jar-size="8 oz" data-jar-price="8.00" aria-pressed="true">8 oz</button><button type="button" data-jar-size="16 oz" data-jar-price="13.00" aria-pressed="false">16 oz</button></div>
@@ -87,30 +102,30 @@ footer{padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:space-betwee
             <button type="button" class="button" id="jar-add" data-cart-add data-name="Dill pickle jar · 8 oz" data-price="8.00">Add jar</button>
           </div>
         </article>
-        <article class="offering" data-stall-item="flowers">
-          <figure><img src="market-flowers.webp" alt="A display of colorful cut flower bouquets" loading="lazy"><span>Illustrative photo</span></figure>
+        <article class="offering" data-stall-item="flowers" data-motion-reveal="up">
+          <figure data-motion-hover="zoom"><img src="market-flowers.webp" alt="A display of colorful cut flower bouquets" loading="lazy"><span>Illustrative photo</span></figure>
           <div class="copy"><h3>Market bouquet</h3><p>A sample mixed bunch for the kitchen table.</p><span class="price">$18.00</span><button type="button" class="button" data-cart-add data-name="Market bouquet" data-price="18.00">Add bouquet</button></div>
         </article>
-        <article class="offering dress" data-stall-item="dresses"><div class="print" aria-hidden="true"></div><div class="copy"><h3>Toddler dress</h3><p>A sample market piece. Size and style would be confirmed before an order.</p><span class="price">$30.00</span><button type="button" class="button" data-cart-add data-name="Toddler dress · size to confirm" data-price="30.00">Add dress</button></div></article>
+        <article class="offering dress" data-stall-item="dresses" data-motion-reveal="up"><div class="print" aria-hidden="true"></div><div class="copy"><h3>Toddler dress</h3><p>A sample market piece. Size and style would be confirmed before an order.</p><span class="price">$30.00</span><button type="button" class="button" data-cart-add data-name="Toddler dress · size to confirm" data-price="30.00" data-motion-hover="sweep">Add dress</button></div></article>
       </div>
       <p id="stall-status" class="details" role="status"></p>
     </div>
   </section>
   <section class="about wrap" id="about">
-    <h2>A Saturday<br>worth a detour.</h2>
-    <div class="story">
+    <h2 data-motion-reveal="left">A Saturday<br>worth a detour.</h2>
+    <div class="story" data-motion-reveal="up">
       <p>Pioneer Pickles is listed by the Methow Valley Farmers Market in Twisp, Washington. The stall brings together three things you might not expect on the same table. There are homemade pickles to take back to the pantry, bouquets to carry home, and toddler dresses to browse.</p>
       <p>The setting is part of the story. The volunteer-led market brings growers, food vendors and crafters from across Okanogan County to the Methow Valley Community Center. At a market like this, the best way to see what’s on the table is to visit in season.</p>
       <a class="editorial-link" href="https://www.methowvalleyfarmersmarket.com/">See the market’s vendor roster</a>
     </div>
   </section>
-  <section class="market" id="market">
+  <section class="market" id="market" data-motion-progress>
     <div class="wrap market-layout">
-      <div><h2>From market<br>to kitchen.</h2><p>The 2026 market roster lists Pioneer Pickles among its regular vendors. The organizer runs the market on Saturday mornings during its spring-to-fall season. Check the organizer’s current dates before making the trip.</p></div>
-      <ol class="route">
-        <li><strong>Check the season</strong>Use the market calendar for the next opening date and updated hours.</li>
-        <li><strong>Start at the Community Center</strong>The Methow Valley Farmers Market meets at the Community Center in Twisp, Washington.</li>
-        <li><strong>Find the Pioneer Pickles stall</strong>Browse the day’s jars, flowers and dresses in person.</li>
+      <div data-motion-reveal="clip"><h2>From market<br>to kitchen.</h2><p>The 2026 market roster lists Pioneer Pickles among its regular vendors. The organizer runs the market on Saturday mornings during its spring-to-fall season. Check the organizer’s current dates before making the trip.</p></div>
+      <ol class="route event-route" data-motion-stagger>
+        <li data-motion-reveal="right"><strong>Check the season</strong>Use the market calendar for the next opening date and updated hours.</li>
+        <li data-motion-reveal="right"><strong>Start at the Community Center</strong>The Methow Valley Farmers Market meets at the Community Center in Twisp, Washington.</li>
+        <li data-motion-reveal="right"><strong>Find the Pioneer Pickles stall</strong>Browse the day’s jars, flowers and dresses in person.</li>
       </ol>
     </div>
   </section>
