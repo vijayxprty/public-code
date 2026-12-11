@@ -5,178 +5,306 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="An independent design concept for Shubharambh Family Salon in Pimple Saudagar, Pune.">
-  <meta name="theme-color" content="#221513">
+  <meta name="theme-color" content="#f6f7f1">
   <title>Shubharambh Family Salon · Pimple Saudagar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Rethink+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../interactions.css">
   <script src="../interactions.js" defer></script>
   <link rel="stylesheet" href="../motion.css?v=loop-20261211">
   <script src="../motion.js?v=loop-20261211" defer></script>
   <style>
-    :root { --espresso:#221513; --raisin:#592438; --peach:#ffd4bd; --paper:#fff2e9; --white:#fffbf6; --line:#b69889; --display:"Instrument Serif",Georgia,serif; --body:"Rethink Sans",Arial,sans-serif; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--paper); color:var(--espresso); font:1.06rem/1.6 var(--body); }
-    p,figure { margin:0; }
-    img { display:block; width:100%; height:auto; }
-    a { color:inherit; text-underline-offset:.22em; }
-    a:focus-visible, summary:focus-visible { outline:3px solid currentColor; outline-offset:5px; }
-    h1,h2,h3 { font:400 clamp(3rem,6.9vw,7rem)/.89 var(--display); letter-spacing:-.023em; margin:0; }
-    h3 { font-size:clamp(2.08rem,4vw,4rem); }
-    .wrap { width:min(1280px,100% - clamp(36px,10vw,144px)); margin-inline:auto; }
-    .utility { color:var(--espresso); background:var(--peach); text-align:center; padding:.34rem .75rem; font-size:.76rem; }
-    .hero-shell { position:relative; isolation:isolate; overflow:hidden; background:var(--espresso); color:var(--white); }
-    .hero-shell .portrait-stack { position:absolute; inset:0 0 0 auto; width:62%; height:100%; z-index:-2; overflow:hidden; }
-    .hero-shell .portrait { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
-    .hero-shell::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,var(--espresso) 0%,#221513f7 26%,#221513e0 40%,#22151320 74%),linear-gradient(#18111182 0%,transparent 22%); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:1.12rem; border-bottom:1px solid #ffd4bd7a; }
-    .wordmark { text-decoration:none; font:400 clamp(1.45rem,2.7vw,2.3rem)/.85 var(--display); }
-    .wordmark small { display:block; font:600 .77rem/1.2 var(--body); margin-top:.34rem; }
-    nav { display:flex; flex-wrap:wrap; justify-content:end; align-items:center; gap:clamp(.65rem,2vw,2rem); font-size:.91rem; }
-    nav a { text-decoration:none; font-weight:600; }
-    nav a:hover { text-decoration:underline; }
-    .hero { min-height:clamp(470px,46vw,680px); display:grid; align-content:center; align-items:center; padding-block:clamp(3rem,8vw,6.5rem); animation:headline-in .66s .12s ease-out both; }
-    .hero h1 { color:var(--peach); font-size:clamp(4rem,8.8vw,9.8rem); max-width:7.5ch; }
-    .hero p { max-width:37ch; line-height:1.48; }
-    .hero .lead { margin:1.18rem 0 1.35rem; }
-    @keyframes headline-in { from { opacity:.91; transform:translateY(15px); } to { opacity:1; transform:none; } }
-    .place { font-size:.9rem; font-weight:700; margin-bottom:1.05rem; }
-    .button { display:inline-flex; width:max-content; max-width:100%; min-height:49px; align-items:center; justify-content:center; padding:.58rem 1.13rem; border:1px solid var(--espresso); background:var(--espresso); color:var(--white); border-radius:.32rem; font-weight:700; font-size:.96rem; line-height:1.2; text-decoration:none; }
-    .button.peach { color:var(--espresso); background:var(--peach); border-color:var(--peach); }
-    .button:hover { text-decoration:underline; }
-    .photo-label { color:#e7c8b7; padding-top:.18rem; padding-bottom:.5rem; font-size:.74rem; }
-    .intro { padding-block:clamp(4rem,10vw,9rem); display:grid; grid-template-columns:1.18fr .82fr; align-items:start; gap:clamp(1.4rem,6vw,7rem); }
-    .intro h2 { max-width:9ch; color:var(--raisin); }
-    .intro .story p+p { margin-top:1.25rem; }
-    .intro .story p:first-child { font-size:1.18rem; font-weight:700; }
-    .opening { margin-bottom:.65rem; font-size:.87rem; font-weight:700; }
-    .lookbook { background:var(--raisin); color:var(--white); display:grid; grid-template-columns:1fr 1fr; }
-    .lookbook figure img { aspect-ratio:6/5; object-fit:cover; object-position:50% 42%; }
-    .lookbook figure:first-child img { object-position:50% 34%; }
-    .lookbook figure figcaption { font-size:.76rem; color:#f5d1bf; padding:.6rem clamp(1rem,3vw,2.5rem) .7rem; }
-    .lookbook figure:first-child { border-right:1px solid #fff2e975; }
-    .services { padding-block:clamp(3.6rem,8vw,7rem); }
-    .services .deck { margin:1rem 0 2rem; max-width:50ch; }
-    .service-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1rem,4vw,4rem); }
-    .service-grid .menu { border-top:1px solid var(--line); }
-    .menu details { border-bottom:1px solid var(--line); }
-    .menu summary { list-style:none; padding:1rem 2.75rem 1rem 0; position:relative; cursor:pointer; color:var(--raisin); font:400 clamp(2.08rem,4.2vw,4rem)/.94 var(--display); }
-    .menu summary::-webkit-details-marker { display:none; }
-    .menu summary::after { content:"+"; position:absolute; inset:50% .2rem auto auto; transform:translateY(-50%); color:var(--espresso); font:400 1.64rem/1 var(--body); }
-    .menu details[open] summary::after { content:"−"; }
-    .menu details p { max-width:46ch; padding:0 0 1.25rem; }
-    .prep { align-self:start; padding:clamp(1.4rem,3.5vw,3.3rem); background:var(--peach); }
-    .prep h3 { margin-bottom:.75rem; }
-    .prep p+p { margin-top:.65rem; }
-    .visit { padding-block:clamp(2.75rem,7vw,6rem); background:#f8dfd1; }
-    .visit .wrap { display:grid; grid-template-columns:.9fr 1.1fr; align-items:start; gap:clamp(1rem,5vw,4rem); }
-    .visit address { font-style:normal; margin:.75rem 0; }
-    .visit .links { display:grid; gap:.85rem; }
-    .visit .links a { font-weight:700; width:max-content; }
-    .proof { display:grid; grid-template-columns:1fr 1fr; padding-block:clamp(3rem,7vw,5rem); gap:clamp(1rem,5vw,4rem); }
-    .proof article { padding-top:1.15rem; border-top:1px solid var(--line); }
-    .proof p { margin-top:.75rem; max-width:38ch; }
-    .social-links { display:flex; flex-wrap:wrap; gap:.6rem 1.25rem; margin-top:1.15rem; font-weight:700; }
-    .post-links { list-style:none; margin:1rem 0 0; padding:0; display:grid; border-top:1px solid var(--line); }
-    .post-links a { display:flex; justify-content:space-between; gap:1rem; align-items:baseline; padding:.63rem 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--raisin); font-weight:700; }
-    .post-links a:hover { text-decoration:underline; }
-    .post-links span { color:#694137; font-size:.75rem; font-weight:500; }
-    .post-preview { margin-top:.95rem; }
-    .post-preview summary { cursor:pointer; width:fit-content; font-weight:700; }
-    .post-preview iframe { display:block; width:min(100%,380px); height:560px; margin-top:.75rem; border:0; background:white; }
-    .closing { background:var(--espresso); color:var(--white); padding-block:clamp(2.8rem,6vw,6rem); }
-    .closing .wrap { display:grid; grid-template-columns:1.05fr .95fr; align-items:end; gap:1.5rem 2.2rem; }
-    .closing h2 { color:var(--peach); }
-    .closing p { max-width:37ch; margin-bottom:1.05rem; }
-    footer { padding-block:1.3rem; color:#673f3a; font-size:.8rem; }
-    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.65rem 2rem; }
-    @media(max-width:775px) { .intro,.service-grid,.visit .wrap,.proof,.closing .wrap { grid-template-columns:1fr; } .hero-shell .portrait-stack { width:76%; } .hero-shell::after { background:linear-gradient(90deg,var(--espresso),#221513b5 46%,transparent 100%),linear-gradient(#18111182 0%,transparent 19%); } }
-    @media(max-width:540px) { .nav .nav-optional { display:none; } .hero-shell .portrait-stack { width:100%; } .hero-shell .portrait { object-position:56% 45%; } .hero-shell::after { background:linear-gradient(0deg,#221513 1%,#221513c9 27%,#22151315 87%,#22151367),linear-gradient(90deg,#2215136b,transparent); } .hero { min-height:630px; align-content:end; padding-top:9rem; padding-bottom:2.3rem; } .hero h1 { font-size:clamp(3.6rem,16vw,6rem); } .lookbook { grid-template-columns:1fr; } .lookbook figure img { aspect-ratio:1.35; } .lookbook figure:first-child { border-right:none; } }
-    .hero h1 { font-size:clamp(4rem,7.8vw,8.9rem); max-width:8.2ch; }
-    .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.2rem; }
-    .hero-actions a:not(.button) { font-size:.92rem; font-weight:700; }
-    .bridal-inset { position:absolute; right:max(6%,1rem); bottom:9%; width:clamp(125px,15vw,235px); padding:5px 5px 0; border:1px solid var(--peach); background:var(--peach); color:var(--espresso); z-index:2; box-shadow:0 12px 30px #22151366; animation:inset-in .8s .15s ease both; }
-    .bridal-inset img { aspect-ratio:.86; object-fit:cover; object-position:center 30%; }
-    .bridal-inset figcaption { padding:.4rem .3rem; font-size:.77rem; font-weight:700; }
-    @keyframes inset-in { from { opacity:0; transform:translateY(15px) rotate(-1deg); } to { opacity:1; transform:rotate(4deg); } }
-    .designer-strip { background:var(--peach); color:var(--espresso); }
-    .designer-strip .wrap { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.2rem 1.1rem; padding-block:.55rem; }
-    .designer-strip p { font-size:.87rem; }
-    .designer-links { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem 1.16rem; font-size:.9rem; font-weight:700; }
-    .designer-links a { display:inline-flex; align-items:center; min-height:44px; }
-    .service-picks { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.15rem; }
-    button { cursor:pointer; font:inherit; }
-    button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid var(--raisin); outline-offset:3px; }
-    .service-picks button { min-height:44px; border:1px solid var(--raisin); color:var(--raisin); padding:.42rem .8rem; background:transparent; font-weight:700; font-size:.94rem; }
-    .service-picks button:hover { text-decoration:underline; }
-    .service-picks button[aria-pressed="true"] { color:var(--white); background:var(--raisin); }
-    .service-picks button:disabled { opacity:.7; cursor:default; }
-    .service-preview { display:grid; grid-template-columns:1fr .74fr; background:#f6dfd3; }
-    .service-preview .preview-copy { align-content:center; padding:clamp(1.1rem,3.6vw,3.25rem); }
-    .service-preview p { margin:1rem 0; }
-    .service-preview img { height:100%; min-height:17rem; aspect-ratio:1; object-fit:cover; object-position:50% 33%; }
-    .service-preview .button { margin-top:.35rem; }
-    .service-preview.is-changing { animation:service-in .4s ease-out; }
-    @keyframes service-in { from { opacity:.26; transform:translateY(9px); } to { opacity:1; transform:none; } }
-    .request { background:var(--raisin); color:var(--white); padding-block:clamp(3rem,7vw,6.6rem); }
-    .request .wrap { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(1.6rem,5vw,6rem); align-items:start; }
-    .request .copy p { margin:1rem 0 0; max-width:40ch; }
-    .request form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; color:var(--espresso); background:var(--paper); padding:clamp(1rem,3.7vw,2.8rem); }
-    .request label { display:grid; gap:.3rem; align-content:start; font-weight:700; font-size:.94rem; }
-    .request input,.request select,.request textarea { width:100%; min-width:0; min-height:46px; padding:.46rem .6rem; color:var(--espresso); background:#fffaf7; border:1px solid #966e66; border-radius:4px; font:inherit; font-weight:400; }
-    .request textarea { resize:vertical; }
-    .request .form-wide { grid-column:1/-1; }
-    .request .form-note { font-size:.86rem; max-width:46ch; padding-top:.2rem; }
-    @media(max-width:775px) { .request .wrap { grid-template-columns:1fr; } }
-    @media(max-width:540px) { .hero { min-height:605px; } .hero h1 { font-size:clamp(3.65rem,14vw,5.6rem); } .bridal-inset { display:none; } .service-preview { grid-template-columns:1fr; } .service-preview img { aspect-ratio:1.4; min-height:0; height:auto; } .request form { grid-template-columns:1fr; } }
-    .hero-shell .portrait-stack { --motion-scale:1.21; }
-    .lookbook { position:relative; }
-    .lookbook::after { content:""; position:absolute; inset:auto 0 0; height:4px; pointer-events:none; background:var(--peach); transform:scaleX(var(--motion-progress,0)); transform-origin:center; }
-    .lookbook-media { overflow:hidden; }
-    .lookbook-media img { --motion-scale:1.24; }
-    .service-picks button { transition:background-color .24s ease,color .24s ease; }
-    .proof .post-links { --motion-step:100ms; }
-    @media(prefers-reduced-motion:reduce) { .lookbook::after { transform:none; } }
-    .portrait-base { animation:salon-base 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
-    .portrait-bridal { opacity:0; animation:salon-bridal 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
-    .portrait-styling { opacity:0; animation:salon-styling 9.8s ease-in-out infinite both; animation-play-state:var(--ambient-play,paused); }
-    .hero-photo-note { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:-.5rem; padding-bottom:1rem; z-index:3; }
-    .lookbook-toggle { min-height:44px; background:var(--espresso); color:var(--white); border:1px solid var(--peach); border-radius:.2rem; padding:.38rem .69rem; font-size:.79rem; font-weight:700; }
-    .lookbook-toggle:hover { color:var(--espresso); background:var(--peach); }
-    .lookbook-toggle:focus-visible { outline-color:var(--peach); }
-    @keyframes salon-base { 0%,100% { transform:scale(1.015); } 32%,76% { transform:scale(1.10); } }
-    @keyframes salon-bridal { 0%,8%,62%,100% { opacity:0; transform:scale(1.06); } 24%,48% { opacity:1; transform:scale(1.01); } }
-    @keyframes salon-styling { 0%,46%,100% { opacity:0; transform:scale(1.06); } 59%,79% { opacity:1; transform:scale(1.01); } }
-    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+    :root {
+      --paper: #f6f7f1;
+      --white: #fffefa;
+      --mist: #e8efe6;
+      --jade: #cee1d4;
+      --ink: #172e29;
+      --pine: #254a40;
+      --muted: #4b6258;
+      --edge: #aebfb1;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Rethink Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body); }
+    p, figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: .25em; }
+    button { cursor: pointer; font: inherit; }
+    :is(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    h1, h2, h3 { margin: 0; font: 600 clamp(3rem, 5.8vw, 5.65rem)/.93 var(--display); letter-spacing: -.059em; }
+    h3 { font-size: clamp(2.15rem, 3.55vw, 3.4rem); letter-spacing: -.042em; }
+    .wrap { width: min(1240px, 100% - clamp(32px, 8.5vw, 128px)); margin-inline: auto; }
+
+    .utility { background: var(--mist); color: var(--muted); text-align: center; padding: .38rem .8rem; font-size: .76rem; font-weight: 600; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+    .wordmark { color: var(--pine); text-decoration: none; font: 700 clamp(1.55rem, 2.6vw, 2.25rem)/.89 var(--display); letter-spacing: -.045em; }
+    .wordmark small { display: block; margin-top: .37rem; font: 700 .68rem/1.15 var(--body); letter-spacing: .13em; text-transform: uppercase; }
+    nav { display: flex; justify-content: end; align-items: center; gap: clamp(.8rem, 2.5vw, 2.4rem); font-size: .9rem; font-weight: 700; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .nav-book { padding: .44rem .95rem; border: 1px solid var(--edge); border-radius: 100px; color: var(--pine); }
+    .nav-book:hover { background: var(--mist); }
+
+    .hero-shell { overflow: clip; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      gap: clamp(1.35rem, 5.5vw, 5rem);
+      align-items: center;
+      padding-block: clamp(2.2rem, 4.5vw, 4.1rem) clamp(1.6rem, 4vw, 3rem);
+    }
+    .hero-copy { position: relative; z-index: 1; animation: headline-in .72s ease-out both; }
+    .hero h1 { color: var(--pine); font-size: clamp(3.75rem, 8vw, 7.45rem); }
+    .hero h1 em { display: block; font-weight: 600; font-size: .9em; }
+    .place, .opening { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; color: var(--pine); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .place::before, .opening::before { content: ""; width: 1.45rem; height: 1px; background: currentColor; }
+    .hero .lead { max-width: 37ch; margin: 1.15rem 0 1.4rem; color: var(--muted); font-size: clamp(1rem, 1.65vw, 1.18rem); }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1.25rem; }
+    .hero-actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 700; }
+    @keyframes headline-in { from { opacity: .55; translate: 0 14px; } to { opacity: 1; translate: none; } }
+
+    .hero-media { position: relative; width: min(100%, 475px); justify-self: center; }
+    .mirror {
+      position: relative;
+      isolation: isolate;
+      margin-inline: clamp(8px, 1.25vw, 19px);
+      padding: clamp(5px, .68vw, 10px);
+      border: 1px solid #9aafa0;
+      border-radius: 50% 50% 3rem 3rem / 34% 34% 3rem 3rem;
+      background: linear-gradient(140deg, #e5eee3, #f2f6ed 47%, #d3e2d7);
+      box-shadow: 0 16px 36px #284a3826;
+    }
+    .hero-media::before {
+      position: absolute;
+      inset: -10% -45% -5%;
+      background: radial-gradient(ellipse closest-side at 52% 48%, #caddcf 15%, #dce9dc 56%, transparent 100%);
+      content: "";
+    }
+    .pose-window { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: .84; border-radius: 50% 50% 2.55rem 2.55rem / 34% 34% 2.55rem 2.55rem; background: var(--jade); }
+    .portrait-stack { position: absolute; inset: 0; --motion-scale: 1.16; }
+    .portrait { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 39%; }
+    .portrait-base { animation: salon-base 11s ease-in-out infinite both; }
+    .portrait-bridal { opacity: 0; object-position: 50% 32%; animation: salon-bridal 11s ease-in-out infinite both; }
+    .portrait-styling { opacity: 0; object-position: 50% 42%; animation: salon-styling 11s ease-in-out infinite both; }
+    @keyframes salon-base { 0%, 100% { transform: scale(1.01); } 50% { transform: scale(1.11); } }
+    @keyframes salon-bridal { 0%, 18%, 62%, 100% { opacity: 0; } 31%, 50% { opacity: 1; } 0% { transform: scale(1.01); } 66% { transform: scale(1.11); } }
+    @keyframes salon-styling { 0%, 49%, 100% { opacity: 0; } 63%, 85% { opacity: 1; } 48% { transform: scale(1.1); } 100% { transform: scale(1.01); } }
+    .hero-photo-note { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0 .85rem; flex-wrap: wrap; margin-top: .65rem; padding-inline: clamp(8px, 1.25vw, 19px); color: var(--muted); font-size: .78rem; }
+    .hero-photo-note a { font-weight: 700; }
+    .lookbook-toggle { min-height: 44px; padding: .4rem .85rem; border: 1px solid var(--edge); border-radius: 100px; background: var(--paper); color: var(--pine); font-size: .78rem; font-weight: 700; }
+    .lookbook-toggle:hover { background: var(--mist); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: max-content;
+      max-width: 100%;
+      min-height: 49px;
+      padding: .58rem 1.15rem;
+      border: 1px solid var(--pine);
+      border-radius: 100px;
+      background: var(--pine);
+      color: var(--white);
+      font-size: .92rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color .24s ease, border-color .24s ease;
+    }
+    .button:hover { background: var(--ink); border-color: var(--ink); }
+
+    .designer-strip .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .1rem 1rem; padding-block: .4rem; border-block: 1px solid var(--edge); color: var(--muted); font-size: .83rem; }
+    .designer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.05rem; color: var(--pine); font-weight: 700; }
+    .designer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    .intro { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(1.65rem, 8vw, 7.5rem); align-items: center; padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 6vw, 5.75rem); }
+    .intro h2 { max-width: 14ch; color: var(--pine); }
+    .story { max-width: 54ch; color: var(--muted); }
+    .story p+p { margin-top: .9rem; }
+    .story p:first-child { color: var(--ink); font: 700 clamp(1.5rem, 2.7vw, 2.35rem)/1.12 var(--display); letter-spacing: -.025em; }
+
+    .lookbook {
+      position: relative;
+      padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.7rem, 5.25vw, 5.25rem);
+      background: linear-gradient(180deg, transparent, var(--mist) 22%, var(--mist) 74%, transparent);
+    }
+    .lookbook h2 { color: var(--pine); margin-bottom: clamp(1.25rem, 3vw, 2.45rem); }
+    .gallery { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr); gap: clamp(1.15rem, 5vw, 5.25rem); align-items: start; --motion-step: 115ms; }
+    .gallery figure:nth-child(2) { margin-top: clamp(1.5rem, 6.3vw, 6rem); }
+    .lookbook-media { overflow: hidden; background: var(--jade); border-radius: 5rem 1.25rem 5rem 1.25rem; }
+    .gallery figure:nth-child(2) .lookbook-media { border-radius: 50% 50% 1.25rem 1.25rem / 32% 32% 1.25rem 1.25rem; }
+    .lookbook-media img { --motion-scale: 1.22; aspect-ratio: 1.21; object-fit: cover; object-position: 50% 40%; }
+    .gallery figure:nth-child(2) img { aspect-ratio: 1.04; object-position: 50% 35%; }
+    .lookbook figcaption { max-width: 57ch; padding: .72rem .1rem 0; color: var(--muted); font-size: .81rem; }
+    .lookbook::after { position: absolute; inset: auto 30% 0; height: 2px; border-radius: 100px; background: #567d68; transform: scaleX(var(--motion-progress, 0)); transform-origin: center; pointer-events: none; content: ""; }
+
+    .services { padding-block: clamp(4rem, 8vw, 7.4rem) clamp(3.4rem, 6.4vw, 6.1rem); }
+    .services h2 { color: var(--pine); }
+    .services .deck { max-width: 50ch; margin: .7rem 0 2rem; color: var(--muted); }
+    .service-grid { display: grid; grid-template-columns: minmax(180px, .53fr) minmax(0, 1.47fr); align-items: start; gap: clamp(1.5rem, 4.7vw, 4.5rem); }
+    .service-picks { display: grid; border-top: 1px solid var(--edge); }
+    .service-picks button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      min-height: 54px;
+      padding: .65rem .78rem;
+      border: 0;
+      border-bottom: 1px solid var(--edge);
+      background: transparent;
+      color: var(--pine);
+      text-align: left;
+      font-weight: 700;
+      line-height: 1.28;
+      transition: background-color .24s ease, color .24s ease, padding .24s ease;
+    }
+    .service-picks button:hover { background: var(--mist); padding-inline-start: 1.08rem; }
+    .service-picks button[aria-pressed="true"] { background: var(--jade); color: var(--ink); }
+    .service-picks button:disabled { opacity: .7; cursor: default; }
+    .pick-arrow { flex: none; font-size: 1.15rem; line-height: 1; }
+    .service-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); align-items: center; gap: clamp(1rem, 4vw, 4rem); }
+    .service-preview h3 { color: var(--pine); }
+    .service-preview p { margin: .75rem 0 1.15rem; color: var(--muted); }
+    .service-preview img { aspect-ratio: .91; object-fit: cover; object-position: 50% 37%; border-radius: 1.1rem 5rem 1.1rem 5rem; background: var(--mist); }
+
+    .request { color: var(--white); }
+    .request .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(1.6rem, 6vw, 6rem);
+      padding: clamp(1.65rem, 6.3vw, 5.5rem);
+      border-radius: 7.25rem 2.25rem 6rem 2.25rem / 5.25rem 2.25rem 4.5rem 2.25rem;
+      background: radial-gradient(ellipse at 0% 50%, #35604f 0, transparent 69%), var(--ink);
+    }
+    .request h2 { color: var(--jade); }
+    .request .copy p { max-width: 39ch; margin-top: .9rem; color: #e2eee3; }
+    .request .copy :focus-visible { outline-color: var(--white); }
+    .request form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: clamp(1.08rem, 3vw, 2.2rem); border-radius: 1.65rem; background: var(--paper); color: var(--ink); }
+    .request label { display: grid; gap: .32rem; align-content: start; min-width: 0; font-size: .9rem; font-weight: 700; }
+    .request :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 45px; padding: .45rem .64rem; border: 1px solid #91a99a; border-radius: .6rem; background: var(--white); color: var(--ink); font: inherit; font-weight: 400; }
+    .request textarea { resize: vertical; }
+    .form-wide { grid-column: 1/-1; min-width: 0; }
+    .request .form-note { max-width: 46ch; margin-top: .6rem; color: var(--muted); font-size: .84rem; }
+
+    .visit { padding-block: clamp(3.7rem, 8vw, 7.7rem) clamp(3.2rem, 6.5vw, 5.8rem); }
+    .visit .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(1rem, 7vw, 7rem); }
+    .visit h2, .proof h3, .closing h2 { color: var(--pine); }
+    .visit p { color: var(--muted); }
+    .visit address { margin: .65rem 0 .72rem; font-style: normal; font-weight: 700; }
+    .visit .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--pine); font-weight: 700; }
+
+    .proof { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(2rem, 8.5vw, 8rem); padding-bottom: clamp(3rem, 7vw, 6.4rem); }
+    .proof article { padding-top: 1.22rem; border-top: 1px solid var(--edge); }
+    .proof p { max-width: 42ch; margin-top: .7rem; color: var(--muted); }
+    .post-links { list-style: none; margin: 1rem 0 0; padding: 0; --motion-step: 100ms; }
+    .post-links a { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 47px; padding: .56rem 0; border-bottom: 1px solid var(--edge); color: var(--pine); font-size: .92rem; font-weight: 700; text-decoration: none; transition: padding .24s ease; }
+    .post-links a:hover { padding-inline: .35rem; text-decoration: underline; }
+    .post-links span { color: var(--muted); font-size: .75rem; font-weight: 500; }
+    .post-preview { margin-top: .55rem; }
+    .post-preview summary { width: fit-content; min-height: 44px; padding-block: .58rem; color: var(--pine); font-size: .9rem; font-weight: 700; cursor: pointer; }
+    .post-preview iframe { display: block; width: min(100%, 380px); height: 560px; margin-top: .75rem; border: 0; border-radius: .8rem; background: var(--white); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .4rem; color: var(--pine); font-weight: 700; }
+    .social-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    .closing { padding-block: clamp(3rem, 6.5vw, 6rem); background: linear-gradient(180deg, transparent, var(--mist) 65%); }
+    .closing .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 1.15rem clamp(1rem, 7vw, 7rem); }
+    .closing h2 { max-width: 13ch; }
+    .closing p { max-width: 38ch; margin-bottom: 1rem; color: var(--muted); }
+    footer { padding-block: 1rem; border-top: 1px solid var(--edge); background: var(--mist); color: var(--muted); font-size: .8rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1.5rem; }
+
+    @media (max-width: 950px) {
+      .service-grid { gap: 1.4rem; }
+      .service-preview { gap: 1.25rem; }
+      .nav-optional { display: none; }
+    }
+    @media (max-width: 730px) {
+      .hero, .intro, .request .wrap, .visit .wrap, .proof, .closing .wrap { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 1.7rem; }
+      .hero h1 { font-size: clamp(3.4rem, 12.8vw, 5.8rem); }
+      .hero-media { width: min(100%, 440px); }
+      .pose-window { aspect-ratio: .97; }
+      .gallery { gap: 1.15rem; }
+      .lookbook-media { border-radius: 3.2rem .85rem 3.2rem .85rem; }
+      .service-grid { grid-template-columns: minmax(0, 1fr); }
+      .request .wrap { border-radius: 3.8rem 1.5rem 3rem 1.5rem; }
+    }
+    @media (max-width: 505px) {
+      .nav-visit { display: none; }
+      nav { gap: .6rem; font-size: .82rem; }
+      .nav-book { padding-inline: .65rem; }
+      .hero .lead { margin-block: .9rem 1.05rem; }
+      .hero-media { margin-top: .3rem; }
+      .mirror { border-radius: 50% 50% 2rem 2rem / 34% 34% 2rem 2rem; }
+      .pose-window { border-radius: 50% 50% 1.7rem 1.7rem / 34% 34% 1.7rem 1.7rem; }
+      .hero-photo-note { gap: .25rem .65rem; }
+      .gallery { grid-template-columns: minmax(0, 1fr); gap: 1.55rem; }
+      .gallery figure:nth-child(2) { width: 85%; margin: 0 0 0 auto; }
+      .service-preview { grid-template-columns: minmax(0, 1fr) minmax(92px, .62fr); gap: .9rem; }
+      .service-preview img { border-radius: .85rem 3rem .85rem 3rem; aspect-ratio: .75; }
+      .service-preview .button { padding-inline: .75rem; }
+      .request form { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 350px) {
+      .nav { gap: .6rem; }
+      .wordmark { font-size: 1.4rem; }
+      .service-preview { grid-template-columns: minmax(0, 1fr); }
+      .service-preview img { aspect-ratio: 1.38; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .lookbook::after { display: none; }
+    }
   </style>
 </head>
 <body id="top">
   <div class="utility">Independent website concept · <a href="#concept">About this preview</a></div>
-  <div class="hero-shell" data-motion-scene data-ambient>
-    <div class="portrait-stack" data-motion-parallax=".24" aria-hidden="true">
-      <img class="portrait portrait-base" data-ambient-layer src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
-      <img class="portrait portrait-bridal" data-ambient-layer src="bridal.jpg" width="1200" height="1800" alt="">
-      <img class="portrait portrait-styling" data-ambient-layer src="hair-styling.jpg" width="1250" height="1875" alt="">
-    </div>
-    <header class="wrap nav">
-      <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
-      <nav aria-label="Main navigation"><a class="nav-optional" href="#salon">The salon</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="#request">Request a visit</a></nav>
-    </header>
-    <div class="wrap hero">
-      <span class="place">Pimple Saudagar, Pune</span>
-      <h1>A look that feels like you.</h1>
-      <p class="lead">Hair colour and styling, facials, and bridal makeup at a unisex salon in Pimple Saudagar.</p>
-      <div class="hero-actions"><a class="button peach" data-motion-hover="sweep" href="#request">Request a visit</a><a href="#services">Explore services</a></div>
-    </div>
-    <figure class="bridal-inset" data-motion-parallax="-.23"><img src="bridal.jpg" width="1200" height="1800" alt="" loading="lazy"><figcaption>Bridal inspiration</figcaption></figure>
-    <div class="wrap photo-label hero-photo-note">
-      <p>Illustrative photography. Credits in the <a href="#lookbook">lookbook</a>.</p>
-      <button class="lookbook-toggle" type="button" data-ambient-toggle hidden>Pause animation</button>
-    </div>
-  </div>
+  <header class="wrap nav">
+    <a href="#top" class="wordmark">Shubharambh<small>Family Salon</small></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-optional" href="#salon">The salon</a>
+      <a href="#services">Services</a>
+      <a class="nav-visit" href="#visit">Visit</a>
+      <a class="nav-book" href="#request">Request a visit</a>
+    </nav>
+  </header>
   <main>
+    <section class="hero-shell" aria-labelledby="headline" data-motion-scene data-ambient>
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="place">Pimple Saudagar, Pune</p>
+          <h1 id="headline">A look that <em>feels like you.</em></h1>
+          <p class="lead">Hair colour and styling, facials, and bridal makeup at a unisex salon in Pimple Saudagar.</p>
+          <div class="hero-actions">
+            <a class="button" data-motion-hover="sweep" href="#request">Request a visit</a>
+            <a href="tel:+919041961669" aria-label="Call the concept designer at +91 90419 61669">Call +91 90419 61669</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <div class="mirror">
+            <div class="pose-window" role="img" aria-label="Illustrative portraits of hair styling and bridal makeup">
+              <div class="portrait-stack" data-motion-parallax=".17" aria-hidden="true">
+                <img class="portrait portrait-base" data-ambient-layer src="portrait.jpg" width="1050" height="1575" alt="" fetchpriority="high">
+                <img class="portrait portrait-bridal" data-ambient-layer src="bridal.jpg" width="1200" height="1800" alt="">
+                <img class="portrait portrait-styling" data-ambient-layer src="hair-styling.jpg" width="1250" height="1875" alt="">
+              </div>
+            </div>
+          </div>
+          <figcaption class="hero-photo-note">
+            <p>Illustrative photos · <a href="#lookbook" aria-label="Lookbook credits">Credits</a></p>
+            <button class="lookbook-toggle" type="button" data-ambient-toggle hidden>Pause animation</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
     <aside class="designer-strip" aria-label="Concept designer contact"><div class="wrap">
       <p>Independent concept. These links reach the designer.</p>
       <div class="designer-links">
@@ -193,21 +321,31 @@
         <p>Colour and facials are part of its everyday menu. Bridal makeup is a separate service for dates that benefit from planning in advance. Service details and experience come from the <a href="https://linktr.ee/shubharambh_family_salon">salon’s public profile</a>.</p>
       </div>
     </section>
-    <div class="lookbook" id="lookbook" data-motion-stagger data-motion-progress aria-label="Illustrative salon and bridal photography">
-      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax=".18" src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"></div><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a> · Hero portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></figcaption></figure>
-      <figure data-motion-reveal="clip"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax="-.18" src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"></div><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
-    </div>
+    <section class="lookbook" id="lookbook" data-motion-progress aria-labelledby="lookbook-title">
+      <div class="wrap">
+        <h2 id="lookbook-title" data-motion-reveal="up">The lookbook.</h2>
+        <div class="gallery" data-motion-stagger>
+          <figure data-motion-reveal="up"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax=".18" src="hair-styling.jpg" width="1250" height="1875" alt="Illustrative photograph of a stylist at work with a hair dryer." loading="lazy"></div><figcaption>Hair styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-hair-salon-holding-a-hair-dryer-CvwCW5N_XDg">Helcim Payments</a> · Hero portrait by <a href="https://unsplash.com/photos/a-close-up-of-a-person-with-long-hair-WYwNK-zW7u4">Arnab De</a></figcaption></figure>
+          <figure data-motion-reveal="up"><div class="lookbook-media" data-motion-scene data-motion-hover="zoom"><img data-motion-parallax="-.18" src="bridal.jpg" width="1200" height="1800" alt="Illustrative portrait of a bride in red wedding attire." loading="lazy"></div><figcaption>Bridal styling · Illustrative photograph by <a href="https://unsplash.com/photos/a-woman-in-a-red-bridal-outfit-so9uf7y3p5Y">dras koli</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
     <section class="wrap services" id="services" aria-labelledby="services-title">
       <h2 id="services-title" data-motion-reveal="line">Find your service.</h2>
       <p class="deck">Choose a treatment to see what to discuss before your visit.</p>
-      <div class="service-picks" data-motion-reveal="up" role="group" aria-label="Salon services">
-        <button type="button" aria-pressed="true" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="hair" disabled>Hair colour &amp; styling</button>
-        <button type="button" aria-pressed="false" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="facials" disabled>Facials</button>
-        <button type="button" aria-pressed="false" aria-controls="service-preview" data-motion-hover="lift" data-service-pick="bridal" disabled>Bridal makeup</button>
-      </div>
-      <div class="service-preview" id="service-preview">
-        <div class="preview-copy"><div aria-live="polite"><h3 id="service-name">Hair colour &amp; styling</h3><p id="service-description">Bring a reference photo if you have one. Share your current colour and the look you want, then ask what care the colour or style will need.</p></div><a class="button" id="service-request" href="#request">Request this service</a></div>
-        <img id="service-image" src="hair-styling.jpg" width="1250" height="1875" alt="" loading="lazy">
+      <div class="service-grid">
+        <div class="service-picks" data-motion-reveal="up" role="group" aria-label="Salon services">
+          <button type="button" aria-pressed="true" aria-controls="service-preview" data-service-pick="hair" disabled>Hair colour &amp; styling <span class="pick-arrow" aria-hidden="true">→</span></button>
+          <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="facials" disabled>Facials <span class="pick-arrow" aria-hidden="true">→</span></button>
+          <button type="button" aria-pressed="false" aria-controls="service-preview" data-service-pick="bridal" disabled>Bridal makeup <span class="pick-arrow" aria-hidden="true">→</span></button>
+        </div>
+        <div class="service-preview" id="service-preview" data-motion-reveal="up">
+          <div class="preview-copy">
+            <div aria-live="polite"><h3 id="service-name">Hair colour &amp; styling</h3><p id="service-description">Bring a reference photo if you have one. Share your current colour and the look you want, then ask what care the colour or style will need.</p></div>
+            <a class="button" id="service-request" href="#request">Request this service</a>
+          </div>
+          <img id="service-image" src="hair-styling.jpg" width="1250" height="1875" alt="" loading="lazy">
+        </div>
       </div>
     </section>
     <section class="request" id="request" aria-labelledby="request-title">
@@ -238,9 +376,9 @@
         <h3>The salon’s public work</h3>
         <p>Visit the salon’s own channels to see the work it shares.</p>
         <ul class="post-links" data-motion-stagger aria-label="Selected public Instagram posts">
-          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/p/DQPSNsmAeIu/">View salon photograph <span>Instagram post</span></a></li>
-          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/p/DQPSE-DAW5F/">View another studio photo <span>Instagram post</span></a></li>
-          <li data-motion-reveal="up"><a data-motion-hover="lift" href="https://www.instagram.com/shubharambh_salon/reel/DfXZfJLBZWj/">Watch the salon’s makeup reel <span>Instagram reel</span></a></li>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/shubharambh_salon/p/DQPSNsmAeIu/">View salon photograph <span>Instagram post</span></a></li>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/shubharambh_salon/p/DQPSE-DAW5F/">View another studio photo <span>Instagram post</span></a></li>
+          <li data-motion-reveal="up"><a href="https://www.instagram.com/shubharambh_salon/reel/DfXZfJLBZWj/">Watch the salon’s makeup reel <span>Instagram reel</span></a></li>
         </ul>
         <details class="post-preview"><summary>Load a salon post here</summary><iframe data-src="https://www.instagram.com/p/DQPSNsmAeIu/embed/" title="Public Instagram post by Shubharambh Family Salon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>
         <div class="social-links"><a href="https://www.instagram.com/shubharambh_salon/">Instagram profile</a><a href="https://www.youtube.com/@makeupsamrajya9220">YouTube</a><a href="https://www.facebook.com/profile.php?id=61558942332305">Facebook</a></div>
@@ -250,7 +388,7 @@
     <section class="closing" id="concept" aria-labelledby="concept-title">
       <div class="wrap">
         <h2 id="concept-title">Discuss the website concept.</h2>
-        <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button peach" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">Message the concept designer</a></div>
+        <div><p>This independent preview is a proposal. The WhatsApp link opens a chat with the concept designer.</p><a class="button" href="https://wa.me/919041961669?text=Hi%2C%20I%27d%20like%20to%20discuss%20the%20website%20concept%20for%20Shubharambh%20Family%20Salon.">Message the concept designer</a></div>
       </div>
     </section>
   </main>
@@ -280,7 +418,8 @@
     const serviceDescription = document.querySelector('#service-description');
     const serviceImage = document.querySelector('#service-image');
     const requestService = document.querySelector('#request-service');
-    servicePreview.addEventListener('animationend', () => servicePreview.classList.remove('is-changing'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let serviceTransition;
 
     serviceButtons.forEach((button) => {
       button.disabled = false;
@@ -291,7 +430,13 @@
         serviceDescription.textContent = service.description;
         serviceImage.src = service.image;
         requestService.value = service.title;
-        servicePreview.classList.add('is-changing');
+        serviceTransition?.cancel();
+        if (!reducedMotion.matches) {
+          serviceTransition = servicePreview.animate(
+            [{ opacity: .42, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 330, easing: 'cubic-bezier(.2,.7,.2,1)' }
+          );
+        }
       });
     });
 
